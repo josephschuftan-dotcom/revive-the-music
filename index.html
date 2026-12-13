@@ -1509,6 +1509,20 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
       <div class="gfilter" role="group" aria-label="Guide filter"><button type="button" data-f="all" aria-pressed="true">All channels</button><button type="button" data-f="fol" aria-pressed="false" id="folfilter">Following</button></div>
       <div class="rows" id="rows"></div>
     </aside>
+<section class="chat" id="chat" aria-label="Chat rooms">
+        <div class="chathead"><h2>Chat rooms</h2><span class="chatcount" id="chcount"></span></div>
+        <p class="chatsub">Talk music with whoever is here. Be kind: no spam, no hate. Preview only: messages here are simulated and are not sent or saved.</p>
+        <div class="rooms" id="rooms" role="tablist" aria-label="Chat rooms"></div>
+        <p class="roomtopic" id="roomtopic"></p>
+        <div class="hosttools" id="hosttools" hidden><button type="button" id="slowtog" aria-pressed="false">Slow mode: off</button><span>Hosts can remove any message in their channel's room.</span></div>
+        <ol class="msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></ol>
+        <form class="chatform" id="chatform" novalidate>
+          <label class="sr" for="chatin">Message</label>
+          <input id="chatin" type="text" maxlength="280" autocomplete="off" placeholder="Say something about the music">
+          <button type="submit" id="chatsend">Send</button>
+        </form>
+        <p class="err" id="chaterr" role="alert"></p>
+      </section>
     </div>
     <div class="rcol">
     <section class="studio" id="studio" aria-label="Program your channel">
@@ -1592,20 +1606,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
         </div>
         </details>
       </section>
-    <section class="chat" id="chat" aria-label="Chat rooms">
-        <div class="chathead"><h2>Chat rooms</h2><span class="chatcount" id="chcount"></span></div>
-        <p class="chatsub">Talk music with whoever is here. Be kind: no spam, no hate. Preview only: messages here are simulated and are not sent or saved.</p>
-        <div class="rooms" id="rooms" role="tablist" aria-label="Chat rooms"></div>
-        <p class="roomtopic" id="roomtopic"></p>
-        <div class="hosttools" id="hosttools" hidden><button type="button" id="slowtog" aria-pressed="false">Slow mode: off</button><span>Hosts can remove any message in their channel's room.</span></div>
-        <ol class="msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></ol>
-        <form class="chatform" id="chatform" novalidate>
-          <label class="sr" for="chatin">Message</label>
-          <input id="chatin" type="text" maxlength="280" autocomplete="off" placeholder="Say something about the music">
-          <button type="submit" id="chatsend">Send</button>
-        </form>
-        <p class="err" id="chaterr" role="alert"></p>
-      </section>
+    
     </div>
 
     <section class="plans" aria-label="Plans">
@@ -1623,13 +1624,13 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
 <script>
 var C=[
-{n:'01',name:'Revive the Music',t:'Sample video title',a:'Sample artist',y:'2024',h:'@revive',vj:'The house channel. Start here.',q:[['Sample video two','Sample artist'],['Sample video three','Sample artist']]},
-{n:'02',name:'Basement Hardcore',t:'Concrete Halo',a:'Marrow',y:'1998',h:'@rowan',vj:'Opening with the loudest three minutes I know.',q:[['Spit and Varnish','Dead Letter Club'],['Kerosene Prayer','Harbor Lights Out']]},
-{n:'03',name:'Late Night Metal',t:'Night Shift Static',a:'Iron Parish',y:'2007',h:'@mika',vj:'Headphones on. Do not skip the bridge.',q:[['Salt Cathedral','Hollow Crown'],['Ashes for Breakfast','Iron Parish']]},
-{n:'04',name:'Bedroom Pop',t:'Paper Moon Drive',a:'Lumen Kid',y:'2019',h:'@sol',vj:'A soft landing after the heavy channels.',q:[['Sunday Fever','Cassette Garden'],['Glow Stick Summer','Lumen Kid']]},
-{n:'05',name:'Sunday Classics',t:'Chrome Heart Rate',a:'Neon Verdict',y:'1986',h:'@ez',vj:'Car-radio picks, in the order I heard them.',q:[['Midnight Telephone','The Paper Hearts'],['Glass Avenue','Neon Verdict']]},
-{n:'06',name:'Live Sessions',t:'Low Tide Radio',a:'Sol Aviary',y:'2023',h:'@rowan',vj:'One take, one room, no overdubs.',q:[['Quiet Engine','Sol Aviary'],['Porchlight','June and the Static']]},
-{n:'07',name:'Grooves of Chaos',t:'Sample video title',a:'Sample artist',y:'2024',h:'@staff',vj:'Staff pick. Hosts will tell you why this one made the list.',q:[['Sample video two','Sample artist'],['Sample video three','Sample artist']]}
+{n:'01',name:'Revive the Music',t:'Sample video title',a:'Sample artist',y:'2024',h:'@revive',vj:'The house channel. Start here.',q:[['Sample video two','Sample artist'],['Sample video three','Sample artist'],['Sample video four','Sample artist'],['Sample video five','Sample artist']]},
+{n:'02',name:'Basement Hardcore',t:'Concrete Halo',a:'Marrow',y:'1998',h:'@rowan',vj:'Opening with the loudest three minutes I know.',q:[['Spit and Varnish','Dead Letter Club'],['Kerosene Prayer','Harbor Lights Out'],['Rust Belt Hymn','Marrow'],['Last Train Out','Dead Letter Club']]},
+{n:'03',name:'Late Night Metal',t:'Night Shift Static',a:'Iron Parish',y:'2007',h:'@mika',vj:'Headphones on. Do not skip the bridge.',q:[['Salt Cathedral','Hollow Crown'],['Ashes for Breakfast','Iron Parish'],['Black Water Hymnal','Hollow Crown'],['Gravity Well','Iron Parish']]},
+{n:'04',name:'Bedroom Pop',t:'Paper Moon Drive',a:'Lumen Kid',y:'2019',h:'@sol',vj:'A soft landing after the heavy channels.',q:[['Sunday Fever','Cassette Garden'],['Glow Stick Summer','Lumen Kid'],['Tangerine Static','Lumen Kid'],['Slow Summer Text','Cassette Garden']]},
+{n:'05',name:'Sunday Classics',t:'Chrome Heart Rate',a:'Neon Verdict',y:'1986',h:'@ez',vj:'Car-radio picks, in the order I heard them.',q:[['Midnight Telephone','The Paper Hearts'],['Glass Avenue','Neon Verdict'],['Taillight Romance','The Paper Hearts'],['Neon Parking Lot','Neon Verdict']]},
+{n:'06',name:'Live Sessions',t:'Low Tide Radio',a:'Sol Aviary',y:'2023',h:'@rowan',vj:'One take, one room, no overdubs.',q:[['Quiet Engine','Sol Aviary'],['Porchlight','June and the Static'],['Back Porch Radio','June and the Static'],['Kitchen Table Blues','Sol Aviary']]},
+{n:'07',name:'Grooves of Chaos',t:'Sample video title',a:'Sample artist',y:'2024',h:'@staff',vj:'Staff pick. Hosts will tell you why this one made the list.',q:[['Sample video two','Sample artist'],['Sample video three','Sample artist'],['Sample video four','Sample artist'],['Sample video five','Sample artist']]}
 ];
 var cur=0;
 function $(id){return document.getElementById(id);}
@@ -1748,6 +1749,7 @@ function renderNext(){
     items=c0.vq;
   }
   nx.classList.toggle('editing',ed);
+  if(!ed)items=items.slice(0,4);
   items.forEach(function(it,k){
     var q=it.q,li=make('li'),th=make('div','thumb');
     li.setAttribute('data-k',k);
