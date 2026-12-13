@@ -1005,6 +1005,21 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 @media (max-width:520px){.vtrmeter{margin-top:6px;padding:5px 6px}.vtrmeter .vbars i{height:10px}}
 
 #app .vtr.warn #vtrtc{color:#ff3b30!important;text-shadow:0 0 8px rgba(255,59,48,.8)}
+
+/* Record mode: the VTR sits right under the video and replaces the TV controls */
+#recmode{display:none}
+#app[data-plan="host"] #recmode{display:inline-flex}
+#app:not([data-plan="host"]) .recdock{display:none!important}
+.recdock{margin-top:12px}
+.recdock .vtr{margin:0}
+.recdock .vtr .sth{display:none}
+.vtrexit{display:none;flex:none;margin-left:auto;min-height:26px;padding:0 10px;border-radius:4px;border:1px solid #000;background:linear-gradient(180deg,#d9dce0,#9a9ea5);color:#15171a;font:700 11px/1 var(--body,sans-serif);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.vtr.docked .vtrexit{display:inline-block}
+.vtr.docked .vtrlamp{margin-left:0}
+.vtr.docked.recording .vtrexit{opacity:.4;pointer-events:none}
+#app[data-plan="host"] .tv.recmode .tvbar{display:none!important}
+#app[data-plan="host"] .tv.recmode{grid-template-columns:minmax(0,1fr)!important}
+#app .tv.recmode ~ .plog{display:none}
 </style>
 
 <div class="wrap" id="join">
@@ -1164,9 +1179,10 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
     <button type="button" data-skin="glass" aria-pressed="false">Glass edge</button>
   </div></details>
         <div class="tv"><div class="exitbar"><button type="button" id="fsexit">Exit full screen</button></div><div class="slot">YouTube player goes here</div><aside class="fschat" id="fschat" aria-label="Chat comments"><div class="fsh"><b>Chat</b><span id="fsroom"></span></div><ol class="fslist" id="fslist"></ol></aside><div class="tvbar" role="group" aria-label="TV controls"><span class="tvlogo" role="img" aria-label="Revive the Music"></span><div class="tvg"><span class="tvl">CH</span><button type="button" class="tb" id="tvchd" aria-label="Channel down" title="Channel down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>CH<span class="chw"> DOWN</span></span></button><button type="button" class="tb" id="tvchu" aria-label="Channel up" title="Channel up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>CH<span class="chw"> UP</span></span></button></div><div class="tvg"><button type="button" class="tb tbw" id="tvshuf" aria-pressed="false" title="Shuffle videos">Shuffle</button></div><div class="tvg vg"><button type="button" class="tb tbi" id="tvmute" aria-pressed="false" aria-label="Mute" title="Mute"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><input type="range" id="tvvol" min="0" max="100" step="1" value="50" aria-label="Volume"><span class="tvr" id="volread" aria-live="polite">VOL 50</span></div><button type="button" class="tb tbi" id="fsbtn" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="en" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="ex" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><span class="grille" aria-hidden="true"></span><span class="led" aria-hidden="true"></span></div></div>
+        <div class="recdock" id="recdock" hidden></div>
         <p class="plog" id="plog" aria-live="polite"></p>
         <p class="fixed">Fixed player box. The TV frame and skins sit outside the player and never cover the video.</p>
-      <div class="favrow"><button type="button" id="follow" aria-pressed="false">Follow channel</button><button type="button" id="fav" aria-pressed="false">Add to favorites</button><span id="favcount"></span></div>
+      <div class="favrow"><button type="button" id="follow" aria-pressed="false">Follow channel</button><button type="button" id="fav" aria-pressed="false">Add to favorites</button><button type="button" id="recmode" aria-pressed="false">Record mode</button><span id="favcount"></span></div>
       <p class="hint">On a touchscreen, swipe up or down on the video to flip.</p>
       </div>
 
@@ -1192,7 +1208,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
         </div>
         <div class="glcard stp vtr" id="introstudio">
           <div class="sth"><span class="stn">3</span><h3>Record intros</h3></div>
-          <div class="vtrtop"><span class="vtrbrand">RTM</span><span class="vtrmodel">VTR-15 &middot; INTRO RECORDER</span><span class="vtrlamp" id="vtrlamp">REC</span></div>
+          <div class="vtrtop"><span class="vtrbrand">RTM</span><span class="vtrmodel">VTR-15 &middot; INTRO RECORDER</span><span class="vtrlamp" id="vtrlamp">REC</span><button type="button" class="vtrexit" id="recexit">Done</button></div>
           <div class="vtrmain">
             <div class="vtrwin" aria-hidden="true"><span class="reel"></span><span class="tape"></span><span class="reel"></span></div>
             <div class="vtrdisp" aria-live="off"><span id="vtrtc">00:00.00</span><small id="vtrsub">MAX 00:15.00</small></div>
@@ -1653,7 +1669,20 @@ function fillIsel(v){
   if(keep&&+keep<v.length)sel.value=keep;
   $('irec').disabled=$('icamf').disabled=$('iuplf').disabled=!v.length;
 }
-$('irec').addEventListener('click',function(){var v=vids(C[cur]);if(!v.length)return;if(rec){stopRec();return;}recordIntro(+$('isel').value,this);});
+
+var vtrCard=$('introstudio'),recHome=document.createElement('span');recHome.hidden=true;vtrCard.parentNode.insertBefore(recHome,vtrCard);
+function recMode(on){
+  on=!!on;if(!on&&rec)return;
+  var dock=$('recdock'),btn=$('recmode');
+  if(on){dock.hidden=false;dock.appendChild(vtrCard);}
+  else{recHome.parentNode.insertBefore(vtrCard,recHome.nextSibling);dock.hidden=true;}
+  vtrCard.classList.toggle('docked',on);tvEl.classList.toggle('recmode',on);
+  btn.setAttribute('aria-pressed',on?'true':'false');btn.textContent=on?'Exit record mode':'Record mode';
+  if(on&&tvEl.scrollIntoView)tvEl.scrollIntoView({block:'start',behavior:'smooth'});
+}
+$('recmode').addEventListener('click',function(){recMode(!vtrCard.classList.contains('docked'));});
+$('recexit').addEventListener('click',function(){recMode(false);});
+$('irec').addEventListener('click',function(){var v=vids(C[cur]);if(!v.length)return;if(rec){stopRec();return;}if(!vtrCard.classList.contains('docked'))recMode(true);recordIntro(+$('isel').value,this);});
 ['icamf','iuplf'].forEach(function(id){$(id).addEventListener('change',function(){var f=this.files&&this.files[0];if(f&&vids(C[cur]).length)handleClipFile(+$('isel').value,f);this.value='';});});
 new MutationObserver(function(){$('istat').textContent=$('plog').textContent;}).observe($('plog'),{childList:true,characterData:true,subtree:true});
 function camFallback(i){
