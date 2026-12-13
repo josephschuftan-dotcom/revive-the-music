@@ -1231,6 +1231,9 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 /* Sign-up preview uses a real copy of the app TV */
 #join #jplayer{background:none;border:0;padding:0;box-shadow:none}
 #join #jtvwrap{margin:0 0 4px}
+
+/* Sign-up: the loop plays by itself, so no play button */
+#join .jpbar{display:none}
 </style>
 
 <div class="wrap" id="join">
@@ -2784,7 +2787,7 @@ chatSync();setTimeout(sim,15000);
 })();
 
 (function(){
-  var JINTRO='';  /* YouTube video ID of the sign-up intro (11 characters) */
+  var JINTRO='S8KBlFZaKz4',JSTART=40;  /* YouTube video ID of the sign-up loop (11 characters) and start second */
   var slot=document.getElementById('jslot'),btn=document.getElementById('jplay'),cap=document.getElementById('jpcap'),join=document.getElementById('join');
   if(!slot||!btn)return;
   function stop(){if(slot.classList.contains('live')){slot.textContent='';slot.classList.remove('live');btn.textContent='Play the intro';}}
@@ -2792,7 +2795,7 @@ chatSync();setTimeout(sim,15000);
     if(!JINTRO)return;
     slot.textContent='';slot.classList.add('live');
     var f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/'+JINTRO+'?autoplay=1&playsinline=1&rel=0';
+    f.src=(typeof ytHost!=='undefined'?ytHost:'https://www.youtube-nocookie.com')+'/embed/'+JINTRO+'?autoplay=1&mute=1&loop=1&playlist='+JINTRO+'&start='+JSTART+'&playsinline=1&rel=0';
     f.title='Revive the Music intro video';
     f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
     f.setAttribute('allowfullscreen','');
@@ -2802,9 +2805,12 @@ chatSync();setTimeout(sim,15000);
   }
   if(!JINTRO){btn.disabled=true;btn.textContent='Intro video coming soon';cap.hidden=true;}
   btn.addEventListener('click',play);
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')stop();});
-  new MutationObserver(function(){if(join.hidden||join.offsetParent===null)stop();}).observe(join,{attributes:true,attributeFilter:['hidden','style','class']});
-  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-go]'))setTimeout(function(){if(join.hidden||join.offsetParent===null)stop();},0);});
+  function shown(){return !join.hidden&&join.offsetParent!==null}
+  function sync(){if(!shown())stop();else if((document.documentElement.removeAttribute('data-skin'),true)&&document.visibilityState==='visible'&&!slot.classList.contains('live'))play()}
+  document.addEventListener('visibilitychange',sync);
+  new MutationObserver(sync).observe(join,{attributes:true,attributeFilter:['hidden','style','class']});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-go],a[href="#join"],a[href="#signup"]'))setTimeout(sync,0);});
+  sync();
 })();
 
 (function(){
