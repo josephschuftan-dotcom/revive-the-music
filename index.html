@@ -1077,6 +1077,11 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app .vtr .revlink .vkey{flex:none;min-height:40px;padding:0 12px}
 .revlerr{margin:0;min-height:0;font:400 15px/1.15 'VT323',ui-monospace,monospace;color:#ff8b82}
 .revlerr:empty{display:none}
+.upnext{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:8px 12px;border-radius:4px;background:linear-gradient(90deg,rgba(23,71,230,.35),rgba(166,77,255,.25));border:1px solid rgba(23,71,230,.7);color:#fff;font:600 14px/1.25 var(--body,sans-serif)}
+.upnext[hidden]{display:none}
+.upnext b{flex:none;padding:3px 8px;border-radius:3px;background:#1747E6;font:700 10px/1 var(--body,sans-serif);letter-spacing:.14em;text-transform:uppercase}
+.upnext span{min-width:0;overflow-wrap:anywhere}
+#app .adnote{margin-top:4px;opacity:.8}
 </style>
 
 <div class="wrap" id="join">
@@ -1236,11 +1241,13 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
     <button type="button" data-skin="glass" aria-pressed="false">Glass edge</button>
   </div></details>
         <div class="tv"><div class="exitbar"><button type="button" id="fsexit">Exit full screen</button></div><div class="slot">YouTube player goes here</div><aside class="fschat" id="fschat" aria-label="Chat comments"><div class="fsh"><b>Chat</b><span id="fsroom"></span></div><ol class="fslist" id="fslist"></ol></aside><div class="tvbar" role="group" aria-label="TV controls"><span class="tvlogo" role="img" aria-label="Revive the Music"></span><div class="tvg"><span class="tvl">CH</span><button type="button" class="tb" id="tvchd" aria-label="Channel down" title="Channel down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>CH<span class="chw"> DOWN</span></span></button><button type="button" class="tb" id="tvchu" aria-label="Channel up" title="Channel up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>CH<span class="chw"> UP</span></span></button></div><div class="tvg"><button type="button" class="tb tbw" id="tvshuf" aria-pressed="false" title="Shuffle videos">Shuffle</button></div><div class="tvg vg"><button type="button" class="tb tbi" id="tvmute" aria-pressed="false" aria-label="Mute" title="Mute"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><input type="range" id="tvvol" min="0" max="100" step="1" value="50" aria-label="Volume"><span class="tvr" id="volread" aria-live="polite">VOL 50</span></div><button type="button" class="tb tbi" id="fsbtn" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="en" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="ex" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><span class="grille" aria-hidden="true"></span><span class="led" aria-hidden="true"></span></div></div>
+        <p class="upnext" id="upnext" hidden><b>Up next</b><span id="upnexttxt"></span></p>
         <div class="recdock" id="recdock" hidden></div>
         <p class="plog" id="plog" aria-live="polite"></p>
         <p class="fixed">Fixed player box. The TV frame and skins sit outside the player and never cover the video.</p>
       <div class="favrow"><button type="button" id="follow" aria-pressed="false">Follow channel</button><button type="button" id="fav" aria-pressed="false">Add to favorites</button><button type="button" id="recmode" aria-pressed="false">Record mode</button><button type="button" id="prem" aria-pressed="false" title="Load videos from standard YouTube so a YouTube Premium sign-in can apply">YouTube Premium mode: off</button><span id="favcount"></span></div>
       <p class="hint">On a touchscreen, swipe up or down on the video to flip.</p>
+      <p class="hint adnote">YouTube may play an ad before some videos. This app never blocks or changes them.</p>
       </div>
 
       <section class="studio" id="studio" aria-label="Program your channel">
@@ -1423,6 +1430,8 @@ window.addEventListener('message',function(e){
   var d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data;}catch(x){return;}
   var vd=d&&d.info&&d.info.videoData;
   if(vd&&vd.video_id&&vd.title)applyMeta(vd.video_id,vd.title,vd.author);
+  var inf=d&&d.info;
+  if(inf&&inf.playerState===1&&upArmed){hideUpNext();if(introFade&&!introFade.done&&(inf.currentTime==null||inf.currentTime<2))startIntroFade();}
 });
 function renderGuide(){
   var rows=$('rows');rows.textContent='';
@@ -1614,7 +1623,8 @@ $('cvlist').addEventListener('click',function(e){
   if(a==='upl'){uploadIntro(i);return;}
   if((a==='intro'||a==='introall')&&v[i].clip){
     var xc=v[i];chainNext=null;clearTimeout(chainT);
-    playClip(xc.clip.url,a==='introall'&&(xc.id||xc.pl)?function(){playIntoVideo(xc.id,xc.pl,(TRANS[xc.clip.trans]||TRANS.cut).vid);}:null,xc.clip.trans?clipOpts(xc.clip):null);
+    if(a==='introall'&&(xc.id||xc.pl))showUpNext(xc);
+    playClip(xc.clip.url,a==='introall'&&(xc.id||xc.pl)?function(){playIntoVideo(xc.id,xc.pl,(TRANS[xc.clip.trans]||TRANS.cut).vid,xc);}:null,xc.clip.trans?clipOpts(xc.clip):null);
     $('plog').textContent=a==='introall'?'Previewing the intro, then "'+xc.t+'" starts by itself.':'Intro preview. In the channel it plays first in this same player, then the video starts.';
     return;
   }
@@ -1623,7 +1633,7 @@ $('cvlist').addEventListener('click',function(e){
     if(!iw){$('plog').textContent='Paste a YouTube video link to your intro clip first (a playlist link will not work).';return;}
     chainNext=null;clearTimeout(chainT);
     if(a==='introall'){
-      if(x.id||x.pl){chainNext={id:x.id,pl:x.pl};chainT=setTimeout(runChain,INTRO_MAX*1000+3000);}
+      if(x.id||x.pl){chainNext={id:x.id,pl:x.pl,x:x};chainT=setTimeout(runChain,INTRO_MAX*1000+3000);}
       else $('plog').textContent='Intro preview. This sample video has no YouTube link, so the preview stops after the intro.';
     }
     playVideo(iw.id,null,{start:iw.start,end:iw.end});
@@ -1685,17 +1695,28 @@ var rec=null;
 function clipClear(x){if(x.clip){try{URL.revokeObjectURL(x.clip.url);}catch(e){}x.clip=null;}}
 var ytHost='https://www.youtube-nocookie.com';
 try{if(localStorage.getItem('rtm-prem')==='1')ytHost='https://www.youtube.com';}catch(e){}
-var TRANS={cut:{out:0.05,vid:0,label:'Cut'},smooth:{out:0.6,vid:1.2,label:'Smooth fade'},long:{out:1.2,vid:2.4,label:'Long fade'}},MIXTARGET=-14,mixAC=null,curClip=null,fadeT=null,fadeVol=null;
+var TRANS={cut:{out:0.05,vid:0,label:'Cut'},smooth:{out:0.6,vid:1.2,label:'Smooth fade'},long:{out:1.2,vid:2.4,label:'Long fade'}},MIXTARGET=-14,mixAC=null,curClip=null,fadeT=null,fadeVol=null,introFade=null,upArmed=false,upT=null;
 function mixCtx(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;try{if(!mixAC)mixAC=new AC();if(mixAC.state==='suspended'&&mixAC.resume)mixAC.resume();}catch(e){return null;}return mixAC;}
 function stopClip(){if(curClip){var c=curClip;curClip=null;c();}}
 function clipOpts(c){return {in:c.in||0,out:c.out||c.dur,mix:!!c.mix,gainDb:c.gainDb||0,fadeIn:c.trans==='cut'?0.02:0.25,fadeOut:(TRANS[c.trans]||TRANS.smooth).out,edit:true};}
-function playIntoVideo(id,pl,volSec){
+function showUpNext(x){
+  if(!x)return;var t=(x.a&&!/^(Video ID|Playlist ID)/.test(x.a)?x.a+' - ':'')+x.t;
+  $('upnexttxt').textContent=t;$('upnext').hidden=false;clearTimeout(upT);upT=setTimeout(hideUpNext,45000);
+}
+function hideUpNext(){$('upnext').hidden=true;upArmed=false;clearTimeout(upT);}
+function armUpNext(){upArmed=true;clearTimeout(upT);upT=setTimeout(hideUpNext,30000);}
+function startIntroFade(){
+  var f=introFade;if(!f||f.done)return;f.done=true;clearInterval(fadeT);
+  fadeVol=0;yt('setVolume',[0]);var st=Date.now();
+  fadeT=setInterval(function(){var k=(Date.now()-st)/(f.sec*1000);if(k>=1){clearInterval(fadeT);fadeVol=null;introFade=null;yt('setVolume',[vol]);return;}fadeVol=Math.round(vol*k);yt('setVolume',[fadeVol]);},120);
+}
+// Fade the video in only once its own playback has started, so an ad's volume is never changed on purpose
+function playIntoVideo(id,pl,volSec,x){
   playVideo(id,pl);
-  clearInterval(fadeT);
-  if(volSec>0){
-    fadeVol=0;var st=Date.now()+1500;
-    fadeT=setInterval(function(){var k=(Date.now()-st)/(volSec*1000);if(k<0)return;if(k>=1){clearInterval(fadeT);fadeVol=null;yt('setVolume',[vol]);return;}fadeVol=Math.round(vol*k);yt('setVolume',[fadeVol]);},120);
-  }
+  introFade=volSec>0?{sec:volSec,done:false}:null;
+  if(x)showUpNext(x);
+  armUpNext();
+  if(introFade)setTimeout(function(){if(introFade&&!introFade.done)introFade=null;},20000);
 }
 function playClip(url,then,o){
   o=o||{};stopClip();
@@ -2065,7 +2086,7 @@ $('revplay').addEventListener('click',function(){if(!take||rec)return;var op=cli
 $('revedit').addEventListener('click',function(){
   if(!take||rec)return;var x=vids(C[cur])[+$('revfor').value];if(!x)return;var t=take,tr=TRANS[t.trans]||TRANS.smooth;
   var op=clipOpts(t);op.tick=tlTick;
-  if(x.id||x.pl){playClip(t.url,function(){tlVideo();playIntoVideo(x.id,x.pl,tr.vid);},op);$('plog').textContent='Previewing the edit: intro, '+tr.label.toLowerCase()+', then "'+x.t+'".';}
+  if(x.id||x.pl){showUpNext(x);playClip(t.url,function(){tlVideo();playIntoVideo(x.id,x.pl,tr.vid,x);},op);$('plog').textContent='Previewing the edit: intro, '+tr.label.toLowerCase()+', then "'+x.t+'".';}
   else{playClip(t.url,null,op);$('plog').textContent='This video has no YouTube link yet. Paste its link below to preview the edit into it.';}
 });
 $('revattach').addEventListener('click',takeAttach);
@@ -2108,10 +2129,10 @@ function recordIntro(i,btn){
     var auto=setTimeout(stopRec,INTRO_MAX*1000);
   }).catch(function(){slotEl.classList.remove('live');slotEl.textContent='YouTube player goes here';btn.textContent='Record intro';camFallback(i);vtrOn(false);});
 }
-function runChain(){clearTimeout(chainT);var c=chainNext;chainNext=null;if(c)playVideo(c.id,c.pl);}
+function runChain(){clearTimeout(chainT);var c=chainNext;chainNext=null;if(c){playVideo(c.id,c.pl);if(c.x)showUpNext(c.x);armUpNext();}}
 function ytId(u){var m=(u||'').match(/(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null;}
 function playVideo(id,pl,opt){
-  clearInterval(fadeT);fadeVol=null;stopClip();
+  clearInterval(fadeT);fadeVol=null;introFade=null;hideUpNext();stopClip();
   nowId=id||null;paintNow();if(id)fetchMeta(id);
   slotEl.textContent='';slotEl.classList.add('live');
   setPlaying(true);
