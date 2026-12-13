@@ -1277,6 +1277,11 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app .top .plansw a:not([aria-current="page"]):not(.back){background:rgba(10,6,5,.8)}
 #app .top .plansw a.back{position:absolute;top:0;right:0;margin:0;background:rgba(10,6,5,.8);color:#fff;border:1px solid rgba(255,255,255,.35);text-decoration:none}
 @media (max-width:520px){#app .top .plansw .vw{display:none}#app .top .plansw{top:8px;left:calc((100% - min(100%,952px))/2 + 5px);right:calc((100% - min(100%,952px))/2 + 5px);gap:3px}#app .top .plansw a{min-height:22px;padding:0 6px;font-size:10px}}
+/* Plan note sits on the bottom-left of the banner backdrop */
+#app .top .plannote{position:absolute;z-index:3;left:calc((100% - min(100%,952px))/2 + 8px);top:calc(4px + min(100cqw,952px)*.3508 - 32px);margin:0;max-width:calc(min(100%,952px) - 16px);padding:3px 9px;font-size:12px;line-height:1.3;color:#fff;background:rgba(10,6,5,.8);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#app .top .plannote:empty{display:none}
+#app .top{container-type:inline-size}
+@media (max-width:520px){#app .top .plannote{left:calc((100% - min(100%,952px))/2 + 5px);top:calc(4px + min(100cqw,952px)*.3508 - 17px);font-size:8.5px;padding:2px 6px;max-width:calc(100% - 10px)}}
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
@@ -1436,10 +1441,11 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
     <img class="banner" id="appbanner" alt="" width="952" height="334"><h1 class="mark" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Revive the Music</h1>
   <nav class="plansw" aria-label="Preview a plan">
       <span class="lbl">Previewing</span>
-      <a href="#watch" data-plan="viewer" data-go="viewer">Viewer</a><a href="#plus" data-plan="plus" data-go="plus"><span class="vw">Viewer </span>Plus</a><a href="#host" data-plan="host" data-go="host">Host</a>
+      <a href="#watch" data-plan="viewer" data-go="viewer">Viewer</a><a href="#plus" data-plan="plus" data-go="plus"><span class="vw">Viewer&nbsp;</span>Plus</a><a href="#host" data-plan="host" data-go="host">Host</a>
       <a class="back" href="#join" data-go="join">Back to sign up</a>
     </nav>
-      <div class="pos" id="pos"></div>
+      <p class="plannote" id="plannote"></p>
+    <div class="pos" id="pos"></div>
   </header>
   <h2 class="phead" id="phead"><span>Program</span> <span class="pp">your channel.</span></h2>
   <h2 class="phead" id="ahead"><span>On</span> <span class="pp">Air</span></h2>
@@ -1447,7 +1453,6 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
     <span class="lbl">Page</span>
     <a href="#host" data-go="host" data-pg="program">Program</a><a href="#onair" data-go="onair" data-pg="air">On Air</a>
   </nav>
-  <p class="plannote" id="plannote"></p>
 
   <div class="grid">
     <div class="lcol">
