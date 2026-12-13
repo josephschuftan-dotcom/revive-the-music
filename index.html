@@ -1131,6 +1131,16 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
   #join .jhero .jc.c4{margin-right:0;margin-left:6%;align-self:flex-start}
 }
 #join .jgrid>section .jplayer{margin-top:0}
+
+/* Sign-up labels: same box, smaller chips so the gaps are wider */
+@media (min-width:860px){
+  #join .jhero .jscatter{gap:clamp(18px,1.75vw,26px)}
+  #join .jhero .jc{font-size:clamp(13px,1.33vw,19px);padding:7px 12px 4px}
+  #join .jhero .jc.c1{margin-left:0}
+  #join .jhero .jc.c2{margin-left:15%}
+  #join .jhero .jc.c3{margin-left:3%}
+  #join .jhero .jc.c4{margin-left:19%}
+}
 </style>
 
 <div class="wrap" id="join">
