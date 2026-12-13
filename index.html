@@ -1082,6 +1082,43 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .upnext b{flex:none;padding:3px 8px;border-radius:3px;background:#1747E6;font:700 10px/1 var(--body,sans-serif);letter-spacing:.14em;text-transform:uppercase}
 .upnext span{min-width:0;overflow-wrap:anywhere}
 #app .adnote{margin-top:4px;opacity:.8}
+
+/* Recorder look D: control room */
+#app #introstudio.vtr{background:#12101a;background-image:none;border:1px solid var(--accent,#1747E6);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 16px -2px color-mix(in srgb,var(--accent,#1747E6) 55%,transparent);padding:10px}
+#app #introstudio .vtrtop{gap:8px;margin-bottom:4px}
+#app #introstudio .vtrmodel{color:#a99fc7;letter-spacing:.16em}
+#app #introstudio .vtrlamp{display:inline-flex;align-items:center;gap:6px;padding:0;background:none;box-shadow:none;animation:none;color:#7f7896;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+#app #introstudio .vtrlamp::before{content:"";width:11px;height:11px;border-radius:50%;background:#3a1512;box-shadow:inset 0 0 0 1px #000}
+#app #introstudio.recording .vtrlamp{background:none;box-shadow:none;color:#fff;animation:none}
+#app #introstudio.recording .vtrlamp::before{background:#ff3b30;box-shadow:0 0 10px #ff3b30;animation:vtrblink 1s steps(2,jump-none) infinite}
+#app #introstudio .vtrmain{display:block}
+#app #introstudio .vtrwin{display:none}
+#app #introstudio .vtrdisp{flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 0 4px;background:none;box-shadow:none}
+#app #introstudio #vtrtc{font-size:54px;line-height:1;color:#fff;text-shadow:0 0 14px color-mix(in srgb,var(--accent,#1747E6) 70%,transparent)}
+#app #introstudio .vtrdisp small{font-size:10px;letter-spacing:.2em;color:#a64dff;opacity:1;text-align:center}
+#app #introstudio .vtrprog{height:6px;margin-top:6px;background:#241f33;box-shadow:none}
+#app #introstudio .vtrprog i{background:var(--accent,#1747E6)}
+#app #introstudio.warn .vtrprog i{background:#ff3b30}
+#app #introstudio .vtrmeter{margin-top:8px;padding:5px 8px;background:#0b0912;box-shadow:inset 0 0 0 1px #241f33}
+#app #introstudio .vtrmeter .vml{color:#a64dff}
+#app #introstudio .vtrmeter .vbars i{background:#1d1a2a;box-shadow:none}
+#app #introstudio .lp{background:#0b0912;box-shadow:inset 0 0 0 1px #241f33}
+#app #introstudio .vtrsel{color:#a99fc7}
+#app #introstudio .vtrsel select{background:#0b0912;color:#e6e8ff;border:1px solid #3a3558;box-shadow:none}
+#app #introstudio .vkey{background:var(--accent,#1747E6);color:var(--on-accent,#fff);border:0;border-radius:6px;box-shadow:none}
+#app #introstudio .vkey:active{transform:scale(.98);box-shadow:none}
+#app #introstudio #iupl,#app #introstudio #revuse{background:color-mix(in srgb,var(--accent,#1747E6) 55%,#1c1430);color:#fff}
+#app #introstudio .vkey.rec,#app #introstudio.recording .vkey.rec{background:#ff3b30;color:#fff;border:0}
+#app #introstudio .vkey.rec i{background:#fff;box-shadow:none}
+#app #introstudio.recording .vkey.rec i{background:#fff;border-radius:2px}
+#app #introstudio #revdisc{background:#26223a;color:#d9d4ee}
+#app #introstudio .vtrexit{background:transparent;color:#c9b8ff;border:1px solid #3a3558}
+#app #introstudio .vtrrev{background:#0e0c16;box-shadow:inset 0 0 0 1px #2a2540}
+#app #introstudio .revqc{background:#0b0912;box-shadow:inset 0 0 0 1px #241f33}
+#app #introstudio .vtrstat,#app #introstudio .revlvl,#app #introstudio .revh span{color:#c9b8ff}
+#app #introstudio .revtr button{background:#1d1a2a;border:0;color:#d9d4ee}
+#app #introstudio .revtr button[aria-pressed="true"]{background:var(--accent,#1747E6);color:var(--on-accent,#fff);box-shadow:0 0 10px -2px var(--accent,#1747E6)}
+#app #introstudio .revlink input{background:#0b0912;border:1px solid #3a3558;color:#e6e8ff;box-shadow:none}
 </style>
 
 <div class="wrap" id="join">
@@ -1272,13 +1309,13 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
         </div>
         <div class="glcard stp vtr" id="introstudio">
           <div class="sth"><span class="stn">3</span><h3>Record intros</h3></div>
-          <div class="vtrtop"><span class="vtrbrand">RTM</span><span class="vtrmodel">VTR-15 &middot; INTRO RECORDER</span><span class="vtrlamp" id="vtrlamp">REC</span><button type="button" class="vtrexit" id="recexit">Done</button></div>
+          <div class="vtrtop"><span class="vtrbrand">RTM</span><span class="vtrmodel">CONTROL ROOM &middot; INTRO</span><span class="vtrlamp" id="vtrlamp">On air</span><button type="button" class="vtrexit" id="recexit">Done</button></div>
           <div class="vtrmain">
             <div class="vtrwin" aria-hidden="true"><span class="reel"></span><span class="tape"></span><span class="reel"></span></div>
             <div class="vtrdisp" aria-live="off"><span id="vtrtc">00:00.00</span><small id="vtrsub">MAX 00:15.00</small></div>
           </div>
-          <div class="vtrmeter" aria-hidden="true"><span class="vml">MIC</span><div class="vbars" id="vtrbars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
           <div class="vtrprog" aria-hidden="true"><i id="vtrfill"></i></div>
+          <div class="vtrmeter" aria-hidden="true"><span class="vml">MIC</span><div class="vbars" id="vtrbars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
           <div class="vtrlive" id="vtrlive" hidden aria-live="off"><span class="lp" id="lpl">Light</span><span class="lp" id="lps">Sound</span></div>
           <label class="vtrsel"><span>Cue</span><select id="isel"></select></label>
           <div class="vtrkeys">
