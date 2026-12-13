@@ -1239,7 +1239,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
         <div class="recdock" id="recdock" hidden></div>
         <p class="plog" id="plog" aria-live="polite"></p>
         <p class="fixed">Fixed player box. The TV frame and skins sit outside the player and never cover the video.</p>
-      <div class="favrow"><button type="button" id="follow" aria-pressed="false">Follow channel</button><button type="button" id="fav" aria-pressed="false">Add to favorites</button><button type="button" id="recmode" aria-pressed="false">Record mode</button><span id="favcount"></span></div>
+      <div class="favrow"><button type="button" id="follow" aria-pressed="false">Follow channel</button><button type="button" id="fav" aria-pressed="false">Add to favorites</button><button type="button" id="recmode" aria-pressed="false">Record mode</button><button type="button" id="prem" aria-pressed="false" title="Load videos from standard YouTube so a YouTube Premium sign-in can apply">YouTube Premium mode: off</button><span id="favcount"></span></div>
       <p class="hint">On a touchscreen, swipe up or down on the video to flip.</p>
       </div>
 
@@ -1683,6 +1683,8 @@ function paintIntro(box,x){
 
 var rec=null;
 function clipClear(x){if(x.clip){try{URL.revokeObjectURL(x.clip.url);}catch(e){}x.clip=null;}}
+var ytHost='https://www.youtube-nocookie.com';
+try{if(localStorage.getItem('rtm-prem')==='1')ytHost='https://www.youtube.com';}catch(e){}
 var TRANS={cut:{out:0.05,vid:0,label:'Cut'},smooth:{out:0.6,vid:1.2,label:'Smooth fade'},long:{out:1.2,vid:2.4,label:'Long fade'}},MIXTARGET=-14,mixAC=null,curClip=null,fadeT=null,fadeVol=null;
 function mixCtx(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;try{if(!mixAC)mixAC=new AC();if(mixAC.state==='suspended'&&mixAC.resume)mixAC.resume();}catch(e){return null;}return mixAC;}
 function stopClip(){if(curClip){var c=curClip;curClip=null;c();}}
@@ -2040,6 +2042,19 @@ function recMode(on){
   if(on&&tvEl.scrollIntoView)tvEl.scrollIntoView({block:'start',behavior:'smooth'});
 }
 $('recmode').addEventListener('click',function(){recMode(!vtrCard.classList.contains('docked'));});
+
+(function(){
+  var b=$('prem');
+  function paint(){var on=ytHost==='https://www.youtube.com';b.setAttribute('aria-pressed',on?'true':'false');b.textContent='YouTube Premium mode: '+(on?'on':'off');}
+  b.addEventListener('click',function(){
+    var on=ytHost!=='https://www.youtube.com';
+    ytHost=on?'https://www.youtube.com':'https://www.youtube-nocookie.com';
+    try{localStorage.setItem('rtm-prem',on?'1':'0');}catch(e){}
+    paint();
+    $('plog').textContent=on?'Premium mode on from the next video. Videos load from standard YouTube so your Premium sign-in can apply. This is not guaranteed in every browser, ads can still appear, and this app never blocks them. YouTube may use these views to personalize your YouTube.':'Premium mode off from the next video. Videos load in YouTube privacy mode again.';
+  });
+  paint();
+})();
 $('recexit').addEventListener('click',function(){recMode(false);});
 $('revin').addEventListener('input',function(){if(!take)return;take.in=Math.min(+this.value,take.out-1>0?take.out-1:0);this.value=take.in;paintRev();});
 $('revout').addEventListener('input',function(){if(!take)return;take.out=Math.max(+this.value,take.in+Math.min(1,take.dur));this.value=take.out;paintRev();});
@@ -2101,7 +2116,7 @@ function playVideo(id,pl,opt){
   slotEl.textContent='';slotEl.classList.add('live');
   setPlaying(true);
   var f=document.createElement('iframe');
-  f.src=pl?'https://www.youtube-nocookie.com/embed/videoseries?list='+pl+'&autoplay=1&playsinline=1&rel=0&enablejsapi=1&widgetid=1':'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&widgetid=1'+(opt&&opt.end?'&start='+opt.start+'&end='+opt.end:'');
+  f.src=pl?ytHost+'/embed/videoseries?list='+pl+'&autoplay=1&playsinline=1&rel=0&enablejsapi=1&widgetid=1':ytHost+'/embed/'+id+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&widgetid=1'+(opt&&opt.end?'&start='+opt.start+'&end='+opt.end:'');
   f.title='YouTube video player';
   f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
   f.setAttribute('allowfullscreen','');
