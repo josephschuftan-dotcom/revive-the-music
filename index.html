@@ -1119,6 +1119,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app #introstudio .revtr button{background:#1d1a2a;border:0;color:#d9d4ee}
 #app #introstudio .revtr button[aria-pressed="true"]{background:var(--accent,#1747E6);color:var(--on-accent,#fff);box-shadow:0 0 10px -2px var(--accent,#1747E6)}
 #app #introstudio .revlink input{background:#0b0912;border:1px solid #3a3558;color:#e6e8ff;box-shadow:none}
+.revqc .qs{font:400 13px/1.3 var(--font-mono,ui-monospace,monospace);color:#8f89a6;overflow-wrap:anywhere}
 </style>
 
 <div class="wrap" id="join">
@@ -1858,32 +1859,48 @@ function liveHint(st,au){
   }
 }
 function videoSamples(url,dur,cb){
-  var vd=document.createElement('video'),out=[],k=0,N=6,fin=false,dim=null,tm;
-  vd.muted=true;vd.playsInline=true;vd.preload='auto';
-  function done(){if(fin)return;fin=true;clearTimeout(tm);vd.onseeked=null;vd.removeAttribute('src');try{vd.load();}catch(e){}cb(out.length?out:null,dim);}
-  function grab(){vd.onseeked=null;try{if(vd.videoWidth){out.push(lumaStats(vd));dim=[vd.videoWidth,vd.videoHeight];}}catch(e){}next();}
+  var vd=document.createElement('video'),out=[],k=0,N=6,fin=false,dim=null,tm,tried=0;
+  vd.muted=true;vd.defaultMuted=true;vd.setAttribute('muted','');vd.playsInline=true;vd.setAttribute('playsinline','');vd.preload='auto';
+  vd.style.cssText='position:fixed;left:-9999px;top:0;width:4px;height:4px;opacity:0;pointer-events:none';
+  document.body.appendChild(vd);
+  function done(){if(fin)return;fin=true;clearTimeout(tm);vd.onseeked=null;try{vd.pause();}catch(e){}vd.removeAttribute('src');try{vd.load();}catch(e){}if(vd.parentNode)vd.parentNode.removeChild(vd);out.tried=tried;cb(out.length?out:null,dim);}
+  function grab(){
+    vd.onseeked=null;tried++;
+    if(vd.readyState>=2&&vd.videoWidth){try{out.push(lumaStats(vd));dim=[vd.videoWidth,vd.videoHeight];}catch(e){}next();return;}
+    var n=0,iv=setInterval(function(){
+      if(fin){clearInterval(iv);return;}
+      n++;
+      if(vd.readyState>=2&&vd.videoWidth){clearInterval(iv);try{out.push(lumaStats(vd));dim=[vd.videoWidth,vd.videoHeight];}catch(e){}next();}
+      else if(n>=8){clearInterval(iv);next();}
+    },100);
+  }
   function next(){
     if(fin)return;if(k>=N){done();return;}
     var d=isFinite(vd.duration)?vd.duration:dur,t=Math.max(0,Math.min(d-0.05,(k+0.5)/N*d));k++;
     var to=setTimeout(grab,1500);vd.onseeked=function(){clearTimeout(to);grab();};
     try{vd.currentTime=t;}catch(e){clearTimeout(to);grab();}
   }
-  tm=setTimeout(done,12000);vd.onerror=done;
+  tm=setTimeout(done,20000);vd.onerror=done;
   vd.onloadedmetadata=function(){
+    var pr;try{pr=vd.play();}catch(e){}
+    if(pr&&pr.then)pr.then(function(){try{vd.pause();}catch(e){}},function(){});
     if(!isFinite(vd.duration)){vd.currentTime=1e101;vd.ontimeupdate=function(){vd.ontimeupdate=null;setTimeout(next,50);};}
-    else next();
+    else setTimeout(next,60);
   };
   vd.src=url;
 }
 function qcBuild(au,vs,dim,dur){
-  var rows=[],add=function(k,lv,msg){rows.push({k:k,lv:lv,msg:msg});};
+  var rows=[],st=[],add=function(k,lv,msg){rows.push({k:k,lv:lv,msg:msg});};
   // picture
-  if(!vs||!vs.length){add('Picture','warn','Could not check the picture in this browser.');}
+  if(!vs||!vs.length){add('Picture','warn','Could not check the picture on this device. Look at the preview yourself before you attach.');}
   else{
     var m=med(vs,'mean'),sd=med(vs,'sd'),ce=med(vs,'center'),ed=med(vs,'edge'),sh=med(vs,'sharp'),ls=lightState(m),back=ed-ce;
-    if(sd<3)add('Picture','fail','No picture. The camera looks covered or off. Tap Record intro to retake.');
+    st.push('brightness '+Math.round(m)+'/255','contrast '+Math.round(sd),'sharpness '+sh.toFixed(1),'face-vs-edge '+Math.round(ce)+'/'+Math.round(ed),vs.length+' frames'+(vs.live?' live':''));
+    if(sd<3&&m<8&&(vs.live||vs.length>=3))add('Picture','fail','No picture. The camera looks covered or off. Tap Record intro to retake.');
+    else if(sd<3&&m<8)add('Picture','warn','The picture looks black, but this device may not have shown the frames. Check the preview before you attach.');
     else{
-      if(ls==='dark')add('Lighting','fail','Too dark. Face a window or put a lamp in front of you, then retake.');
+      if(sd<3&&m<8){}
+      else if(ls==='dark')add('Lighting','fail','Too dark. Face a window or put a lamp in front of you, then retake.');
       else if(ls==='hot')add('Lighting','fail','Overexposed. Turn down the light or move away from the window, then retake.');
       else if(back>45&&ce<75)add('Lighting','fail','Backlit: your face is in shadow. Do not sit in front of a bright window or lamp, then retake.');
       else if(ls==='dim')add('Lighting','warn','A bit dim. More light on your face will look better.');
@@ -1899,6 +1916,7 @@ function qcBuild(au,vs,dim,dur){
   if(!au)add('Sound','warn','Could not check the sound in this browser.');
   else if(au.silent)add('Sound','fail','No sound recorded. Check that your mic is on and allowed, then retake.');
   else{
+    st.push('level '+au.lufs.toFixed(1)+' LUFS','noise floor '+au.floorDb.toFixed(0)+' dB','clipping '+(au.clipFrac*100).toFixed(2)+'%');
     if(au.lufs<-42)add('Sound','fail','Too quiet to use. Speak up or move closer to the mic, then retake.');
     else if(au.lufs<-34)add('Sound','warn','Quiet. The mix can lift it, but closer to the mic sounds cleaner.');
     else add('Sound','ok','Level is good.');
@@ -1912,7 +1930,8 @@ function qcBuild(au,vs,dim,dur){
   }
   if(dur<2)add('Length','warn','Very short ('+dur.toFixed(1)+'s).');
   var fail=rows.some(function(r){return r.lv==='fail';}),warn=rows.some(function(r){return r.lv==='warn';});
-  return {rows:rows,fail:fail,warn:warn};
+  if(dim)st.push(dim[0]+'x'+dim[1]);
+  return {rows:rows,fail:fail,warn:warn,stats:st.join(', ')};
 }
 function paintQC(){
   var box=$('revqc');if(!take)return;box.textContent='';
@@ -1927,6 +1946,7 @@ function paintQC(){
     var i=document.createElement('i'),k=document.createElement('b'),m=document.createElement('span');
     k.textContent=r.k;m.textContent=r.msg;d.appendChild(i);d.appendChild(k);d.appendChild(m);box.appendChild(d);
   });
+  if(q.stats){var qs=document.createElement('div');qs.className='qs';qs.textContent='Measured: '+q.stats;box.appendChild(qs);}
   if(q.fail){var n=document.createElement('div');n.className='qn';n.textContent='This take cannot be attached. Tap Record intro to retake.';box.appendChild(n);}
 }
 var take=null;
@@ -2148,7 +2168,7 @@ function recordIntro(i,btn){
     slotEl.textContent='';slotEl.classList.add('live');
     var pv=document.createElement('video');pv.muted=true;pv.playsInline=true;pv.srcObject=stream;pv.autoplay=true;pv.style.cssText='width:100%;height:100%;display:block;background:#000;object-fit:cover;transform:scaleX(-1)';
     slotEl.appendChild(pv);
-    var vs=[],qcT=setInterval(function(){
+    var vs=[];vs.live=true;var qcT=setInterval(function(){
       if(pv.readyState<2||!pv.videoWidth)return;
       try{var st=lumaStats(pv);if(vs.length<60)vs.push(st);vs.dim=[pv.videoWidth,pv.videoHeight];liveHint(st,meter?meter.read():null);}catch(e){}
     },500);
