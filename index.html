@@ -1180,6 +1180,11 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 @media (max-width:859px){
   #join .jhead{font-size:5.4vw}
 }
+
+/* Sign-up top: headline alone, full width */
+#join .jhero{grid-template-columns:minmax(0,1fr)!important}
+
+@media (min-width:860px){#join .jhead{font-size:min(3.4vw,48px)}}
 </style>
 
 <div class="wrap" id="join">
@@ -1190,7 +1195,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
       <p class="jkick">Videos curated for you and by you</p>
       <h1 class="jhead"><span class="jl">Flip channels.</span><span class="jl jb">Watch your favorite videos for FREE.</span><span class="jl">Style your channel.</span><span class="jl jp">Become a VJ. Program It All.</span></h1>
       </div>
-      <p class="jtext jscatter"><span class="jc c1">Watch 1000s of videos for free.</span> <span class="jc c2">Become a Video Jockey (VJ).</span> <span class="jc c3">Program your own channel with curated playlists,</span> <span class="jc c4">and pick the look of your channel.</span></p>
+      
     </div>
     <section aria-label="Welcome">
       <div class="jplayer" id="jplayer">
