@@ -1213,6 +1213,25 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
 
 
+/* Programming page (Host): the sign-up look. Banner and headline on top, player left, the four steps in a card on the right, guide and chat below. */
+#app .phead{margin:16px 0 8px;text-align:center;font-family:'Anton','Haettenschweiler','Arial Narrow Bold',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;font-size:clamp(34px,8vw,54px);color:#fff}
+#app .phead .pp{background:linear-gradient(90deg,#7A98FF,#C79BFF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#app:not([data-plan="host"]) .phead{display:none}
+#app[data-plan="host"] .stuhead h2{display:none}
+#app[data-plan="host"] .studio{background:var(--panel,#170d09);border:1px solid var(--line,#2a1a12);border-top:4px solid;border-image:linear-gradient(90deg,#1747E6,#A64DFF) 1;padding:16px;margin:0;box-shadow:0 14px 40px -18px rgba(166,77,255,.55),0 6px 22px -14px rgba(23,71,230,.6)}
+@media (min-width:1000px){
+  #app[data-plan="host"] .grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:24px 32px;align-items:start}
+  #app[data-plan="host"] .grid>section[aria-label="Now playing"]{display:contents}
+  #app[data-plan="host"] #area{grid-column:1;grid-row:1}
+  #app[data-plan="host"] .studio{grid-column:2;grid-row:1/span 2}
+  #app[data-plan="host"] .nextwrap{grid-column:1;grid-row:2;align-self:start}
+  #app[data-plan="host"] .grid>aside[aria-label="Channel guide"]{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:32px;align-items:start}
+  #app[data-plan="host"] aside .gtitle,#app[data-plan="host"] aside .gsub,#app[data-plan="host"] aside .gfilter,#app[data-plan="host"] aside .rows{grid-column:1}
+  #app[data-plan="host"] aside .chat{grid-column:2;grid-row:1/span 4;margin-top:0}
+  #app[data-plan="host"] .studio .cvhead{flex-wrap:wrap;row-gap:6px}
+  #app[data-plan="host"] .studio .cvhead .cvtitle{flex:1 1 110px;min-width:110px}
+}
+
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
@@ -1372,6 +1391,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
     <img class="banner" id="appbanner" alt="" width="952" height="334"><h1 class="mark" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Revive the Music</h1>
     <div class="pos" id="pos"></div>
   </header>
+  <h2 class="phead" id="phead"><span>Program</span> <span class="pp">your channel.</span></h2>
   <nav class="plansw" aria-label="Preview a plan">
     <span class="lbl">Previewing</span>
     <a href="#watch" data-plan="viewer" data-go="viewer">Viewer</a><a href="#plus" data-plan="plus" data-go="plus">Viewer Plus</a><a href="#host" data-plan="host" data-go="host">Host</a>
