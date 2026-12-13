@@ -51,6 +51,7 @@ h2{margin:0;font:400 12px/1.4 var(--body);letter-spacing:.1em;text-transform:upp
 .gtitle{margin:0;font:400 44px/1 var(--display);letter-spacing:.04em;text-transform:none;color:var(--text)}
 .gsub{margin:4px 0 16px;color:var(--muted);font-size:14px}
 .rows{display:flex;flex-direction:column;gap:8px}
+.rows>*{flex-shrink:0}
 .row{display:flex;align-items:stretch;width:100%;min-height:76px;padding:0;background:var(--panel);color:var(--text);border:0;border-radius:0;text-align:left;font:inherit;cursor:pointer}
 .row .rn{width:60px;flex-shrink:0;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font:400 34px/1 var(--display)}
 .row .rb{flex:1;min-width:0;padding:10px 14px;display:flex;flex-direction:column;gap:2px;justify-content:center}
@@ -1690,7 +1691,7 @@ window.addEventListener('message',function(e){
   if(inf&&inf.playerState===1&&upArmed){hideUpNext();if(introFade&&!introFade.done&&(inf.currentTime==null||inf.currentTime<2))startIntroFade();}
 });
 function renderGuide(){
-  var rows=$('rows');rows.textContent='';
+  var rows=$('rows'),keep=rows.scrollTop;rows.textContent='';
   if(gfil==='fol'&&!Object.keys(follows).length)rows.appendChild(make('p','gsub','You are not following any channels yet. Tune in to one and press Follow channel.'));
   C.forEach(function(x,i){
     if(gfil==='fol'&&!follows[i])return;
@@ -1714,7 +1715,23 @@ function renderGuide(){
     if(np&&np.id){var im=document.createElement('img');im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.src='https://i.ytimg.com/vi/'+np.id+'/mqdefault.jpg';im.addEventListener('error',function(){im.remove();rt.classList.add('ph');});rt.appendChild(im);}else rt.classList.add('ph');
     b.appendChild(rt);rows.appendChild(b);
   });
+  sizeGuide(keep);
 }
+/* The guide shows 5 channels at a time; the rest scroll inside the list. */
+function sizeGuide(keep){
+  var rows=$('rows'),r=rows.children,n=0,k;
+  rows.style.maxHeight='';rows.style.overflowY='';
+  for(k=0;k<r.length;k++)if(r[k].classList&&r[k].classList.contains('row'))n++;
+  if(n>5&&r[0].offsetHeight){
+    var rs=rows.querySelectorAll('.row'),h=Math.round(rs[5].getBoundingClientRect().top-rs[0].getBoundingClientRect().top-8);
+    if(window.ResizeObserver){if(!sizeGuide.ro)sizeGuide.ro=new ResizeObserver(function(){sizeGuide($('rows').scrollTop);});if(sizeGuide.el!==rs[0]){sizeGuide.ro.disconnect();sizeGuide.el=rs[0];sizeGuide.ro.observe(rs[0]);}}
+    var c=rows.querySelector('.row[aria-current="true"]'),t=c?Math.round(c.getBoundingClientRect().top-rs[0].getBoundingClientRect().top):0;
+    rows.style.maxHeight=h+'px';rows.style.overflowY='auto';
+    if(keep!=null)rows.scrollTop=keep;
+    if(c){if(t<rows.scrollTop)rows.scrollTop=t;else if(t+c.offsetHeight>rows.scrollTop+h)rows.scrollTop=t+c.offsetHeight-h;}
+  }
+}
+(function(){var w=0;if(window.ResizeObserver)new ResizeObserver(function(){var x=$('rows').clientWidth;if(x&&x!==w){w=x;sizeGuide($('rows').scrollTop);}}).observe($('rows'));})();
 var favs={},follows={},gfil='all',vshuf=false,editNext=false;
 function renderFollow(){
   var on=!!follows[cur],b=$('follow'),n=Object.keys(follows).length;
