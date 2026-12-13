@@ -1781,7 +1781,7 @@ function renderNext(){
     items=c0.vq;
   }
   nx.classList.toggle('editing',ed);
-  if(!ed)items=items.slice(0,4);
+  if(!ed)items=items.slice(0,(plan==='host'&&pg==='program')?2:4);
   items.forEach(function(it,k){
     var q=it.q,li=make('li'),th=make('div','thumb');
     li.setAttribute('data-k',k);
@@ -2506,6 +2506,7 @@ var pg='program';
 function setPg(){
   var cur=plan==='host'?pg:'air';
   $('app').setAttribute('data-pg',cur);
+  if(typeof renderNext==='function')renderNext();
   Array.prototype.forEach.call(document.querySelectorAll('.pagesw a[data-pg]'),function(a){
     if(a.getAttribute('data-pg')===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
