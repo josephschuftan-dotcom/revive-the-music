@@ -1211,6 +1211,22 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #join .jsk-b button:hover{border-color:#A64DFF}
 #join .jsk-b button[aria-pressed="true"]{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:#A64DFF;color:#fff}
 #join .jsk-n{margin:8px 0 0;font-size:12px;color:var(--muted)}
+
+/* Sign-up: Style Your TV banner, same look as the Program page */
+#join .jsd{align-self:stretch;margin:0 0 6px}
+#join .jsd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none;border:1px solid rgba(166,77,255,.55);background:var(--panel);font:400 22px/1 var(--logofont);letter-spacing:.08em;text-transform:uppercase;min-height:54px;padding:0 16px;color:#fff}
+#join .jsd>summary::-webkit-details-marker{display:none}
+#join .jsd>summary::after{content:"\25BE";margin-left:auto;font-size:20px;color:#c79bff}
+#join .jsd[open]>summary::after{content:"\25B4"}
+#join .jsd b{font-weight:400;color:#d9b8ff}
+#join .jsd b:not([hidden]){margin-left:-6px}
+#join .jsd b:not([hidden])::before{content:":";margin-right:8px;color:#fff}
+#join .jsd .jsk-b{padding:10px 0 4px;gap:8px}
+#join .jsd .jsk-b button{min-height:44px;padding:0 14px;font:600 13px/1 var(--body);border-radius:0;background:transparent;border:1px solid rgba(23,71,230,.7);color:#fff}
+#join .jsd .jsk-b button:hover{background:rgba(23,71,230,.28)}
+#join .jsd .jsk-b button[aria-pressed="true"]{background:var(--grad,linear-gradient(90deg,#1747E6,#A64DFF));border-color:#A64DFF;color:#fff}
+#join .jsd .jsk-n{flex-basis:100%;margin:2px 0 0}
+@media (max-width:520px){#join .jsd>summary{font-size:19px;min-height:50px;padding:0 12px}}
 </style>
 
 <div class="wrap" id="join">
@@ -1224,27 +1240,24 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
       
     </div>
     <section aria-label="Welcome">
+      <details class="skindet jsd" id="jskins"><summary>Style Your TV<b id="jskname" hidden></b></summary><div class="jsk-b" role="group" aria-label="TV look preview">
+        <button type="button" data-s="basement" aria-pressed="true">Basement</button>
+        <button type="button" data-s="rtm" aria-pressed="false">Revive the Music</button>
+        <button type="button" data-s="metal" aria-pressed="false">Metal</button>
+        <button type="button" data-s="ssgreen" aria-pressed="false">Solid state green</button>
+        <button type="button" data-s="ssorange" aria-pressed="false">Harvest orange</button>
+        <button type="button" data-s="ssblue" aria-pressed="false">Powder blue</button>
+        <button type="button" data-s="ssred" aria-pressed="false">Cherry red</button>
+        <button type="button" data-s="wood" aria-pressed="false">Wood console</button>
+        <button type="button" data-s="arcade" aria-pressed="false">Neon arcade</button>
+        <button type="button" data-s="synth" aria-pressed="false">Synthwave</button>
+        <button type="button" data-s="pinball" aria-pressed="false">Pinball gold</button>
+        <button type="button" data-s="glass" aria-pressed="false">Glass edge</button>
+        <p class="jsk-n">Preview only. Pick your look for real once you're in.</p>
+      </div></details>
       <div class="jplayer" id="jplayer">
         <div class="slot" id="jslot" aria-label="Revive the Music intro video"></div>
         <div class="jpbar"><button type="button" class="gbtn jpplay" id="jplay">Play the intro</button><span class="jpcap" id="jpcap">A quick look at Revive the Music.</span></div>
-      </div>
-      <div class="jskins" id="jskins" role="group" aria-label="Preview a TV look">
-        <p class="jsk-h">Preview a TV look <b id="jskname">Basement</b></p>
-        <div class="jsk-b">
-          <button type="button" data-s="basement" aria-pressed="true">Basement</button>
-          <button type="button" data-s="rtm" aria-pressed="false">Revive the Music</button>
-          <button type="button" data-s="metal" aria-pressed="false">Metal</button>
-          <button type="button" data-s="ssgreen" aria-pressed="false">Solid state green</button>
-          <button type="button" data-s="ssorange" aria-pressed="false">Harvest orange</button>
-          <button type="button" data-s="ssblue" aria-pressed="false">Powder blue</button>
-          <button type="button" data-s="ssred" aria-pressed="false">Cherry red</button>
-          <button type="button" data-s="wood" aria-pressed="false">Wood console</button>
-          <button type="button" data-s="arcade" aria-pressed="false">Neon arcade</button>
-          <button type="button" data-s="synth" aria-pressed="false">Synthwave</button>
-          <button type="button" data-s="pinball" aria-pressed="false">Pinball gold</button>
-          <button type="button" data-s="glass" aria-pressed="false">Glass edge</button>
-        </div>
-        <p class="jsk-n">Preview only. Pick your look for real once you're in.</p>
       </div>
       <a class="gbtn gprimary" href="#watch" data-go="viewer">Watch as a guest</a>
       <p class="gnote">No account needed to watch.</p>
@@ -2829,7 +2842,7 @@ chatSync();setTimeout(sim,15000);
     set.forEach(function(n){box.style.removeProperty(n)});set=[];
     if(id==='basement'){box.classList.remove('jtv')}
     else{var v=vars(id);Object.keys(v).forEach(function(n){box.style.setProperty(n,v[n]);set.push(n)});box.classList.add('jtv')}
-    nm.textContent=label;
+    nm.textContent=label;nm.hidden=false;var dd=row.closest('details')||row;if(dd.tagName==='DETAILS')dd.open=false;
     row.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===id?'true':'false')});
   }
   row.addEventListener('click',function(e){var b=e.target.closest('button[data-s]');if(b)pick(b.getAttribute('data-s'),b.textContent)});
