@@ -1216,46 +1216,51 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 /* Programming page (Host): the sign-up look. Banner and headline on top, player left, the four steps in a card on the right, guide and chat below. */
 #app .phead{margin:10px 0 4px;text-align:center;font-family:'Anton','Haettenschweiler','Arial Narrow Bold',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;font-size:clamp(34px,8vw,54px);color:#fff}
 #app .phead .pp{background:linear-gradient(90deg,#7A98FF,#C79BFF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-#app:not([data-plan="host"]) .phead{display:none}
+#app:not([data-pg="program"]) .phead{display:none}
 /* Host is already on the Host plan, so the Plans comparison is hidden there */
 #app[data-plan="host"] .plans{display:none}
 #app[data-plan="host"] .stuhead h2{display:none}
 #app[data-plan="host"] .studio{background:var(--panel,#170d09);border:1px solid var(--line,#2a1a12);border-top:4px solid;border-image:linear-gradient(90deg,#1747E6,#A64DFF) 1;padding:16px;margin:0;box-shadow:0 14px 40px -18px rgba(166,77,255,.55),0 6px 22px -14px rgba(23,71,230,.6)}
+/* Three pages: Sign up, Program (Host only), On Air (what viewers see, with guide and chat). Program has no guide or chat. */
+#app:not([data-plan="host"]) .pagesw{display:none}
+#app[data-pg="program"] .lcol>aside,#app[data-pg="program"] .chat{display:none!important}
+#app[data-pg="air"] .studio,#app[data-pg="air"] #recmode{display:none!important}
+@media (max-width:999px){#app[data-pg="program"] .grid{grid-template-columns:minmax(0,1fr)}}
 /* Column structure: stacked on phones, two columns on wide screens */
 #app .lcol,#app .rcol,#app .grid>.lcol>section[aria-label="Now playing"]{display:contents}
 #app #area{order:1}#app .studio{order:2}#app .nextwrap{order:3}#app .lcol>aside{order:4}#app .chat{order:5}#app .plans{order:6}
 @media (min-width:860px){
-  #app:not([data-plan="host"]) .lcol,#app:not([data-plan="host"]) .rcol{display:contents}
-  #app:not([data-plan="host"]) .grid>.lcol>section[aria-label="Now playing"]{display:block;grid-column:1;grid-row:1/span 2;order:0}
-  #app:not([data-plan="host"]) .lcol>aside{grid-column:2;grid-row:1;order:0}
-  #app:not([data-plan="host"]) .chat{grid-column:2;grid-row:2;order:0;margin-top:0}
+  #app[data-pg="air"] .lcol,#app[data-pg="air"] .rcol{display:contents}
+  #app[data-pg="air"] .grid>.lcol>section[aria-label="Now playing"]{display:block;grid-column:1;grid-row:1/span 2;order:0}
+  #app[data-pg="air"] .lcol>aside{grid-column:2;grid-row:1;order:0}
+  #app[data-pg="air"] .chat{grid-column:2;grid-row:2;order:0;margin-top:0}
   #app .plans{grid-column:1/-1}
 }
 @media (min-width:1000px){
-  #app[data-plan="host"] .grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px 28px;align-items:start}
-  #app[data-plan="host"] .lcol,#app[data-plan="host"] .rcol{display:flex;flex-direction:column;gap:14px;min-width:0}
-  #app[data-plan="host"] .grid>.lcol>section[aria-label="Now playing"]{display:block}
-  #app[data-plan="host"] .plans{grid-column:1/-1}
-  #app[data-plan="host"] .studio{padding:12px}
-  #app[data-plan="host"] .chat{margin-top:0}
-  #app[data-plan="host"] .studio{gap:8px}
-  #app[data-plan="host"] .studio .glcard{padding:10px}
-  #app[data-plan="host"] .studio .stuhead{gap:8px}
-  #app[data-plan="host"] .studio .stusub{margin:0;font-size:12px}
-  #app[data-plan="host"] .studio .cv{gap:4px}
-  #app[data-plan="host"] .studio .cvhead{flex-wrap:nowrap;gap:6px;padding:4px 6px}
-  #app[data-plan="host"] .studio .cvhead .cvtitle{flex:1 1 40px;min-width:0}
-  #app[data-plan="host"] .studio .cv .grip{min-width:30px;min-height:38px;font-size:18px}
-  #app[data-plan="host"] .studio .cv .mvb{min-width:28px;min-height:19px;height:19px;font-size:11px}
-  #app[data-plan="host"] .studio .cvhead .thumb{width:44px;height:25px}
-  #app[data-plan="host"] .studio .cvhead .pn{font-size:16px;min-width:.9em}
-  #app[data-plan="host"] .studio .cv .tgl{min-height:34px;min-width:0;padding:0 8px;font-size:12px}
-  #app[data-plan="host"] .lcol>aside .gtitle{margin-top:6px}
+  #app[data-pg="program"] .grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px 28px;align-items:start}
+  #app[data-pg="program"] .lcol,#app[data-pg="program"] .rcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+  #app[data-pg="program"] .grid>.lcol>section[aria-label="Now playing"]{display:block}
+  #app[data-pg="program"] .plans{grid-column:1/-1}
+  #app[data-pg="program"] .studio{padding:12px}
+  #app[data-pg="program"] .chat{margin-top:0}
+  #app[data-pg="program"] .studio{gap:8px}
+  #app[data-pg="program"] .studio .glcard{padding:10px}
+  #app[data-pg="program"] .studio .stuhead{gap:8px}
+  #app[data-pg="program"] .studio .stusub{margin:0;font-size:12px}
+  #app[data-pg="program"] .studio .cv{gap:4px}
+  #app[data-pg="program"] .studio .cvhead{flex-wrap:nowrap;gap:6px;padding:4px 6px}
+  #app[data-pg="program"] .studio .cvhead .cvtitle{flex:1 1 40px;min-width:0}
+  #app[data-pg="program"] .studio .cv .grip{min-width:30px;min-height:38px;font-size:18px}
+  #app[data-pg="program"] .studio .cv .mvb{min-width:28px;min-height:19px;height:19px;font-size:11px}
+  #app[data-pg="program"] .studio .cvhead .thumb{width:44px;height:25px}
+  #app[data-pg="program"] .studio .cvhead .pn{font-size:16px;min-width:.9em}
+  #app[data-pg="program"] .studio .cv .tgl{min-height:34px;min-width:0;padding:0 8px;font-size:12px}
+  #app[data-pg="program"] .lcol>aside .gtitle{margin-top:6px}
 }
-#app[data-plan="host"] .studio{container-type:inline-size}
+#app[data-pg="program"] .studio{container-type:inline-size}
 @container (max-width:400px){
-  #app[data-plan="host"] .studio .cvhead{flex-wrap:wrap!important;row-gap:6px}
-  #app[data-plan="host"] .studio .cvhead .cvtitle{flex:1 1 110px!important;min-width:110px!important}
+  #app[data-pg="program"] .studio .cvhead{flex-wrap:wrap!important;row-gap:6px}
+  #app[data-pg="program"] .studio .cvhead .cvtitle{flex:1 1 110px!important;min-width:110px!important}
 }
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
@@ -1421,6 +1426,10 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
     <span class="lbl">Previewing</span>
     <a href="#watch" data-plan="viewer" data-go="viewer">Viewer</a><a href="#plus" data-plan="plus" data-go="plus">Viewer Plus</a><a href="#host" data-plan="host" data-go="host">Host</a>
     <a class="back" href="#join" data-go="join">Back to sign up</a>
+  </nav>
+  <nav class="plansw pagesw" aria-label="Host pages">
+    <span class="lbl">Page</span>
+    <a href="#host" data-go="host" data-pg="program">Program</a><a href="#onair" data-go="onair" data-pg="air">On Air</a>
   </nav>
   <p class="plannote" id="plannote"></p>
 
@@ -2459,21 +2468,29 @@ function setPlanUI(){
   renderFav();
   if(typeof applyIdentity==='function')applyIdentity();
 }
+var pg='program';
+function setPg(){
+  var cur=plan==='host'?pg:'air';
+  $('app').setAttribute('data-pg',cur);
+  Array.prototype.forEach.call(document.querySelectorAll('.pagesw a[data-pg]'),function(a){
+    if(a.getAttribute('data-pg')===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+}
 function setView(name){
   var w=name!=='join';
-  if(w){plan=name;$('app').setAttribute('data-plan',plan);setPlanUI();}
+  if(w){plan=name==='onair'?'host':name;pg=name==='onair'?'air':'program';$('app').setAttribute('data-plan',plan);setPg();setPlanUI();}
   if(w&&typeof applyIdentity==='function')applyIdentity();
   $('join').hidden=w;$('app').hidden=!w;
   try{window.scrollTo(0,0);}catch(e){}
-  try{var h=name==='join'?'#join':name==='plus'?'#plus':name==='host'?'#host':'#watch';if(location.hash!==h)location.hash=h;}catch(e){}
+  try{var h=name==='join'?'#join':name==='plus'?'#plus':name==='host'?'#host':name==='onair'?'#onair':'#watch';if(location.hash!==h)location.hash=h;}catch(e){}
 }
 document.addEventListener('click',function(e){
   var a=e.target.closest('[data-go]');if(!a)return;
   e.preventDefault();setView(a.getAttribute('data-go'));
 });
 function showView(){
-  var pm={'#watch':'viewer','#plus':'plus','#host':'host'},w=!!pm[location.hash];
-  if(w){plan=pm[location.hash];$('app').setAttribute('data-plan',plan);setPlanUI();}
+  var pm={'#watch':'viewer','#plus':'plus','#host':'host','#onair':'onair'},w=!!pm[location.hash];
+  if(w){var nm=pm[location.hash];plan=nm==='onair'?'host':nm;pg=nm==='onair'?'air':'program';$('app').setAttribute('data-plan',plan);setPg();setPlanUI();}
   $('join').hidden=w;$('app').hidden=!w;
   window.scrollTo(0,0);
 }
