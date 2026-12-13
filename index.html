@@ -987,6 +987,24 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app .chhead .tag{font-size:24px;padding:6px 12px 3px}
 
 #app .plannote:empty{display:none}
+
+.vtrmeter{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 8px;border-radius:6px;background:#060303;box-shadow:inset 0 0 0 2px #000}
+.vtrmeter .vml{flex:none;font:700 10px/1 var(--body,sans-serif);letter-spacing:.12em;color:#9aa0a8}
+.vtrmeter .vbars{flex:1;display:flex;gap:2px;min-width:0}
+.vtrmeter .vbars i{flex:1;height:12px;border-radius:1px;background:#1c211c;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.vtrmeter .vbars i.on{background:#34d94a;box-shadow:0 0 6px rgba(52,217,74,.7)}
+.vtrmeter .vbars i.on:nth-child(n+10){background:#f2c230;box-shadow:0 0 6px rgba(242,194,48,.7)}
+.vtrmeter .vbars i.on:nth-child(n+13){background:#ff3b30;box-shadow:0 0 6px rgba(255,59,48,.8)}
+.vtrmeter .vbars i.pk{background:#fff;box-shadow:0 0 5px rgba(255,255,255,.8)}
+.vtrprog{height:5px;margin-top:6px;border-radius:3px;background:#0b0b0d;overflow:hidden;box-shadow:inset 0 0 0 1px #000}
+.vtrprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1747E6,#A64DFF)}
+.vtr.recording .vtrprog i{transition:width .1s linear}
+.vtr.warn .vtrprog i{background:#ff3b30}
+.vtr.warn #vtrtc{color:#ff3b30;animation:vtrblink 1s steps(2,jump-none) infinite}
+.vtr.warn #vtrsub{color:#ff6b62}
+@media (max-width:520px){.vtrmeter{margin-top:6px;padding:5px 6px}.vtrmeter .vbars i{height:10px}}
+
+#app .vtr.warn #vtrtc{color:#ff3b30!important;text-shadow:0 0 8px rgba(255,59,48,.8)}
 </style>
 
 <div class="wrap" id="join">
@@ -1177,8 +1195,10 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
           <div class="vtrtop"><span class="vtrbrand">RTM</span><span class="vtrmodel">VTR-15 &middot; INTRO RECORDER</span><span class="vtrlamp" id="vtrlamp">REC</span></div>
           <div class="vtrmain">
             <div class="vtrwin" aria-hidden="true"><span class="reel"></span><span class="tape"></span><span class="reel"></span></div>
-            <div class="vtrdisp" aria-live="off"><span id="vtrtc">00:00.00</span><small>MAX 00:15.00</small></div>
+            <div class="vtrdisp" aria-live="off"><span id="vtrtc">00:00.00</span><small id="vtrsub">MAX 00:15.00</small></div>
           </div>
+          <div class="vtrmeter" aria-hidden="true"><span class="vml">MIC</span><div class="vbars" id="vtrbars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="vtrprog" aria-hidden="true"><i id="vtrfill"></i></div>
           <label class="vtrsel"><span>Cue</span><select id="isel"></select></label>
           <div class="vtrkeys">
             <button type="button" class="vkey rec" id="irec"><i></i><b>Record intro</b></button>
@@ -1602,7 +1622,31 @@ function uploadIntro(i,cap){
   fi.click();
 }
 function vtrTc(t){t=Math.max(0,Math.min(INTRO_MAX,t||0));var m=Math.floor(t/60),sc=Math.floor(t%60),cs=Math.floor((t-Math.floor(t))*100);$('vtrtc').textContent=(m<10?'0':'')+m+':'+(sc<10?'0':'')+sc+'.'+(cs<10?'0':'')+cs;}
-function vtrOn(on){$('introstudio').classList.toggle('recording',!!on);$('irec').innerHTML='<i></i><b>'+(on?'Stop recording':'Record intro')+'</b>';if(on){vtrTc(0);document.querySelector('.tv').scrollIntoView({block:'center',behavior:'smooth'});}}
+function vtrLeft(left,el){
+  left=Math.max(0,Math.min(INTRO_MAX,left));vtrTc(left);
+  var f=$('vtrfill');if(f)f.style.width=Math.min(100,(INTRO_MAX-left)/INTRO_MAX*100)+'%';
+  $('introstudio').classList.toggle('warn',left<=3);
+}
+function startMeter(stream){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC||!stream.getAudioTracks().length)return null;
+    var ctx=new AC(),src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=1024;src.connect(an);
+    var buf=new Uint8Array(an.fftSize),segs=[].slice.call(document.querySelectorAll('#vtrbars i')),raf=0,run=true,pk=0,pkT=0;
+    function clear(){segs.forEach(function(e){e.classList.remove('on','pk');});}
+    function loop(){
+      if(!run)return;
+      an.getByteTimeDomainData(buf);var sum=0;for(var k=0;k<buf.length;k++){var v=(buf[k]-128)/128;sum+=v*v;}
+      var rms=Math.sqrt(sum/buf.length),db=rms>0.00001?20*Math.log10(rms):-100,lvl=Math.max(0,Math.min(1,(db+60)/60)),n=Math.round(lvl*segs.length),now=Date.now();
+      if(n>=pk){pk=n;pkT=now;}else if(now-pkT>600){pk=Math.max(n,pk-1);pkT=now-450;}
+      segs.forEach(function(e,k){e.classList.toggle('on',k<n);e.classList.toggle('pk',k===pk-1&&pk>n);});
+      raf=requestAnimationFrame(loop);
+    }
+    if(ctx.state==='suspended'&&ctx.resume)ctx.resume();
+    loop();
+    return {stop:function(){run=false;cancelAnimationFrame(raf);try{ctx.close();}catch(e){}clear();}};
+  }catch(e){return null;}
+}
+function vtrOn(on){$('introstudio').classList.toggle('recording',!!on);$('irec').innerHTML='<i></i><b>'+(on?'Stop recording':'Record intro')+'</b>';var sb=$('vtrsub');if(sb)sb.textContent=on?'TIME LEFT':'MAX 00:15.00';if(!on){$('introstudio').classList.remove('warn');var f=$('vtrfill');if(f)f.style.width='0';}if(on){vtrLeft(INTRO_MAX);document.querySelector('.tv').scrollIntoView({block:'center',behavior:'smooth'});}}
 function fillIsel(v){
   var sel=$('isel');if(!sel)return;var keep=sel.value;sel.innerHTML='';
   v.forEach(function(x,k){var o=document.createElement('option');o.value=String(k);o.textContent=(k+1)+'. '+x.t+(introOk(x)?' (has intro)':'');sel.appendChild(o);});
@@ -1621,7 +1665,7 @@ function recordIntro(i,btn){
   if(rec){stopRec();return;}
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||typeof MediaRecorder==='undefined'){camFallback(i);return;}
   navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true}).then(function(stream){
-    var chunks=[],mr=new MediaRecorder(stream),t0=Date.now(),tick;
+    var chunks=[],mr=new MediaRecorder(stream),t0=Date.now(),tick,meter=startMeter(stream),lastLeft=-1;
     rec={mr:mr,stream:stream};
     slotEl.textContent='';slotEl.classList.add('live');
     var pv=document.createElement('video');pv.muted=true;pv.playsInline=true;pv.srcObject=stream;pv.autoplay=true;pv.style.cssText='width:100%;height:100%;display:block;background:#000;object-fit:cover;transform:scaleX(-1)';
@@ -1629,13 +1673,13 @@ function recordIntro(i,btn){
     btn.textContent='Stop recording';vtrOn(true);
     mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
     mr.onstop=function(){
-      clearInterval(tick);clearTimeout(auto);stream.getTracks().forEach(function(t){t.stop();});rec=null;$('irec').textContent='Record intro';vtrOn(false);
+      clearInterval(tick);clearTimeout(auto);if(meter)meter.stop();stream.getTracks().forEach(function(t){t.stop();});rec=null;$('irec').textContent='Record intro';vtrOn(false);
       var dur=Math.min(INTRO_MAX,(Date.now()-t0)/1000);
       if(chunks.length)clipAttach(i,new Blob(chunks,{type:mr.mimeType||'video/webm'}),'recorded',dur);
       else{slotEl.classList.remove('live');slotEl.textContent='YouTube player goes here';setPlaying(false);}
     };
     mr.start();
-    tick=setInterval(function(){vtrTc((Date.now()-t0)/1000);var left=Math.max(0,INTRO_MAX-Math.floor((Date.now()-t0)/1000));$('plog').textContent='Recording... '+left+' seconds left. Tap Stop recording when done.';},250);
+    tick=setInterval(function(){var el=(Date.now()-t0)/1000;vtrLeft(INTRO_MAX-el);var left=Math.max(0,Math.ceil(INTRO_MAX-el));if(left!==lastLeft){lastLeft=left;$('plog').textContent=left<=3?'Stopping in '+left+'...':'Recording... '+left+' seconds left. Tap Stop recording when done.';}},100);
     var auto=setTimeout(stopRec,INTRO_MAX*1000);
   }).catch(function(){slotEl.classList.remove('live');slotEl.textContent='YouTube player goes here';btn.textContent='Record intro';camFallback(i);vtrOn(false);});
 }
