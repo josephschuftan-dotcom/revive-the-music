@@ -1141,6 +1141,16 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
   #join .jhero .jc.c3{margin-left:3%}
   #join .jhero .jc.c4{margin-left:19%}
 }
+
+/* Sign-up labels: same designs, spread across the empty space */
+@media (min-width:860px){
+  #join .jhero .jscatter{gap:clamp(10px,1.1vw,16px);align-items:stretch}
+  #join .jhero .jc{margin:0;padding:7px 14px 4px}
+  #join .jhero .jc.c1{align-self:flex-start;font-size:clamp(14px,1.85vw,26px)}
+  #join .jhero .jc.c2{align-self:flex-end;margin-right:2%;font-size:clamp(14px,1.95vw,27px)}
+  #join .jhero .jc.c3{align-self:flex-start;margin-left:3%;font-size:clamp(13px,1.5vw,19px)}
+  #join .jhero .jc.c4{align-self:flex-end;font-size:clamp(14px,1.85vw,26px)}
+}
 </style>
 
 <div class="wrap" id="join">
