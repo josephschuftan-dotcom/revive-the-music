@@ -1214,24 +1214,47 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
 
 /* Programming page (Host): the sign-up look. Banner and headline on top, player left, the four steps in a card on the right, guide and chat below. */
-#app .phead{margin:16px 0 8px;text-align:center;font-family:'Anton','Haettenschweiler','Arial Narrow Bold',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;font-size:clamp(34px,8vw,54px);color:#fff}
+#app .phead{margin:10px 0 4px;text-align:center;font-family:'Anton','Haettenschweiler','Arial Narrow Bold',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;font-size:clamp(34px,8vw,54px);color:#fff}
 #app .phead .pp{background:linear-gradient(90deg,#7A98FF,#C79BFF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 #app:not([data-plan="host"]) .phead{display:none}
 #app[data-plan="host"] .stuhead h2{display:none}
 #app[data-plan="host"] .studio{background:var(--panel,#170d09);border:1px solid var(--line,#2a1a12);border-top:4px solid;border-image:linear-gradient(90deg,#1747E6,#A64DFF) 1;padding:16px;margin:0;box-shadow:0 14px 40px -18px rgba(166,77,255,.55),0 6px 22px -14px rgba(23,71,230,.6)}
-@media (min-width:1000px){
-  #app[data-plan="host"] .grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:24px 32px;align-items:start}
-  #app[data-plan="host"] .grid>section[aria-label="Now playing"]{display:contents}
-  #app[data-plan="host"] #area{grid-column:1;grid-row:1}
-  #app[data-plan="host"] .studio{grid-column:2;grid-row:1/span 2}
-  #app[data-plan="host"] .nextwrap{grid-column:1;grid-row:2;align-self:start}
-  #app[data-plan="host"] .grid>aside[aria-label="Channel guide"]{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:32px;align-items:start}
-  #app[data-plan="host"] aside .gtitle,#app[data-plan="host"] aside .gsub,#app[data-plan="host"] aside .gfilter,#app[data-plan="host"] aside .rows{grid-column:1}
-  #app[data-plan="host"] aside .chat{grid-column:2;grid-row:1/span 4;margin-top:0}
-  #app[data-plan="host"] .studio .cvhead{flex-wrap:wrap;row-gap:6px}
-  #app[data-plan="host"] .studio .cvhead .cvtitle{flex:1 1 110px;min-width:110px}
+/* Column structure: stacked on phones, two columns on wide screens */
+#app .lcol,#app .rcol,#app .grid>.lcol>section[aria-label="Now playing"]{display:contents}
+#app #area{order:1}#app .studio{order:2}#app .nextwrap{order:3}#app .lcol>aside{order:4}#app .chat{order:5}#app .plans{order:6}
+@media (min-width:860px){
+  #app:not([data-plan="host"]) .lcol,#app:not([data-plan="host"]) .rcol{display:contents}
+  #app:not([data-plan="host"]) .grid>.lcol>section[aria-label="Now playing"]{display:block;grid-column:1;grid-row:1/span 2;order:0}
+  #app:not([data-plan="host"]) .lcol>aside{grid-column:2;grid-row:1;order:0}
+  #app:not([data-plan="host"]) .chat{grid-column:2;grid-row:2;order:0;margin-top:0}
+  #app .plans{grid-column:1/-1}
 }
-
+@media (min-width:1000px){
+  #app[data-plan="host"] .grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px 28px;align-items:start}
+  #app[data-plan="host"] .lcol,#app[data-plan="host"] .rcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+  #app[data-plan="host"] .grid>.lcol>section[aria-label="Now playing"]{display:block}
+  #app[data-plan="host"] .plans{grid-column:1/-1}
+  #app[data-plan="host"] .studio{padding:12px}
+  #app[data-plan="host"] .chat{margin-top:0}
+  #app[data-plan="host"] .studio{gap:8px}
+  #app[data-plan="host"] .studio .glcard{padding:10px}
+  #app[data-plan="host"] .studio .stuhead{gap:8px}
+  #app[data-plan="host"] .studio .stusub{margin:0;font-size:12px}
+  #app[data-plan="host"] .studio .cv{gap:4px}
+  #app[data-plan="host"] .studio .cvhead{flex-wrap:nowrap;gap:6px;padding:4px 6px}
+  #app[data-plan="host"] .studio .cvhead .cvtitle{flex:1 1 40px;min-width:0}
+  #app[data-plan="host"] .studio .cv .grip{min-width:30px;min-height:38px;font-size:18px}
+  #app[data-plan="host"] .studio .cv .mvb{min-width:28px;min-height:19px;height:19px;font-size:11px}
+  #app[data-plan="host"] .studio .cvhead .thumb{width:44px;height:25px}
+  #app[data-plan="host"] .studio .cvhead .pn{font-size:16px;min-width:.9em}
+  #app[data-plan="host"] .studio .cv .tgl{min-height:34px;min-width:0;padding:0 8px;font-size:12px}
+  #app[data-plan="host"] .lcol>aside .gtitle{margin-top:6px}
+}
+#app[data-plan="host"] .studio{container-type:inline-size}
+@container (max-width:400px){
+  #app[data-plan="host"] .studio .cvhead{flex-wrap:wrap!important;row-gap:6px}
+  #app[data-plan="host"] .studio .cvhead .cvtitle{flex:1 1 110px!important;min-width:110px!important}
+}
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
@@ -1400,6 +1423,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
   <p class="plannote" id="plannote"></p>
 
   <div class="grid">
+    <div class="lcol">
     <section aria-label="Now playing">
       <div id="area">
         <div class="chhead"><div class="logo" id="hlogo" aria-hidden="true">Your logo</div><div><b id="hname"></b><span class="badge live" id="livechip" hidden>Live</span>
@@ -1459,7 +1483,24 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
       <p class="hint adnote">YouTube may play an ad before some videos. This app never blocks or changes them.</p>
       </div>
 
-      <section class="studio" id="studio" aria-label="Program your channel">
+
+
+      <div class="nextwrap">
+        <div class="nexthead"><h2>Up next on this channel</h2><button type="button" class="gbtn nxedit" id="nxedit" aria-pressed="false">Edit order</button></div><p class="nxhint" id="nxhint" hidden>Drag the ≡ handle, or tap ▲ ▼, to change the order. This changes your channel lineup.</p>
+        <ul class="next" id="next"></ul>
+      </div>
+
+    </section>
+
+    <aside aria-label="Channel guide">
+      <p class="gtitle" role="heading" aria-level="2">Channel guide</p>
+      <p class="gsub">Tap a channel to tune in.</p>
+      <div class="gfilter" role="group" aria-label="Guide filter"><button type="button" data-f="all" aria-pressed="true">All channels</button><button type="button" data-f="fol" aria-pressed="false" id="folfilter">Following</button></div>
+      <div class="rows" id="rows"></div>
+    </aside>
+    </div>
+    <div class="rcol">
+    <section class="studio" id="studio" aria-label="Program your channel">
         <div class="stuhead"><h2>Program your channel</h2><span class="sub-badge">Host</span></div>
         <p class="stusub">Four steps: add videos, arrange the lineup, record intros, then go live.</p>
         <div class="glcard stp" id="st1">
@@ -1540,20 +1581,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
         </div>
         </details>
       </section>
-
-      <div class="nextwrap">
-        <div class="nexthead"><h2>Up next on this channel</h2><button type="button" class="gbtn nxedit" id="nxedit" aria-pressed="false">Edit order</button></div><p class="nxhint" id="nxhint" hidden>Drag the ≡ handle, or tap ▲ ▼, to change the order. This changes your channel lineup.</p>
-        <ul class="next" id="next"></ul>
-      </div>
-
-    </section>
-
-    <aside aria-label="Channel guide">
-      <p class="gtitle" role="heading" aria-level="2">Channel guide</p>
-      <p class="gsub">Tap a channel to tune in.</p>
-      <div class="gfilter" role="group" aria-label="Guide filter"><button type="button" data-f="all" aria-pressed="true">All channels</button><button type="button" data-f="fol" aria-pressed="false" id="folfilter">Following</button></div>
-      <div class="rows" id="rows"></div>
-      <section class="chat" id="chat" aria-label="Chat rooms">
+    <section class="chat" id="chat" aria-label="Chat rooms">
         <div class="chathead"><h2>Chat rooms</h2><span class="chatcount" id="chcount"></span></div>
         <p class="chatsub">Talk music with whoever is here. Be kind: no spam, no hate. Preview only: messages here are simulated and are not sent or saved.</p>
         <div class="rooms" id="rooms" role="tablist" aria-label="Chat rooms"></div>
@@ -1567,7 +1595,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
         </form>
         <p class="err" id="chaterr" role="alert"></p>
       </section>
-    </aside>
+    </div>
 
     <section class="plans" aria-label="Plans">
       <h2 class="curtitle">Plans</h2>
