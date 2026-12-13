@@ -1269,6 +1269,14 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
   #app[data-pg="program"] .studio .cvhead{flex-wrap:wrap!important;row-gap:6px}
   #app[data-pg="program"] .studio .cvhead .cvtitle{flex:1 1 110px!important;min-width:110px!important}
 }
+/* Preview tabs sit on the backdrop (corners, clear of the logo). They are preview-only and go away in the real app. */
+#app .top{position:relative}
+#app .top .plansw{position:absolute;z-index:3;top:12px;left:calc((100% - min(100%,952px))/2 + 8px);right:calc((100% - min(100%,952px))/2 + 8px);display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0;margin:0;pointer-events:none}
+#app .top .plansw .lbl{display:none}
+#app .top .plansw a{pointer-events:auto;min-height:28px;padding:0 10px;font-size:12px;background:rgba(10,6,5,.8);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);white-space:nowrap}
+#app .top .plansw a:not([aria-current="page"]):not(.back){background:rgba(10,6,5,.8)}
+#app .top .plansw a.back{position:absolute;top:0;right:0;margin:0;background:rgba(10,6,5,.8);color:#fff;border:1px solid rgba(255,255,255,.35);text-decoration:none}
+@media (max-width:520px){#app .top .plansw .vw{display:none}#app .top .plansw{top:8px;left:calc((100% - min(100%,952px))/2 + 5px);right:calc((100% - min(100%,952px))/2 + 5px);gap:3px}#app .top .plansw a{min-height:22px;padding:0 6px;font-size:10px}}
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
@@ -1426,15 +1434,15 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 <div class="wrap" id="app" data-plan="viewer" hidden>
   <header class="top">
     <img class="banner" id="appbanner" alt="" width="952" height="334"><h1 class="mark" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Revive the Music</h1>
-    <div class="pos" id="pos"></div>
+  <nav class="plansw" aria-label="Preview a plan">
+      <span class="lbl">Previewing</span>
+      <a href="#watch" data-plan="viewer" data-go="viewer">Viewer</a><a href="#plus" data-plan="plus" data-go="plus"><span class="vw">Viewer </span>Plus</a><a href="#host" data-plan="host" data-go="host">Host</a>
+      <a class="back" href="#join" data-go="join">Back to sign up</a>
+    </nav>
+      <div class="pos" id="pos"></div>
   </header>
   <h2 class="phead" id="phead"><span>Program</span> <span class="pp">your channel.</span></h2>
   <h2 class="phead" id="ahead"><span>On</span> <span class="pp">Air</span></h2>
-  <nav class="plansw" aria-label="Preview a plan">
-    <span class="lbl">Previewing</span>
-    <a href="#watch" data-plan="viewer" data-go="viewer">Viewer</a><a href="#plus" data-plan="plus" data-go="plus">Viewer Plus</a><a href="#host" data-plan="host" data-go="host">Host</a>
-    <a class="back" href="#join" data-go="join">Back to sign up</a>
-  </nav>
   <nav class="plansw pagesw" aria-label="Host pages">
     <span class="lbl">Page</span>
     <a href="#host" data-go="host" data-pg="program">Program</a><a href="#onair" data-go="onair" data-pg="air">On Air</a>
