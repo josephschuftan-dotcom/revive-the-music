@@ -1221,9 +1221,9 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app[data-plan="host"] .plans{display:none}
 #app[data-plan="host"] .stuhead h2{display:none}
 #app[data-plan="host"] .studio{background:var(--panel,#170d09);border:1px solid var(--line,#2a1a12);border-top:4px solid;border-image:linear-gradient(90deg,#1747E6,#A64DFF) 1;padding:16px;margin:0;box-shadow:0 14px 40px -18px rgba(166,77,255,.55),0 6px 22px -14px rgba(23,71,230,.6)}
-/* Three pages: Sign up, Program (Host only), On Air (what viewers see, with guide and chat). Program has no guide or chat. */
+/* Three pages: Sign up, Program (Host only), On Air (what viewers see, with guide and chat). Program has no guide; chat stays so hosts can moderate and talk with viewers. */
 #app:not([data-plan="host"]) .pagesw{display:none}
-#app[data-pg="program"] .lcol>aside,#app[data-pg="program"] .chat{display:none!important}
+#app[data-pg="program"] .lcol>aside{display:none!important}
 #app[data-pg="air"] .studio,#app[data-pg="air"] #recmode{display:none!important}
 @media (max-width:999px){#app[data-pg="program"] .grid{grid-template-columns:minmax(0,1fr)}}
 /* Column structure: stacked on phones, two columns on wide screens */
