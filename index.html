@@ -1064,6 +1064,19 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .revqc .qr b{font:700 9px/1.5 var(--body,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#9aa0a8}
 .revqc .qr.warn{color:#ffd35a}.revqc .qr.fail{color:#ff8b82}
 .revqc .qn{font:400 15px/1.15 'VT323',ui-monospace,monospace;color:#ff8b82}
+
+.revtl{position:relative;display:flex;height:30px;border-radius:5px;overflow:hidden;background:#0b0b0d;box-shadow:inset 0 0 0 2px #000}
+.revtl .tl{display:flex;align-items:center;justify-content:center;min-width:0;flex:1 1 0;padding:0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 9px/1 var(--body,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.revtl .i{background:linear-gradient(90deg,#1747E6,#3d6bff)}
+.revtl .f{background:linear-gradient(90deg,#3d6bff,#111);color:#cfd6ff}
+.revtl .v{background:linear-gradient(90deg,#111,#7a3ad0 40%,#A64DFF)}
+.revtl .ph{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 6px #fff;pointer-events:none}
+.revlink{display:flex;gap:6px;align-items:stretch}
+.revlink input{flex:1;min-width:0;min-height:40px;padding:0 10px;background:#0a0b0c;color:#ffb3ab;border:2px solid #000;border-radius:4px;box-shadow:0 1px 0 rgba(255,255,255,.18);font:400 16px/1 'VT323',ui-monospace,monospace;letter-spacing:.03em}
+.revlink input::placeholder{color:#7f8590}
+#app .vtr .revlink .vkey{flex:none;min-height:40px;padding:0 12px}
+.revlerr{margin:0;min-height:0;font:400 15px/1.15 'VT323',ui-monospace,monospace;color:#ff8b82}
+.revlerr:empty{display:none}
 </style>
 
 <div class="wrap" id="join">
@@ -1273,6 +1286,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
               <button type="button" class="vkey" id="revplay"><i>&#9654;</i><b>Preview intro</b></button>
               <button type="button" class="vkey" id="revedit" disabled><i>&#9654;</i><b>Preview edit into video</b></button>
             </div>
+            <div class="revtl" id="revtl" aria-hidden="true"><span class="tl i" id="tli">Intro</span><span class="tl f" id="tlf">Fade</span><span class="tl v" id="tlv">Video</span><i class="ph" id="tlph"></i></div>
             <div class="revgrp"><span class="revl">Trim</span>
               <div class="revtrim"><span>Start</span><input type="range" id="revin" min="0" max="15" step="0.1" value="0" aria-label="Intro start"><output id="revinv">0.0s</output>
               <span>End</span><input type="range" id="revout" min="0" max="15" step="0.1" value="15" aria-label="Intro end"><output id="revoutv">15.0s</output></div></div>
@@ -1281,6 +1295,8 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
             <div class="revgrp"><span class="revl">Audio</span>
               <div class="revaud"><label class="revchk"><input type="checkbox" id="revmix" checked> Broadcast mix</label><span class="revlvl" id="revlvl">Measuring level...</span></div></div>
             <label class="vtrsel revfor"><span>Which video is this intro for?</span><select id="revfor"></select></label>
+            <div class="revlink"><input type="text" id="revlink" inputmode="url" autocomplete="off" placeholder="Or paste the video's YouTube link" aria-label="YouTube link of the video this intro is for"><button type="button" class="vkey" id="revuse"><b>Use link</b></button></div>
+            <p class="revlerr" id="revlerr" role="alert"></p>
             <div class="vtrkeys revkeys">
               <button type="button" class="vkey" id="revattach" disabled><i>&#10003;</i><b>Attach intro</b></button>
               <button type="button" class="vkey" id="revdisc"><i>&#10005;</i><b>Discard take</b></button>
@@ -1396,7 +1412,7 @@ function paintNow(){try{renderGuide();}catch(e){}var c=C[cur],v=vids(c),np=null;
 function applyMeta(id,title,author){
   var ch=false;
   C.forEach(function(c){(c.v||[]).forEach(function(x){if(x.id===id&&title&&(x.t!==title||(author&&x.a!==author))){x.t=title;if(author)x.a=author;x.meta=true;ch=true;}});});
-  if(ch){renderCur();paintNow();}
+  if(ch){renderCur();paintNow();if(take)fillRevFor();}
 }
 function fetchMeta(id){
   if(!id||!window.fetch)return;
@@ -1574,7 +1590,7 @@ function renderCur(fi,fd){
       ib.appendChild(fl);
       ib.appendChild(make('p','introstat',''));
       var br=make('div','introbtns');
-      [['intro','Play intro'],['introall','Intro, then video'],['introrm','Remove intro']].forEach(function(d){
+      [['intro','Play intro'],['introall','Intro, then video']].concat(x.clip&&x.clip.blob?[['introedit','Edit intro']]:[],[['introrm','Remove intro']]).forEach(function(d){
         var bb=make('button','rm',d[1]);bb.type='button';bb.setAttribute('data-act',d[0]);bb.setAttribute('data-i',i);br.appendChild(bb);
       });
       ib.appendChild(br);
@@ -1593,6 +1609,7 @@ function renderCur(fi,fd){
 $('cvlist').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
   var v=vids(C[cur]),i=+b.getAttribute('data-i'),a=b.getAttribute('data-act'),j;
+  if(a==='introedit'){takeFromClip(i);return;}
   if(a==='rec'){recordIntro(i,b);return;}
   if(a==='upl'){uploadIntro(i);return;}
   if((a==='intro'||a==='introall')&&v[i].clip){
@@ -1715,6 +1732,7 @@ function playClip(url,then,o){
       if(fo>0&&end)f=Math.min(f,(end-ct)/fo);
       level(f);vd.style.opacity=(fo>0&&end)?Math.max(0,Math.min(1,(end-ct)/fo)):1;
     }
+    if(o.tick)o.tick(ct);
     if(end&&ct>=end-0.03){finish();return;}
     raf=requestAnimationFrame(loop);
   }
@@ -1852,7 +1870,7 @@ function paintQC(){
   if(q.fail){var n=document.createElement('div');n.className='qn';n.textContent='This take cannot be attached. Tap Record intro to retake.';box.appendChild(n);}
 }
 var take=null;
-function takeDrop(){if(take){try{URL.revokeObjectURL(take.url);}catch(e){}take=null;}$('vtrrev').hidden=true;}
+function takeDrop(){if(take){if(take.reopen===undefined){try{URL.revokeObjectURL(take.url);}catch(e){}}take=null;}$('vtrrev').hidden=true;}
 function fmtS(t){return (Math.round(t*10)/10).toFixed(1)+'s';}
 function paintRev(){
   if(!take)return;
@@ -1867,13 +1885,15 @@ function paintRev(){
   else if(take.lufs==='silent')l.textContent='No sound heard in this take. Check your mic.';
   else if(take.mix)l.textContent='Level '+take.lufs.toFixed(1)+' to '+(take.lufs+take.gainDb).toFixed(1)+' LUFS ('+(take.gainDb>=0?'+':'')+take.gainDb.toFixed(1)+' dB), limited at -2 dB';
   else l.textContent='Level '+take.lufs.toFixed(1)+' LUFS, unmixed';
+  paintTL();
   var chosen=$('revfor').value!=='';
   var blocked=!take.qc||take.qc.fail;$('revattach').disabled=!chosen||blocked;$('revedit').disabled=!chosen;
 }
-function fillRevFor(){
-  var v=vids(C[cur]),sel=$('revfor');sel.innerHTML='';
+function fillRevFor(pick){
+  var v=vids(C[cur]),sel=$('revfor'),keep=(pick!==undefined&&pick!==null)?String(pick):sel.value;sel.innerHTML='';
   var o0=document.createElement('option');o0.value='';o0.textContent=v.length?'Choose a video...':'Add a video to the lineup first';sel.appendChild(o0);
-  v.forEach(function(x,k){var o=document.createElement('option');o.value=String(k);o.textContent=(k+1)+'. '+x.t+(introOk(x)?' (replace its intro)':'');sel.appendChild(o);});
+  v.forEach(function(x,k){var o=document.createElement('option');o.value=String(k);o.textContent=(k+1)+'. '+x.t+(x.id||x.pl?'':' (no link yet)')+(introOk(x)&&!(take&&take.reopen===k)?' (replace its intro)':'');sel.appendChild(o);});
+  if(keep!==''&&+keep<v.length)sel.value=keep;
 }
 function takeNew(blob,kind,dur,vs,dim){
   takeDrop();
@@ -1900,10 +1920,54 @@ function takeNew(blob,kind,dur,vs,dim){
   else videoSamples(mine.url,mine.dur,function(o,d){if(take!==mine)return;vRes=o;if(d)dim=d;vDone=true;qcTry();});
   paintQC();
 }
+function paintTL(){
+  if(!take)return;
+  var len=Math.max(0.5,take.out-take.in),tr=TRANS[take.trans]||TRANS.smooth,fo=Math.min(tr.out,len*0.6);
+  var a=$('tli'),f=$('tlf'),v=$('tlv');
+  a.style.flexGrow=String(Math.max(0.1,len-fo));f.style.flexGrow=String(Math.max(0.25,fo));v.style.flexGrow='4';
+  a.textContent='Intro '+fmtS(len);f.textContent=tr.out<=0.05?'Cut':'Fade';v.textContent=tr.vid>0?'Video fades in':'Video';
+  var ph=$('tlph');ph.style.transition='none';ph.style.left='0%';
+}
+function tlTick(ct){
+  if(!take)return;var len=Math.max(0.5,take.out-take.in),ph=$('tlph');
+  ph.style.transition='none';ph.style.left=Math.max(0,Math.min(100,(ct-take.in)/(len+4)*100))+'%';
+}
+function tlVideo(){
+  if(!take)return;var len=Math.max(0.5,take.out-take.in),ph=$('tlph');
+  ph.style.transition='none';ph.style.left=(len/(len+4)*100)+'%';
+  void ph.offsetWidth;ph.style.transition='left 4s linear';ph.style.left='100%';
+}
+function useRevLink(){
+  var raw=$('revlink').value.trim(),er=$('revlerr');er.textContent='';
+  if(!raw){er.textContent='Paste a YouTube video link first.';return;}
+  if(/youtube\.com\/playlist\?/.test(raw)){er.textContent='That is a playlist. Paste the link to one video.';return;}
+  var id=ytId(raw);
+  if(!id){er.textContent='That is not a YouTube video link. Use youtube.com/watch?v=... or youtu.be/...';return;}
+  var v=vids(C[cur]),k=-1,j,c0=$('revfor').value,sel=c0!==''?v[+c0]:null;
+  for(j=0;j<v.length;j++){if(v[j].id===id){k=j;break;}}
+  if(k<0){
+    if(sel&&!sel.id&&!sel.pl){sel.id=id;sel.a='Video ID '+id;k=+c0;}
+    else{v.push({t:'Title loads from YouTube',a:'Video ID '+id,id:id,s:'0:00',e:'',note:''});k=v.length-1;}
+    renderCur();fetchMeta(id);refreshProgram();
+  }
+  $('revlink').value='';fillRevFor(k);paintRev();
+  $('plog').textContent='Linked. Tap Preview edit into video to hear the intro lead into it.';
+}
+function takeFromClip(i){
+  var x=vids(C[cur])[i];if(!x||!x.clip||!x.clip.blob)return;var c=x.clip;
+  if(take)takeDrop();
+  take={blob:c.blob,url:c.url,kind:c.kind,dur:c.rawDur||c.dur,in:c.in||0,out:c.out||c.dur,trans:c.trans||'smooth',mix:!!c.mix,gainDb:c.gainDb||0,lufs:c.lufs,qc:c.qc||null,reopen:i};
+  fillRevFor(i);$('vtrrev').hidden=false;paintQC();paintRev();
+  if(!vtrCard.classList.contains('docked'))recMode(true);
+  $('plog').textContent='Editing the intro on "'+x.t+'". Change the trim, edit or mix, then tap Attach intro to save.';
+}
 function takeAttach(){
   if(!take||!take.qc||take.qc.fail)return;var v=vids(C[cur]),i=+$('revfor').value,x=v[i];if(!x)return;
-  clipClear(x);x.intro='';x.introS='';
-  x.clip={url:take.url,kind:take.kind,dur:take.out-take.in,in:take.in,out:take.out,trans:take.trans,mix:take.mix,gainDb:take.gainDb,lufs:take.lufs};
+  if(take.reopen!==undefined){var vo=v[take.reopen];if(vo&&vo.clip&&vo.clip.url===take.url)vo.clip=null;if(vo&&vo!==x&&vo.clip===null){}}
+  else clipClear(x);
+  if(x.clip&&x.clip.url!==take.url)clipClear(x);
+  x.intro='';x.introS='';
+  x.clip={url:take.url,blob:take.blob,kind:take.kind,dur:take.out-take.in,rawDur:take.dur,in:take.in,out:take.out,trans:take.trans,mix:take.mix,gainDb:take.gainDb,lufs:take.lufs,qc:take.qc};
   take=null;$('vtrrev').hidden=true;x.open=true;stopClip();
   renderCur(i,'tgl');renderNext();
   $('plog').textContent='Intro attached to "'+x.t+'". Tap Play intro + video to hear the edit.';
@@ -1982,14 +2046,18 @@ $('revout').addEventListener('input',function(){if(!take)return;take.out=Math.ma
 $('revtr').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!take)return;take.trans=b.getAttribute('data-t');paintRev();});
 $('revmix').addEventListener('change',function(){if(take){take.mix=this.checked;paintRev();}});
 $('revfor').addEventListener('change',paintRev);
-$('revplay').addEventListener('click',function(){if(!take||rec)return;playClip(take.url,null,clipOpts(take));$('plog').textContent='Previewing your intro with the '+(take.mix?'broadcast mix':'raw audio')+'.';});
+$('revplay').addEventListener('click',function(){if(!take||rec)return;var op=clipOpts(take);op.tick=tlTick;playClip(take.url,null,op);$('plog').textContent='Previewing your intro with the '+(take.mix?'broadcast mix':'raw audio')+'.';});
 $('revedit').addEventListener('click',function(){
   if(!take||rec)return;var x=vids(C[cur])[+$('revfor').value];if(!x)return;var t=take,tr=TRANS[t.trans]||TRANS.smooth;
-  if(x.id||x.pl){playClip(t.url,function(){playIntoVideo(x.id,x.pl,tr.vid);},clipOpts(t));$('plog').textContent='Previewing the edit: intro, '+tr.label.toLowerCase()+', then "'+x.t+'".';}
-  else{playClip(t.url,null,clipOpts(t));$('plog').textContent='This sample video has no YouTube link, so the preview stops after the intro.';}
+  var op=clipOpts(t);op.tick=tlTick;
+  if(x.id||x.pl){playClip(t.url,function(){tlVideo();playIntoVideo(x.id,x.pl,tr.vid);},op);$('plog').textContent='Previewing the edit: intro, '+tr.label.toLowerCase()+', then "'+x.t+'".';}
+  else{playClip(t.url,null,op);$('plog').textContent='This video has no YouTube link yet. Paste its link below to preview the edit into it.';}
 });
 $('revattach').addEventListener('click',takeAttach);
-$('revdisc').addEventListener('click',function(){stopClip();takeDrop();slotEl.classList.remove('live');slotEl.textContent='YouTube player goes here';setPlaying(false);$('plog').textContent='Take discarded.';});
+$('revuse').addEventListener('click',useRevLink);
+$('revlink').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();useRevLink();}});
+$('revlink').addEventListener('input',function(){$('revlerr').textContent='';});
+$('revdisc').addEventListener('click',function(){var wasEdit=take&&take.reopen!==undefined;stopClip();takeDrop();slotEl.classList.remove('live');slotEl.textContent='YouTube player goes here';setPlaying(false);$('plog').textContent=wasEdit?'Edit cancelled. The intro is unchanged.':'Take discarded.';});
 $('irec').addEventListener('click',function(){var v=vids(C[cur]);if(!v.length)return;if(rec){stopRec();return;}if(!vtrCard.classList.contains('docked'))recMode(true);recordIntro(+$('isel').value,this);});
 ['icamf','iuplf'].forEach(function(id){$(id).addEventListener('change',function(){var f=this.files&&this.files[0];if(f&&vids(C[cur]).length)handleClipFile(+$('isel').value,f);this.value='';});});
 new MutationObserver(function(){$('istat').textContent=$('plog').textContent;}).observe($('plog'),{childList:true,characterData:true,subtree:true});
