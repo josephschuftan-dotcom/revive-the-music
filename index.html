@@ -1190,6 +1190,27 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #join .jhl{text-align:center}
 #join .jhead,#join .jkick{text-align:center}
 @media (min-width:860px){#join .jhead{font-size:min(3.8vw,54px)}}
+
+/* Sign-up: bigger player, smaller form, skin preview */
+@media (min-width:860px){
+  .jgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr);gap:40px}
+  #join .jplayer{max-width:none}
+  #join .jform{padding:14px 16px 16px;gap:9px}
+  #join .jform .curtitle{font-size:clamp(24px,2.4vw,32px);padding-bottom:9px}
+  #join .jform .jf input{padding-top:7px;padding-bottom:7px}
+  #join .jform legend{font-size:15px}
+  #join .jform .jgo{padding-top:10px;padding-bottom:10px}
+}
+#join .jplayer.jtv{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px 14px 12px;box-shadow:0 0 0 1px var(--line),0 0 26px -6px var(--accent)}
+#join .jplayer.jtv .slot{box-shadow:0 0 0 3px var(--well,#000),0 0 0 4px var(--accent)}
+#join .jskins{align-self:stretch;margin-top:14px}
+#join .jsk-h{margin:0 0 8px;font:400 15px/1 var(--logofont);letter-spacing:.1em;text-transform:uppercase;color:var(--rtm-text)}
+#join .jsk-h b{font-weight:400;margin-left:8px;color:#fff}
+#join .jsk-b{display:flex;flex-wrap:wrap;gap:6px}
+#join .jsk-b button{font:inherit;font-size:12px;padding:5px 10px;border:1px solid #3a2f2b;background:#1a120f;color:#e8e1dc;border-radius:3px;cursor:pointer}
+#join .jsk-b button:hover{border-color:#A64DFF}
+#join .jsk-b button[aria-pressed="true"]{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:#A64DFF;color:#fff}
+#join .jsk-n{margin:8px 0 0;font-size:12px;color:var(--muted)}
 </style>
 
 <div class="wrap" id="join">
@@ -1206,6 +1227,24 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
       <div class="jplayer" id="jplayer">
         <div class="slot" id="jslot" aria-label="Revive the Music intro video"></div>
         <div class="jpbar"><button type="button" class="gbtn jpplay" id="jplay">Play the intro</button><span class="jpcap" id="jpcap">A quick look at Revive the Music.</span></div>
+      </div>
+      <div class="jskins" id="jskins" role="group" aria-label="Preview a TV look">
+        <p class="jsk-h">Preview a TV look <b id="jskname">Basement</b></p>
+        <div class="jsk-b">
+          <button type="button" data-s="basement" aria-pressed="true">Basement</button>
+          <button type="button" data-s="rtm" aria-pressed="false">Revive the Music</button>
+          <button type="button" data-s="metal" aria-pressed="false">Metal</button>
+          <button type="button" data-s="ssgreen" aria-pressed="false">Solid state green</button>
+          <button type="button" data-s="ssorange" aria-pressed="false">Harvest orange</button>
+          <button type="button" data-s="ssblue" aria-pressed="false">Powder blue</button>
+          <button type="button" data-s="ssred" aria-pressed="false">Cherry red</button>
+          <button type="button" data-s="wood" aria-pressed="false">Wood console</button>
+          <button type="button" data-s="arcade" aria-pressed="false">Neon arcade</button>
+          <button type="button" data-s="synth" aria-pressed="false">Synthwave</button>
+          <button type="button" data-s="pinball" aria-pressed="false">Pinball gold</button>
+          <button type="button" data-s="glass" aria-pressed="false">Glass edge</button>
+        </div>
+        <p class="jsk-n">Preview only. Pick your look for real once you're in.</p>
       </div>
       <a class="gbtn gprimary" href="#watch" data-go="viewer">Watch as a guest</a>
       <p class="gnote">No account needed to watch.</p>
@@ -2759,5 +2798,40 @@ chatSync();setTimeout(sim,15000);
   if(sg){new MutationObserver(function(){if(sg.title!==sg.textContent)sg.title=sg.textContent;}).observe(sg,{childList:true,characterData:true,subtree:true});sg.title=sg.textContent;sg.setAttribute('role','button');sg.tabIndex=0;sg.setAttribute('aria-expanded','false');
     function tg(){var on=sg.classList.toggle('full');sg.setAttribute('aria-expanded',on?'true':'false');}
     sg.addEventListener('click',tg);sg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});}
+})();
+</script>
+
+<script>
+(function(){
+  var box=document.getElementById('jplayer'),row=document.getElementById('jskins'),nm=document.getElementById('jskname');
+  if(!box||!row)return;
+  var set=[];
+  function vars(id){
+    var out={},attr='data-skin="'+id+'"';
+    function walk(rs){
+      for(var j=0;j<rs.length;j++){
+        var r=rs[j];
+        if(!r.selectorText){if(r.cssRules)walk(r.cssRules);continue}
+        if(r.selectorText.indexOf(attr)<0)continue;
+        var parts=r.selectorText.split(/,(?![^(]*\))/),ok=false;
+        for(var k=0;k<parts.length;k++){
+          var p=parts[k].trim();
+          if(p.indexOf(attr)>=0&&!/\s/.test(p.replace(/\([^)]*\)/g,'')))ok=true;
+        }
+        if(!ok)continue;
+        for(var q=0;q<r.style.length;q++){var n=r.style[q];if(n.indexOf('--')===0)out[n]=r.style.getPropertyValue(n)}
+      }
+    }
+    for(var i=0;i<document.styleSheets.length;i++){var rs;try{rs=document.styleSheets[i].cssRules}catch(e){continue}walk(rs)}
+    return out;
+  }
+  function pick(id,label){
+    set.forEach(function(n){box.style.removeProperty(n)});set=[];
+    if(id==='basement'){box.classList.remove('jtv')}
+    else{var v=vars(id);Object.keys(v).forEach(function(n){box.style.setProperty(n,v[n]);set.push(n)});box.classList.add('jtv')}
+    nm.textContent=label;
+    row.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===id?'true':'false')});
+  }
+  row.addEventListener('click',function(e){var b=e.target.closest('button[data-s]');if(b)pick(b.getAttribute('data-s'),b.textContent)});
 })();
 </script>
