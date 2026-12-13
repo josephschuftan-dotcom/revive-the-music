@@ -1234,6 +1234,22 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
 /* Sign-up: the loop plays by itself, so no play button */
 #join .jpbar{display:none}
+
+/* 70s portable side panel: every button stays inside the panel */
+@container (min-width:560px){
+  :root:is([data-skin="ssgreen"],[data-skin="ssorange"],[data-skin="ssblue"],[data-skin="ssred"]) #app .tvbar .tb{max-width:100%;box-sizing:border-box;min-width:0;padding-inline:6px}
+  :root:is([data-skin="ssgreen"],[data-skin="ssorange"],[data-skin="ssblue"],[data-skin="ssred"]) #app .tvbar .tb.tbi{align-self:center;width:44px;padding:0}
+  :root:is([data-skin="ssgreen"],[data-skin="ssorange"],[data-skin="ssblue"],[data-skin="ssred"]) #app .tvbar::before{letter-spacing:.2em;font-size:9px;white-space:nowrap;overflow:hidden;width:100%;max-width:100%;box-sizing:border-box;flex-basis:auto}
+  :root:is([data-skin="ssgreen"],[data-skin="ssorange"],[data-skin="ssblue"],[data-skin="ssred"]) #app .tvbar .tvg{max-width:100%;gap:8px}
+}
+
+/* Phone: the remote fits its lane, nothing sticks out past the right edge */
+@media (max-width:520px){
+  #app .tv:not(:fullscreen):not(.theater) .tvbar{column-gap:4px}
+  #app .tv:not(:fullscreen):not(.theater) .tvbar #fsbtn{justify-self:end;margin:0}
+  #app .tv:not(:fullscreen):not(.theater) .tvbar #tvchd,#app .tv:not(:fullscreen):not(.theater) .tvbar #tvchu{padding-inline:6px}
+  #app .tv:not(:fullscreen):not(.theater) .tvbar #tvshuf{padding-inline:6px}
+}
 </style>
 
 <div class="wrap" id="join">
@@ -2828,7 +2844,7 @@ chatSync();setTimeout(sim,15000);
   var jp=document.getElementById('jplayer'),slot=document.getElementById('jslot'),det=document.getElementById('jskins'),nm=document.getElementById('jskname');
   var src=document.querySelector('#app .tv');
   if(!jp||!slot||!det||!src)return;
-  var wrap=document.createElement('div');wrap.id='jtvwrap';wrap.className='jtvr';wrap.setAttribute('data-plan','viewer');
+  var wrap=document.createElement('div');wrap.id='jtvwrap';wrap.className='jtvr';wrap.style.containerType='inline-size';wrap.setAttribute('data-plan','viewer');
   var tv=src.cloneNode(true);
   var junk=tv.querySelectorAll('.exitbar,.fschat');for(var a=0;a<junk.length;a++)junk[a].remove();
   var ids=[];var withId=tv.querySelectorAll('[id]');
@@ -2881,7 +2897,7 @@ chatSync();setTimeout(sim,15000);
       }
       var body=t.slice(bs,i-1);
       if(pre.charAt(0)==='@'){
-        if(/^@(media|supports)/i.test(pre))out.push({at:pre,inner:parse(body)});
+        if(/^@(media|supports|container)/i.test(pre))out.push({at:pre,inner:parse(body)});
       }else out.push({sel:pre,body:body});
     }
     return out;
