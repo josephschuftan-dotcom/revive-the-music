@@ -1216,7 +1216,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 /* Programming page (Host): the sign-up look. Banner and headline on top, player left, the four steps in a card on the right, guide and chat below. */
 #app .phead{margin:10px 0 4px;text-align:center;font-family:'Anton','Haettenschweiler','Arial Narrow Bold',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;font-size:clamp(34px,8vw,54px);color:#fff}
 #app .phead .pp{background:linear-gradient(90deg,#7A98FF,#C79BFF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-#app:not([data-pg="program"]) .phead{display:none}
+#app:not([data-pg="program"]) #phead,#app:not([data-pg="air"]) #ahead{display:none}
 /* Host is already on the Host plan, so the Plans comparison is hidden there */
 #app[data-plan="host"] .plans{display:none}
 #app[data-plan="host"] .stuhead h2{display:none}
@@ -1422,6 +1422,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
     <div class="pos" id="pos"></div>
   </header>
   <h2 class="phead" id="phead"><span>Program</span> <span class="pp">your channel.</span></h2>
+  <h2 class="phead" id="ahead"><span>On</span> <span class="pp">Air</span></h2>
   <nav class="plansw" aria-label="Preview a plan">
     <span class="lbl">Previewing</span>
     <a href="#watch" data-plan="viewer" data-go="viewer">Viewer</a><a href="#plus" data-plan="plus" data-go="plus">Viewer Plus</a><a href="#host" data-plan="host" data-go="host">Host</a>
