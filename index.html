@@ -1223,7 +1223,13 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app .tvbar #tvmute{margin-left:auto!important}
 #app .tvbar #tvvol{flex:1 1 60px!important;min-width:40px!important;max-width:140px!important;width:auto!important}
 #app .tvbar #fsbtn{margin:0!important}
-:root:is([data-skin="ssgreen"],[data-skin="ssorange"],[data-skin="ssblue"],[data-skin="ssred"]) #app .tvbar{margin-top:22px!important}
+/* Universal geometry: same frame padding, same video size, same control position on every skin */
+#app .tv:not(:fullscreen):not(.theater){padding:16px!important;box-sizing:border-box}
+#app .tv:fullscreen,#app .tv.theater{padding:12px!important;border-width:2px!important;box-sizing:border-box}
+#app .tv .slot{border:0!important;padding:0!important;margin:0!important;box-sizing:border-box!important}
+#app .tv:not(:fullscreen):not(.theater) .tvbar{margin:18px 0 0!important;padding:6px 0 0!important}
+#app .tv:fullscreen .tvbar,#app .tv.theater .tvbar{margin:10px 0 0!important;padding:6px 0 0!important}
+#app .tvbar{box-sizing:border-box!important;width:100%!important;border:0!important;border-radius:0!important}
 @container (max-width:359px){
   #app .tvbar{gap:6px!important}
   #app .tvbar .tb{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important}
