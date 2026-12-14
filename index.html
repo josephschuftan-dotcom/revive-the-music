@@ -1657,12 +1657,10 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 <script>
 var C=[
 {n:'01',name:'Revive the Music',t:'Sample video title',a:'Sample artist',y:'2024',h:'@revive',vj:'The house channel. Start here.',q:[['Sample video two','Sample artist'],['Sample video three','Sample artist'],['Sample video four','Sample artist'],['Sample video five','Sample artist']]},
-{n:'02',name:'Basement Hardcore',t:'Concrete Halo',a:'Marrow',y:'1998',h:'@rowan',vj:'Opening with the loudest three minutes I know.',q:[['Spit and Varnish','Dead Letter Club'],['Kerosene Prayer','Harbor Lights Out'],['Rust Belt Hymn','Marrow'],['Last Train Out','Dead Letter Club']]},
-{n:'03',name:'Late Night Metal',t:'Night Shift Static',a:'Iron Parish',y:'2007',h:'@mika',vj:'Headphones on. Do not skip the bridge.',q:[['Salt Cathedral','Hollow Crown'],['Ashes for Breakfast','Iron Parish'],['Black Water Hymnal','Hollow Crown'],['Gravity Well','Iron Parish']]},
-{n:'04',name:'Bedroom Pop',t:'Paper Moon Drive',a:'Lumen Kid',y:'2019',h:'@sol',vj:'A soft landing after the heavy channels.',q:[['Sunday Fever','Cassette Garden'],['Glow Stick Summer','Lumen Kid'],['Tangerine Static','Lumen Kid'],['Slow Summer Text','Cassette Garden']]},
-{n:'05',name:'Sunday Classics',t:'Chrome Heart Rate',a:'Neon Verdict',y:'1986',h:'@ez',vj:'Car-radio picks, in the order I heard them.',q:[['Midnight Telephone','The Paper Hearts'],['Glass Avenue','Neon Verdict'],['Taillight Romance','The Paper Hearts'],['Neon Parking Lot','Neon Verdict']]},
-{n:'06',name:'Live Sessions',t:'Low Tide Radio',a:'Sol Aviary',y:'2023',h:'@rowan',vj:'One take, one room, no overdubs.',q:[['Quiet Engine','Sol Aviary'],['Porchlight','June and the Static'],['Back Porch Radio','June and the Static'],['Kitchen Table Blues','Sol Aviary']]},
-{n:'07',name:'Grooves of Chaos',t:'Sample video title',a:'Sample artist',y:'2024',h:'@staff',vj:'Staff pick. Hosts will tell you why this one made the list.',q:[['Sample video two','Sample artist'],['Sample video three','Sample artist'],['Sample video four','Sample artist'],['Sample video five','Sample artist']]}
+{n:'02',name:'Classic not Classy',t:'Chrome Heart Rate',a:'Neon Verdict',y:'1986',h:'@staff',vj:'Classic rock with the polish scraped off.',q:[['Midnight Telephone','The Paper Hearts'],['Glass Avenue','Neon Verdict'],['Taillight Romance','The Paper Hearts'],['Neon Parking Lot','Neon Verdict']]},
+{n:'03',name:'Grooves of Chaos',t:'Sample video title',a:'Sample artist',y:'2024',h:'@staff',vj:'Heavy, swung and a little dangerous. Turn it up.',q:[['Sample video two','Sample artist'],['Sample video three','Sample artist'],['Sample video four','Sample artist'],['Sample video five','Sample artist']]},
+{n:'04',name:'Hardcore Lives',t:'Concrete Halo',a:'Marrow',y:'1998',h:'@staff',vj:'Short, loud and still alive. Start the pit.',q:[['Spit and Varnish','Dead Letter Club'],['Kerosene Prayer','Harbor Lights Out'],['Rust Belt Hymn','Marrow'],['Last Train Out','Dead Letter Club']]},
+{n:'05',name:'Good-time Punks',t:'Paper Moon Drive',a:'Lumen Kid',y:'2019',h:'@staff',vj:'Three chords, big grins, no bad days allowed.',q:[['Sunday Fever','Cassette Garden'],['Glow Stick Summer','Lumen Kid'],['Tangerine Static','Lumen Kid'],['Slow Summer Text','Cassette Garden']]}
 ];
 var cur=0;
 function $(id){return document.getElementById(id);}
@@ -1829,7 +1827,7 @@ function renderNext(){
 function vids(c){
   if(!c.v){
     c.v=[{t:c.t,a:c.a,s:'0:00',e:'',note:c.vj}].concat(c.q.map(function(q){return {t:q[0],a:q[1],s:'0:00',e:'',note:''};}));
-    if(c.name==='Basement Hardcore')c.v[2].dead=true;
+    if(c.name==='Hardcore Lives')c.v[2].dead=true;
   }
   return c.v;
 }
