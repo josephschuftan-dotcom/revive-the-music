@@ -1299,6 +1299,12 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app[data-xp="1"].wrap{max-width:none;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
 @media (min-width:1000px){#app[data-xp="1"][data-pg="program"] .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px 32px}}
 @media (min-width:1700px){#app[data-xp="1"][data-pg="program"] .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
+/* Recommended gear (placeholder) beside the Record intros title */
+#app .gearbtn{margin-left:4px;min-height:30px;padding:0 12px;border:1px solid rgba(166,77,255,.7);background:rgba(166,77,255,.14);color:#C79BFF;font:700 12px/1 var(--body);letter-spacing:.04em;cursor:pointer}
+#app .gearbtn[aria-expanded="true"]{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:transparent;color:#fff}
+#app .gearph{margin:0 0 12px;padding:10px 14px;border:1px dashed rgba(166,77,255,.6);background:rgba(23,71,230,.1);font-size:13px}
+#app .gearph[hidden]{display:none}
+#app .gearph b{color:#C79BFF}#app .gearph p{margin:4px 0 6px}#app .gearph ul{margin:0;padding-left:18px;color:var(--muted)}
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
@@ -1586,7 +1592,8 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
           <ol class="cv" id="cvlist"></ol>
         </div>
         <div class="glcard stp vtr" id="introstudio">
-          <div class="sth"><span class="stn">3</span><h3>Record intros</h3></div>
+          <div class="sth"><span class="stn">3</span><h3>Record intros</h3><button type="button" class="gearbtn" id="gearbtn" aria-expanded="false" aria-controls="gearph">Recommended gear</button></div>
+          <div class="gearph" id="gearph" hidden><b>Recommended gear</b><p>Placeholder. Our picks for cameras, microphones, lights and stands will be listed here so every intro looks and sounds great.</p><ul><li>Camera: coming soon</li><li>Microphone: coming soon</li><li>Lighting: coming soon</li><li>Stand and extras: coming soon</li></ul></div>
           <div class="vtrtop"><span class="vtrbrand">RTM</span><span class="vtrmodel">CONTROL ROOM &middot; INTRO</span><span class="vtrlamp" id="vtrlamp">On air</span><button type="button" class="vtrexit" id="recexit">Done</button></div>
           <div class="vtrmain">
             <div class="vtrwin" aria-hidden="true"><span class="reel"></span><span class="tape"></span><span class="reel"></span></div>
@@ -2534,6 +2541,7 @@ function setXp(on){
     else if(!on&&document.fullscreenElement&&document.exitFullscreen){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){});}
   }catch(e){}
 }
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#gearbtn');if(g){var o=g.getAttribute('aria-expanded')!=='true';g.setAttribute('aria-expanded',o?'true':'false');$('gearph').hidden=!o;}});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#xpbtn'))setXp($('app').getAttribute('data-xp')!=='1');});
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&$('app')&&$('app').getAttribute('data-xp')==='1')setXp(false);});
 var PVINFO={plus:['Viewer Plus','$6.66 a month'],host:['Host','$13.13 a month']};
