@@ -1389,6 +1389,11 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app[data-lnx="1"] .cs-long{display:inline}
 #app:not([data-lnx="1"]) #cvlist{max-height:236px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 #app:not([data-lnx="1"]) #golive-lineup .cursub{margin-bottom:8px}
+.svrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.svrow .gbtn{margin-top:0;min-height:36px;padding:0 12px;font-size:12px}
+.svnote{flex:1 1 100%;font-size:12px;color:var(--muted)}
+.exptxt{flex:1 1 100%;width:100%;min-height:120px;background:var(--bg,#0b0605);color:inherit;border:1px solid var(--btn-line);font:12px/1.4 ui-monospace,monospace;padding:8px;resize:vertical}
+#app:not([data-plan="host"]) .svrow{display:none}
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
@@ -1664,6 +1669,12 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="addrow"><input id="addurl" type="text" inputmode="url" autocomplete="off" placeholder="Paste a YouTube video or playlist link"><button type="submit">Add</button></div>
         <p class="err" id="adderr" role="alert"></p>
       </form>
+      <div class="svrow" id="svrow">
+        <button type="button" class="gbtn" id="expall">Copy all lineups</button>
+        <button type="button" class="gbtn" id="rstall">Reset to samples</button>
+        <span class="svnote" id="svnote" role="status" aria-live="polite">Saved on this device automatically.</span>
+        <textarea id="exptxt" class="exptxt" readonly hidden aria-label="All channel lineups as text"></textarea>
+      </div>
         </div>
         <div class="glcard stp cur" id="golive-lineup" aria-label="Arrange lineup">
           <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><span class="lnxsaved" id="lnxsaved" role="status" hidden>Lineup saved</span><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button><span class="lnxsz" role="group" aria-label="Text and button size"><button type="button" id="lnxminus" aria-label="Make everything smaller">A&minus;</button><span id="lnxlvl" aria-live="polite">150%</span><button type="button" id="lnxplus" aria-label="Make everything bigger">A+</button></span></div>
@@ -1922,10 +1933,35 @@ function renderNext(){
   });
   nx.__seq=items.map(function(it){return it.vi;});
 }
+var LKEY='rtm_lineups_v1',SAVEDL=null,saveT=null;
+try{SAVEDL=JSON.parse(localStorage.getItem(LKEY)||'null');}catch(e){SAVEDL=null;}
+function saveLineups(){
+  try{
+    var o={};
+    C.forEach(function(c){if(!c.v)return;o[c.n]=c.v.map(function(x){return {t:x.t,a:x.a,id:x.id||null,pl:x.pl||null,s:x.s,e:x.e,note:x.note,intro:x.intro||'',introS:x.introS||'',dead:!!x.dead,meta:!!x.meta};});});
+    var prev=SAVEDL||{};Object.keys(o).forEach(function(k){prev[k]=o[k];});
+    SAVEDL=prev;localStorage.setItem(LKEY,JSON.stringify(prev));
+  }catch(e){}
+}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(saveLineups,250);}
+function exportText(){
+  var out=[];
+  C.forEach(function(c){
+    var v=vids(c);out.push('CH '+c.n+' '+c.name);
+    v.forEach(function(x,i){
+      var u=x.id?('https://youtu.be/'+x.id):(x.pl?('https://www.youtube.com/playlist?list='+x.pl):null);
+      if(!u)return;
+      out.push((i+1)+'. '+u+' | '+x.t+' | '+x.a+(x.s&&x.s!=='0:00'?' | start '+x.s:'')+(x.e?' | end '+x.e:'')+(x.note?' | VJ: '+x.note:'')+(x.intro?' | intro '+x.intro:''));
+    });
+    out.push('');
+  });
+  return out.join('\n');
+}
 function vids(c){
   if(!c.v){
     c.v=[{t:c.t,a:c.a,s:'0:00',e:'',note:c.vj}].concat(c.q.map(function(q){return {t:q[0],a:q[1],s:'0:00',e:'',note:''};}));
     if(c.name==='Hardcore Lives')c.v[2].dead=true;
+    var sv=SAVEDL&&SAVEDL[c.n];if(sv&&sv.length)c.v=sv.map(function(x){return {t:x.t,a:x.a,id:x.id||null,pl:x.pl||undefined,s:x.s||'0:00',e:x.e||'',note:x.note||'',intro:x.intro||'',introS:x.introS||'',dead:!!x.dead,meta:!!x.meta};});
   }
   return c.v;
 }
@@ -1936,6 +1972,7 @@ function field(label,cls,val,i,key,ph){
   l.appendChild(inp);return l;
 }
 function renderCur(fi,fd){
+  saveSoon();
   var v=vids(C[cur]),list=$('cvlist');list.textContent='';var cc=$('cvcount');if(cc)cc.textContent=v.length;
   if(typeof renderGuide==='function'){renderGuide();paintNow();}
   renderNext();
@@ -2047,6 +2084,9 @@ $('cvlist').addEventListener('input',function(e){
   if(t.getAttribute('data-k')==='intro'&&t.value.trim())clipClear(xx);
   var bx=t.closest('.introbox');if(bx){paintIntro(bx,xx);var li=bx.closest('li'),tt=li&&li.querySelector('.cvhead .cvtitle b'),tg=tt&&tt.querySelector('.introtag');if(tt){if(introOk(xx)&&!tg)tt.appendChild(make('span','introtag','Intro'));else if(!introOk(xx)&&tg)tg.remove();}renderNext();}
 });
+document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#cvlist'))saveSoon();});
+window.addEventListener('pagehide',saveLineups);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')saveLineups();});
 $('addform').addEventListener('submit',function(e){
   e.preventDefault();
   var inp=$('addurl'),err=$('adderr'),val=inp.value.trim();
@@ -2064,6 +2104,17 @@ $('addform').addEventListener('submit',function(e){
   inp.value='';renderCur();playVideo(m[1]);fetchMeta(m[1]);
 });
 
+$('expall').addEventListener('click',function(){
+  var t=exportText(),ta=$('exptxt'),n=$('svnote');ta.value=t;
+  function show(){ta.hidden=false;ta.focus();ta.select();n.textContent='Copy this text and send it to Claude. Select all, then copy.';}
+  try{navigator.clipboard.writeText(t).then(function(){ta.hidden=false;n.textContent='Copied. Paste it into the chat to make these the default lineups.';},show);}catch(err){show();}
+});
+$('rstall').addEventListener('click',function(){
+  var b=$('rstall'),n=$('svnote');
+  if(b.getAttribute('data-arm')!=='1'){b.setAttribute('data-arm','1');b.textContent='Tap again to erase saved lineups';n.textContent='This brings back the 20 sample videos on every channel.';setTimeout(function(){b.removeAttribute('data-arm');b.textContent='Reset to samples';},4000);return;}
+  try{localStorage.removeItem(LKEY);}catch(err){}
+  SAVEDL=null;C.forEach(function(c){c.v=null;});b.removeAttribute('data-arm');b.textContent='Reset to samples';n.textContent='Reset. Samples are back.';renderCur();
+});
 var tvEl=document.querySelector('#app .tv'),slotEl=tvEl.querySelector('.slot');
 var INTRO_MAX=15,chainNext=null,chainT=null;
 function toSec(t){t=(t||'').trim();if(!t)return 0;var m=t.match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);if(m)return (+m[1]||0)*3600+(+m[2])*60+(+m[3]);m=t.match(/^(\d+):(\d{2})$/);if(m)return +m[1]*60+ +m[2];m=t.match(/^(\d+)s?$/);return m?+m[1]:NaN;}
