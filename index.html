@@ -2613,6 +2613,47 @@ function recordIntro(i,btn){
   }).catch(function(){slotEl.classList.remove('live');slotEl.textContent='YouTube player goes here';btn.textContent='Record intro';camFallback(i);vtrOn(false);});
 }
 function runChain(){clearTimeout(chainT);var c=chainNext;chainNext=null;if(c){playVideo(c.id,c.pl);if(c.x)showUpNext(c.x);armUpNext();}}
+/* Broadcast: when a channel goes live, its lineup plays in order in the one player, then loops. Intros play first, then the video. */
+var bc={ch:-1,order:[],pos:0,plT:null,cur:null};
+function bcOn(){return bc.ch>=0&&bc.ch===cur&&C[bc.ch]&&C[bc.ch].live;}
+function bcBuild(c){
+  var o=playable(vids(c)).filter(function(x){return x.id||x.pl;}).slice();
+  if(c.shuffle){for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=o[i];o[i]=o[j];o[j]=t;}}
+  return o;
+}
+function bcStart(){
+  var c=C[cur];bc.ch=cur;bc.order=bcBuild(c);bc.pos=0;clearTimeout(bc.plT);
+  if(!bc.order.length){bc.ch=-1;return false;}
+  bcPlay();return true;
+}
+function bcStop(){bc.ch=-1;bc.order=[];bc.cur=null;clearTimeout(bc.plT);chainNext=null;clearTimeout(chainT);}
+function bcPlay(){
+  if(!bcOn())return;
+  if(bc.pos>=bc.order.length){bc.order=bcBuild(C[bc.ch]);bc.pos=0;if(!bc.order.length){bcStop();return;}}
+  var x=bc.order[bc.pos];bc.cur=x;bc.pos++;
+  chainNext=null;clearTimeout(chainT);clearTimeout(bc.plT);
+  var nxt=bc.order[bc.pos<bc.order.length?bc.pos:0];
+  var iw=introWin(x);
+  if(x.clip&&x.clip.url){
+    playClip(x.clip.url,function(){playIntoVideo(x.id,x.pl,(TRANS[x.clip.trans]||TRANS.cut).vid,nxt&&nxt!==x?nxt:null);},x.clip.trans?clipOpts(x.clip):null);
+  }else if(iw){
+    chainNext={id:x.id,pl:x.pl,x:null};chainT=setTimeout(runChain,INTRO_MAX*1000+3000);
+    playVideo(iw.id,null,{start:iw.start,end:iw.end});
+    if(nxt&&nxt!==x)showUpNext(nxt);
+  }else{
+    playVideo(x.id,x.pl);
+    if(nxt&&nxt!==x){showUpNext(nxt);armUpNext();}
+  }
+  var gn=$('glnote');if(gn)gn.textContent='On air: video '+Math.min(bc.pos,bc.order.length)+' of '+bc.order.length+'. Preview only, nothing is sent to viewers.';
+  renderNext();
+}
+function bcEnded(){
+  if(!bcOn()||chainNext||curClip)return;
+  var x=bc.cur;
+  if(x&&x.pl){clearTimeout(bc.plT);bc.plT=setTimeout(bcPlay,4000);return;} // a playlist keeps going by itself; only move on if it really stopped
+  bcPlay();
+}
+function bcError(){if(bcOn()&&!chainNext)setTimeout(bcPlay,600);}
 function ytId(u){var m=(u||'').match(/(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null;}
 function playVideo(id,pl,opt){
   clearInterval(fadeT);fadeVol=null;introFade=null;hideUpNext();stopClip();
@@ -2828,13 +2869,12 @@ $('glbtn').addEventListener('click',function(){
     var n=playable(vids(c)).length;
     $('glcq').textContent='Go on air with CH '+c.n+' '+c.name+'? '+n+' video'+(n===1?'':'s')+' will play in your order. Every viewer can watch it free.';
     $('glbtn').hidden=true;$('glconf').hidden=false;$('glnote').textContent='';$('glyes').focus();
-  }else{c.live=false;$('glnote').textContent='Broadcast ended. Your lineup is saved as a draft.';glHide();refreshProgram();render();}
+  }else{c.live=false;bcStop();$('glnote').textContent='Broadcast ended. Your lineup is saved as a draft.';glHide();refreshProgram();render();}
 });
 $('glno').addEventListener('click',function(){glHide();$('glnote').textContent='Not live yet. Your lineup is saved.';$('glbtn').focus();});
 $('glyes').addEventListener('click',function(){
   var c=C[cur];c.live=true;$('glconf').hidden=true;$('glbtn').hidden=false;
-  $('glnote').textContent='You are live. Viewers on every plan can watch this channel for free. Preview only, nothing is broadcast.';
-  refreshProgram();render();$('glwatch').hidden=false;$('glwatchgo').focus();
+  refreshProgram();render();bcStart();$('glwatch').hidden=false;$('glwatchgo').focus();
 });
 $('glstay').addEventListener('click',function(){$('glwatch').hidden=true;});
 $('glwatchgo').addEventListener('click',function(){$('glwatch').hidden=true;pg='air';setPg();try{window.scrollTo(0,0);}catch(e){}});
@@ -2855,7 +2895,9 @@ window.addEventListener('message',function(e){
   if(!d||typeof d!=='object')return;
   var st=d.event==='onStateChange'?d.info:(d.info&&typeof d.info.playerState==='number'?d.info.playerState:null);
   if(st===1||st===3)setPlaying(true);else if(st===2||st===0||st===5)setPlaying(false);
-  if(st===0&&chainNext)runChain();
+  if(st===1||st===3)clearTimeout(bc.plT);
+  if(st===0){if(chainNext)runChain();else bcEnded();}
+  if(d.event==='onError'||(d.info&&typeof d.info.errorCode==='number'))bcError();
 });
 
 paintMeter();
