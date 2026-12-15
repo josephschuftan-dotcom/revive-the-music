@@ -1298,13 +1298,6 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app .pvbar .pvbtns{display:flex;flex-wrap:wrap;gap:8px}
 #app .pvbar button{min-height:36px;padding:0 14px;border:1px solid var(--btn-line);background:var(--btn);color:var(--text);font:600 13px/1 var(--body);cursor:pointer}
 #app .pvbar .pvget{border:0;color:#fff;background:linear-gradient(90deg,#1747E6,#A64DFF)}
-/* Expand the Program page to full screen: wider workspace, and the browser's own full screen where allowed */
-#app .xpbtn{display:none;margin-left:auto;min-height:44px;padding:0 14px;border:1px solid var(--btn-line);background:var(--btn);color:var(--text);font:600 13px/1 var(--body);cursor:pointer}
-#app[data-pg="program"] .xpbtn{display:inline-flex;align-items:center}
-#app .xpbtn[aria-pressed="true"]{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:transparent;color:#fff}
-#app[data-xp="1"].wrap{max-width:none;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
-@media (min-width:1000px){#app[data-xp="1"][data-pg="program"] .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px 32px}}
-@media (min-width:1700px){#app[data-xp="1"][data-pg="program"] .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
 /* Recommended gear (placeholder) beside the Record intros title */
 #app .gearbtn{margin-left:4px;min-height:30px;padding:0 12px;border:1px solid rgba(166,77,255,.7);background:rgba(166,77,255,.14);color:#C79BFF;font:700 12px/1 var(--body);letter-spacing:.04em;cursor:pointer}
 #app .gearbtn[aria-expanded="true"]{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:transparent;color:#fff}
@@ -1333,6 +1326,15 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
   #join .jhead .jl:nth-child(3){animation:jFade 1s ease-out .9s both,jGlow 3.4s ease-in-out 1.9s infinite alternate}
   #join .jhead .jl:nth-child(4){animation:jFade 1s ease-out 1.2s both,jShim 5s ease-in-out 2.2s infinite alternate}
 }
+/* Step 2 only: expand Arrange lineup to fill the screen (browser full screen where allowed, otherwise a full-window layer) */
+#app .lnxbtn{margin-left:auto;min-height:32px;padding:0 14px;border:1px solid rgba(166,77,255,.7);background:rgba(166,77,255,.14);color:#C79BFF;font:700 12px/1 var(--body);letter-spacing:.04em;cursor:pointer}
+#app .lnxbtn[aria-pressed="true"]{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:transparent;color:#fff}
+#app[data-lnx="1"] .studio{container-type:normal}
+#app[data-lnx="1"] #golive-lineup{position:fixed;inset:0;z-index:1000;margin:0;overflow:auto;padding:max(18px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 40px max(18px,env(safe-area-inset-left,0px));background:var(--bg,#0b0605);border-radius:0}
+#app[data-lnx="1"] #golive-lineup>*{max-width:1100px;margin-left:auto;margin-right:auto}
+#app[data-lnx="1"] #golive-lineup .sth h3{font-size:clamp(22px,3vw,32px)}
+html:has(#app[data-lnx="1"]){overflow:hidden}
+#golive-lineup:fullscreen{overflow:auto;background:var(--bg,#0b0605);padding:18px 18px 40px}
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
@@ -1504,7 +1506,6 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
   <nav class="plansw pagesw" aria-label="Host pages">
     <span class="lbl">Page</span>
     <a href="#host" data-go="host" data-pg="program">Program</a><a href="#onair" data-go="onair" data-pg="air">On Air</a>
-    <button type="button" class="xpbtn" id="xpbtn" aria-pressed="false">Expand to full screen</button>
   </nav>
 
   <div class="grid">
@@ -1611,7 +1612,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
       </form>
         </div>
         <div class="glcard stp cur" id="golive-lineup" aria-label="Arrange lineup">
-          <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3></div>
+          <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button></div>
           <p class="cursub">Drag the ≡ handle, or tap ▲ ▼, to reorder. Tap Edit on a video for start and end times, VJ notes and its intro. This is a preview and nothing is saved.</p>
           <div class="glrow">
             <button type="button" class="gbtn" id="shufnow">Shuffle order</button>
@@ -2560,18 +2561,19 @@ function setPlanUI(){
   if(typeof applyIdentity==='function')applyIdentity();
 }
 var pg='program',pvOn=false;
-function setXp(on){
-  var app=$('app'),btn=$('xpbtn');if(!app||!btn)return;
-  if(on)app.setAttribute('data-xp','1');else app.removeAttribute('data-xp');
-  btn.setAttribute('aria-pressed',on?'true':'false');btn.textContent=on?'Exit full screen':'Expand to full screen';
+function setLnx(on){
+  var app=$('app'),btn=$('lnxbtn'),card=$('golive-lineup');if(!app||!btn||!card)return;
+  if(on)app.setAttribute('data-lnx','1');else app.removeAttribute('data-lnx');
+  btn.setAttribute('aria-pressed',on?'true':'false');btn.textContent=on?'Exit full screen':'Expand';
   try{
-    if(on&&!document.fullscreenElement&&document.documentElement.requestFullscreen){var r=document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(function(){});}
+    if(on&&!document.fullscreenElement&&card.requestFullscreen){var r=card.requestFullscreen();if(r&&r.catch)r.catch(function(){});}
     else if(!on&&document.fullscreenElement&&document.exitFullscreen){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){});}
   }catch(e){}
+  if(on)card.scrollTop=0;
 }
-document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#gearbtn');if(g){var o=g.getAttribute('aria-expanded')!=='true';g.setAttribute('aria-expanded',o?'true':'false');$('gearph').hidden=!o;}});
-document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#xpbtn'))setXp($('app').getAttribute('data-xp')!=='1');});
-document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&$('app')&&$('app').getAttribute('data-xp')==='1')setXp(false);});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#lnxbtn'))setLnx($('app').getAttribute('data-lnx')!=='1');});
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&$('app')&&$('app').getAttribute('data-lnx')==='1')setLnx(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('app')&&$('app').getAttribute('data-lnx')==='1')setLnx(false);});
 var PVINFO={plus:['Viewer Plus','$6.66 a month'],host:['Host','$13.13 a month']};
 function updatePv(){
   var bar=$('pvbar');if(!bar)return;
@@ -2582,7 +2584,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('.tryplan,.
 function setPg(){
   var cur=plan==='host'?pg:'air';
   $('app').setAttribute('data-pg',cur);updatePv();
-  if(cur!=='program')setXp(false);
+  if(cur!=='program')setLnx(false);
   if(typeof renderNext==='function')renderNext();
   Array.prototype.forEach.call(document.querySelectorAll('.pagesw a[data-pg]'),function(a){
     if(a.getAttribute('data-pg')===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
