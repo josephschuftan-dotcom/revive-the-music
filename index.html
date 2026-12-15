@@ -576,6 +576,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .vtrsel{display:block;margin-top:10px;font:700 10px/1 var(--body,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:#c9ccd1}
 .vtr .vtrsel select{display:block;width:100%;min-height:44px;margin-top:6px;padding:0 10px;background:#0a0b0c;color:#ffb3ab;border:2px solid #000;border-radius:4px;box-shadow:0 1px 0 rgba(255,255,255,.18);font:400 18px/1 'VT323',ui-monospace,monospace;letter-spacing:.04em}
 .vtrkeys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.rq4k{display:flex;align-items:center;gap:8px;margin:6px 2px 0;font-size:12px;color:#c9cfdb;cursor:pointer}.rq4k input{width:18px;height:18px;accent-color:#1747E6;flex:none}.rq4k b{font-family:Anton,Impact,sans-serif;letter-spacing:.06em;color:#9db6ff;font-weight:400}
 .vkey{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px;border:2px solid #0b0c0e;border-radius:5px;background:linear-gradient(180deg,#dfe2e6,#9da2aa 55%,#bfc3c9);color:#15171a;box-shadow:inset 0 1px 0 #fff,0 3px 0 #050607,0 4px 6px rgba(0,0,0,.5);cursor:pointer;font:inherit;transition:transform .08s,box-shadow .08s}
 .vkey:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,0 0 0 #000}
 .vkey:disabled{opacity:.5}
@@ -1772,6 +1773,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
             <label class="vkey" id="icam"><i>&#9673;</i><b>Camera app</b><input type="file" id="icamf" accept="video/*" capture="user" hidden></label>
             <label class="vkey" id="iupl"><i>&#9206;</i><b>Upload file</b><input type="file" id="iuplf" accept="video/*" hidden></label>
           </div>
+          <label class="rq4k"><input type="checkbox" id="rq4k"><span><b>4K</b> Record in 4K when the camera supports it. Big files; falls back to HD.</span></label>
           <div class="vtrrev" id="vtrrev" hidden>
             <div class="revh"><b>Review your take</b><span id="revlen"></span></div>
             <div class="revqc" id="revqc" role="status" aria-live="polite"></div>
@@ -1837,7 +1839,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-15 1625</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-15 1650</p>
 
   </div>
 </div>
@@ -2646,12 +2648,14 @@ function camFallback(i){
   $('plog').textContent="Live recording is blocked in this preview. Tap Camera app to record with your device's camera, or Upload file to pick a clip. Max 15 seconds.";
   var c=$('introstudio');if(!document.querySelector('[data-introbox="'+i+'"]')&&c.scrollIntoView)c.scrollIntoView({block:'center'});
 }
+(function(){var c=document.getElementById('rq4k');if(!c)return;try{c.checked=localStorage.getItem('rtm_rec4k')==='1';}catch(e){}c.addEventListener('change',function(){try{localStorage.setItem('rtm_rec4k',c.checked?'1':'0');}catch(e){}});})();
 function stopRec(){if(rec&&rec.mr&&rec.mr.state!=='inactive')rec.mr.stop();}
 function recordIntro(i,btn){
   if(rec){stopRec();return;}
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||typeof MediaRecorder==='undefined'){camFallback(i);return;}
-  navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,sampleRate:48000}}).then(function(stream){
-    var mo={videoBitsPerSecond:8000000,audioBitsPerSecond:192000};
+  var K4=!!($('rq4k')&&$('rq4k').checked);
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:K4?3840:1920},height:{ideal:K4?2160:1080},frameRate:{ideal:30}},audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,sampleRate:48000}}).then(function(stream){
+    var mo={videoBitsPerSecond:K4?20000000:8000000,audioBitsPerSecond:192000};
     ['video/mp4;codecs=avc1','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].some(function(m){try{if(MediaRecorder.isTypeSupported(m)){mo.mimeType=m;return true;}}catch(e){}return false;});
     var chunks=[],mr;try{mr=new MediaRecorder(stream,mo);}catch(e){mr=new MediaRecorder(stream);}
     var t0=Date.now(),tick,meter=startMeter(stream),lastLeft=-1;
