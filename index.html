@@ -1390,6 +1390,14 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app:not([data-lnx="1"]) #cvlist{max-height:236px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 #app:not([data-lnx="1"]) #golive-lineup .cursub{margin-bottom:8px}
 .cvempty{list-style:none;padding:14px 10px;color:var(--muted);font-size:14px;border:1px dashed var(--btn-line)}
+.glconf{border:1px solid rgba(166,77,255,.55);border-top:4px solid;border-image:linear-gradient(90deg,#1747E6,#A64DFF) 1;background:rgba(23,71,230,.12);padding:14px}
+.glconf[hidden],.golive[hidden]{display:none!important}
+.glcq{margin:0 0 12px;font-size:15px;line-height:1.4}
+.glcbtns{display:flex;flex-wrap:wrap;gap:10px}
+.glyes,.glno{min-height:48px;padding:0 20px;font:400 18px/1 var(--logofont,var(--display));letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:#fff}
+.glyes{border:1px solid #A64DFF;background:linear-gradient(90deg,#1747E6,#A64DFF)}
+.glno{border:1px solid var(--btn-line);background:var(--btn);flex:0 0 auto}
+.glyes:focus-visible,.glno:focus-visible{outline:3px solid #1747E6;outline-offset:3px}
 .svrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
 .svrow .gbtn{margin-top:0;min-height:36px;padding:0 12px;font-size:12px}
 .svnote{flex:1 1 100%;font-size:12px;color:var(--muted)}
@@ -1732,6 +1740,14 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
           <div class="sth"><span class="stn">4</span><h3>Go live</h3></div>
           <p class="glsum" id="glsum"></p>
           <button type="button" class="golive" id="glbtn">GO LIVE</button>
+          <div class="glconf" id="glconf" role="alertdialog" aria-labelledby="glcq" hidden>
+            <p class="glcq" id="glcq"></p>
+            <div class="glcbtns"><button type="button" class="glyes" id="glyes">Yes, go on air</button><button type="button" class="glno" id="glno">Not yet</button></div>
+          </div>
+          <div class="glconf glwatch" id="glwatch" role="status" hidden>
+            <p class="glcq">You are on air. Want to watch it the way your viewers see it?</p>
+            <div class="glcbtns"><button type="button" class="glyes" id="glwatchgo">Watch On Air</button><button type="button" class="glno" id="glstay">Stay here</button></div>
+          </div>
           <p class="glnote" id="glnote" role="status" aria-live="polite"></p>
         </div>
         <details class="stdet" id="iddet">
@@ -2804,14 +2820,24 @@ $('shuftog').addEventListener('click',function(){
   var c=C[cur];c.shuffle=!c.shuffle;refreshProgram();renderNext();
   $('glnote').textContent=c.shuffle?'On air, videos will play in a new random order each time through.':'On air, videos will play in the order of your lineup.';
 });
+function glHide(){$('glconf').hidden=true;$('glwatch').hidden=true;$('glbtn').hidden=false;}
 $('glbtn').addEventListener('click',function(){
   var c=C[cur];
   if(!c.live){
     if(!playable(vids(c)).length){$('glnote').textContent='Add at least one playable video before you go live.';return;}
-    c.live=true;$('glnote').textContent='You are live. Viewers on every plan can watch this channel for free. Preview only, nothing is broadcast.';
-  }else{c.live=false;$('glnote').textContent='Broadcast ended. Your lineup is saved as a draft.';}
-  refreshProgram();render();
+    var n=playable(vids(c)).length;
+    $('glcq').textContent='Go on air with CH '+c.n+' '+c.name+'? '+n+' video'+(n===1?'':'s')+' will play in your order. Every viewer can watch it free.';
+    $('glbtn').hidden=true;$('glconf').hidden=false;$('glnote').textContent='';$('glyes').focus();
+  }else{c.live=false;$('glnote').textContent='Broadcast ended. Your lineup is saved as a draft.';glHide();refreshProgram();render();}
 });
+$('glno').addEventListener('click',function(){glHide();$('glnote').textContent='Not live yet. Your lineup is saved.';$('glbtn').focus();});
+$('glyes').addEventListener('click',function(){
+  var c=C[cur];c.live=true;$('glconf').hidden=true;$('glbtn').hidden=false;
+  $('glnote').textContent='You are live. Viewers on every plan can watch this channel for free. Preview only, nothing is broadcast.';
+  refreshProgram();render();$('glwatch').hidden=false;$('glwatchgo').focus();
+});
+$('glstay').addEventListener('click',function(){$('glwatch').hidden=true;});
+$('glwatchgo').addEventListener('click',function(){$('glwatch').hidden=true;pg='air';setPg();try{window.scrollTo(0,0);}catch(e){}});
 
 $('tvshuf').addEventListener('click',function(){
   vshuf=!vshuf;C.forEach(function(c){c.vq=null;});
