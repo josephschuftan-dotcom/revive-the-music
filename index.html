@@ -694,6 +694,20 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app .chat .chatform input,:root[data-skin] #app .chat .chatform input{border-radius:22px;padding:0 16px;border:1px solid rgba(255,255,255,.22)}
 #app .chat .chatform button,:root[data-skin] #app .chat .chatform button{border-radius:22px;padding:0 22px;font:400 17px/1 var(--logofont,var(--body));letter-spacing:.1em;text-transform:uppercase}
 
+/* Chat screen: a dark panel inside the skin's frame so messages are always easy to read; fonts and edges follow the skin */
+#app .chat .chatscr{background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.62)),var(--well,#000);border:var(--tb-edge,2px solid #000);border-radius:calc(var(--tv-r,0px)*.6);padding:10px 12px 12px;margin-top:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#app .chat .chatscr .rooms{margin-top:0}
+#app .chat .chatscr .chathead h2,:root[data-skin] #app .chat .chatscr .chathead h2{color:transparent}
+#app .chat .chatscr .chatcount,:root[data-skin] #app .chat .chatscr .chatcount,:root[data-skin] #app .chat .chatscr .chatsub{color:#cfc8d2}
+#app .chat .chatscr .roomtopic{color:var(--accent-text,#C79BFF);font-weight:600}
+#app .chat .chatscr .hosttools{color:#cfc8d2}
+#app .chat .chatscr .msgs{height:280px}
+#app .chat .chatscr .chatform input,:root[data-skin] #app .chat .chatscr .chatform input{background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.25)}
+#app .chat .room[aria-selected="true"],:root[data-skin] #app .chat .room[aria-selected="true"],:root[data-skin] #app .chat .room[aria-selected="true"]:hover{border-bottom-color:var(--accent,#A64DFF)}
+#app .chat .msg .mm b,:root[data-skin] #app .chat .msg .mm b{font-family:var(--logofont,var(--body));font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+#app .chat .chatscr .msg .mm time,#app .chat .chatscr .msg .ma button,#app .chat .chatscr .msg .ma span{color:#b8b2bd}
+#app .chat .chatscr .err{margin:6px 0 0}
+
 /* CH Down / CH Up sit in the same row as Full screen and Keep screen on */
 .fsrow{align-items:flex-start}
 .fsrow .ctl{display:contents}
@@ -1679,6 +1693,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
       <div class="rows" id="rows"></div>
     </aside>
 <section class="chat" id="chat" aria-label="Chat rooms">
+        <div class="chatscr">
         <div class="chathead"><h2>Chat rooms</h2><span class="chatcount" id="chcount"></span></div>
         <p class="chatsub">Talk music with whoever is here. Be kind: no spam, no hate. Preview only: messages here are simulated and are not sent or saved.</p>
         <div class="rooms" id="rooms" role="tablist" aria-label="Chat rooms"></div>
@@ -1691,6 +1706,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
           <button type="submit" id="chatsend">Send</button>
         </form>
         <p class="err" id="chaterr" role="alert"></p>
+        </div>
       </section>
     </div>
     <div class="rcol">
