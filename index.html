@@ -1102,7 +1102,8 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .revlink input{flex:1;min-width:0;min-height:40px;padding:0 10px;background:#0a0b0c;color:#ffb3ab;border:2px solid #000;border-radius:4px;box-shadow:0 1px 0 rgba(255,255,255,.18);font:400 16px/1 'VT323',ui-monospace,monospace;letter-spacing:.03em}
 .revlink input::placeholder{color:#7f8590}
 #app .vtr .revlink .vkey{flex:none;min-height:40px;padding:0 12px}
-.revyt{margin-top:4px}.revytnote{margin:6px 2px 0;font-size:12px;line-height:1.4;color:#c9cfdb}.revytnote b{color:#9db6ff}
+.revyt{margin-top:4px}.revads{margin:4px 2px 6px;font-size:12px;line-height:1.4;color:#c9cfdb}.revads b{color:#9db6ff}
+.revytnote{margin:6px 2px 0;font-size:12px;line-height:1.4;color:#c9cfdb}.revytnote b{color:#9db6ff}
 .revlerr{margin:0;min-height:0;font:400 15px/1.15 'VT323',ui-monospace,monospace;color:#ff8b82}
 .revlerr:empty{display:none}
 .upnext{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:8px 12px;border-radius:4px;background:linear-gradient(90deg,rgba(23,71,230,.35),rgba(166,77,255,.25));border:1px solid rgba(23,71,230,.7);color:#fff;font:600 14px/1.25 var(--body,sans-serif)}
@@ -1801,6 +1802,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
             <div class="revgrp"><span class="revl">Audio</span>
               <div class="revaud"><label class="revchk"><input type="checkbox" id="revmix" checked> Broadcast mix</label><span class="revlvl" id="revlvl">Measuring level...</span></div></div>
             <label class="vtrsel revfor"><span>Which video is this intro for?</span><select id="revfor"></select></label>
+            <p class="revads"><b>Heads up about ads.</b> YouTube decides when ads play, and we never block or change them. An ad may play between your intro and the video. Viewers with YouTube Premium won't see ads. If you own the video, you can turn off ads on it in YouTube Studio.</p>
             <div class="revlink"><input type="text" id="revlink" inputmode="url" autocomplete="off" placeholder="Or paste the video's YouTube link" aria-label="YouTube link of the video this intro is for"><button type="button" class="vkey" id="revuse"><b>Use link</b></button></div>
             <div class="revyt" id="revyt">
               <div class="vtrkeys revkeys">
@@ -1857,7 +1859,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-15 1830</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-15 1900</p>
 
   </div>
 </div>
