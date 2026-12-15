@@ -1854,7 +1854,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-15 1735</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-15 1745</p>
 
   </div>
 </div>
@@ -2739,18 +2739,18 @@ function recordIntro(i,btn){
 function runChain(){clearTimeout(chainT);var c=chainNext;chainNext=null;if(c){playVideo(c.id,c.pl);if(c.x)showUpNext(c.x);armUpNext();}}
 /* Broadcast: when a channel goes live, its lineup plays in order in the one player, then loops. Intros play first, then the video. */
 var bc={ch:-1,order:[],pos:0,plT:null,cur:null};
-function bcOn(){return bc.ch>=0&&bc.ch===cur&&C[bc.ch]&&C[bc.ch].live;}
+function bcOn(){return bc.ch>=0&&bc.ch===cur&&C[bc.ch]&&(C[bc.ch].live||bc.tune);}
 function bcBuild(c){
   var o=playable(vids(c)).filter(function(x){return x.id||x.pl;}).slice();
   if(c.shuffle){for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=o[i];o[i]=o[j];o[j]=t;}}
   return o;
 }
-function bcStart(){
-  var c=C[cur];bc.ch=cur;bc.order=bcBuild(c);bc.pos=0;clearTimeout(bc.plT);
+function bcStart(tune){
+  var c=C[cur];bc.tune=!!tune;bc.ch=cur;bc.order=bcBuild(c);bc.pos=0;clearTimeout(bc.plT);
   if(!bc.order.length){bc.ch=-1;return false;}
   bcPlay();return true;
 }
-function bcStop(){bc.ch=-1;bc.order=[];bc.cur=null;clearTimeout(bc.plT);chainNext=null;clearTimeout(chainT);}
+function bcStop(){bc.tune=false;bc.ch=-1;bc.order=[];bc.cur=null;clearTimeout(bc.plT);chainNext=null;clearTimeout(chainT);}
 function bcPlay(){
   if(!bcOn())return;
   if(bc.pos>=bc.order.length){bc.order=bcBuild(C[bc.ch]);bc.pos=0;if(!bc.order.length){bcStop();return;}}
@@ -2768,7 +2768,7 @@ function bcPlay(){
     playVideo(x.id,x.pl);
     if(nxt&&nxt!==x){showUpNext(nxt);armUpNext();}
   }
-  var gn=$('glnote');if(gn)gn.textContent='On air: video '+Math.min(bc.pos,bc.order.length)+' of '+bc.order.length+'. Preview only, nothing is sent to viewers.';
+  var gn=$('glnote');if(gn&&C[bc.ch]&&C[bc.ch].live)gn.textContent='On air: video '+Math.min(bc.pos,bc.order.length)+' of '+bc.order.length+'. Preview only, nothing is sent to viewers.';
   renderNext();
 }
 function bcEnded(){
@@ -2822,10 +2822,11 @@ $('fsexit').addEventListener('click',toggleFS);
 $('fsbtn').addEventListener('click',toggleFS);
 tvEl.addEventListener('dblclick',function(e){if(e.target.closest('.tvbar,button,.exitbar'))return;toggleFS();});
 $('addurl').addEventListener('input',function(){$('adderr').textContent='';});
-function go(d){cur=(cur+d+C.length)%C.length;render();try{setPlaying(false);slotEl.classList.remove('live');slotEl.textContent='YouTube player goes here';$('plog').textContent='';}catch(e){}}
+function tuneIn(){try{bcStop();if(playable(vids(C[cur])).filter(function(x){return x.id||x.pl;}).length)bcStart(true);}catch(e){}}
+function go(d){cur=(cur+d+C.length)%C.length;render();try{setPlaying(false);slotEl.classList.remove('live');slotEl.textContent='YouTube player goes here';$('plog').textContent='';}catch(e){}tuneIn();}
 $('rows').addEventListener('click',function(e){
   var b=e.target.closest('button');
-  if(b){cur=+b.getAttribute('data-i');render();}
+  if(b){cur=+b.getAttribute('data-i');render();try{setPlaying(false);slotEl.classList.remove('live');slotEl.textContent='YouTube player goes here';$('plog').textContent='';}catch(e){}tuneIn();}
 });
 document.querySelector('.skins').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
