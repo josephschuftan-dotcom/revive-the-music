@@ -1305,6 +1305,19 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app .gearph{margin:0 0 12px;padding:10px 14px;border:1px dashed rgba(166,77,255,.6);background:rgba(23,71,230,.1);font-size:13px}
 #app .gearph[hidden]{display:none}
 #app .gearph b{color:#C79BFF}#app .gearph p{margin:4px 0 6px}#app .gearph ul{margin:0;padding-left:18px;color:var(--muted)}
+/* Sign-up headline motion: kicker and lines arrive one by one, then keep a quiet loop (shimmer, glow, a channel-flip glitch) */
+@keyframes jkIn{from{opacity:0;letter-spacing:.34em;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
+@keyframes jlIn{from{opacity:0;transform:translateY(20px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes jShim{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes jFlip{0%,90%,100%{text-shadow:none;transform:none}92%{text-shadow:4px 0 #1747E6,-4px 0 #A64DFF;transform:translateX(-2px)}94%{text-shadow:-4px 0 #1747E6,4px 0 #A64DFF;transform:translateX(2px) skewX(-6deg)}96%{text-shadow:2px 0 #1747E6,-2px 0 #A64DFF;transform:none}}
+@keyframes jGlow{from{text-shadow:0 0 0 rgba(166,77,255,0)}to{text-shadow:0 0 22px rgba(166,77,255,.75)}}
+#join .jkick{animation:jkIn .8s ease-out both}
+#join .jhead .jl{animation:jlIn .75s cubic-bezier(.2,.8,.2,1) both}
+#join .jhead .jl:nth-child(1){animation:jlIn .75s cubic-bezier(.2,.8,.2,1) .35s both,jFlip 7s linear 2.4s infinite}
+#join .jhead .jl:nth-child(2){animation:jlIn .75s cubic-bezier(.2,.8,.2,1) .65s both,jShim 3.6s ease-in-out 1.6s infinite alternate;background-size:220% 100%}
+#join .jhead .jl:nth-child(3){animation:jlIn .75s cubic-bezier(.2,.8,.2,1) .95s both,jGlow 2.6s ease-in-out 1.9s infinite alternate}
+#join .jhead .jl:nth-child(4){animation:jlIn .75s cubic-bezier(.2,.8,.2,1) 1.25s both,jShim 3.6s ease-in-out 2.2s infinite alternate;background-size:220% 100%}
+@media (prefers-reduced-motion:reduce){#join .jkick,#join .jhead .jl{animation:none!important}}
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
