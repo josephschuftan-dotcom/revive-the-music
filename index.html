@@ -1366,8 +1366,10 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 @media (max-width:700px){#app[data-lnx="1"] #golive-lineup .cvhead{flex-wrap:wrap}#app[data-lnx="1"] #golive-lineup .cvhead .cvtitle{flex:1 1 40%}}
 /* Expanded lineup: a big, obvious Close button and a header that stays in view while scrolling */
 #app[data-lnx="1"] #golive-lineup .sth{position:sticky;top:0;z-index:6;background:var(--bg,#0b0605);padding:max(18px,env(safe-area-inset-top,0px)) 0 calc(8px*var(--lz))}
-#app[data-lnx="1"] #golive-lineup .lnxbtn{order:3;margin-left:auto;min-height:calc(40px*var(--lz));padding:0 calc(18px*var(--lz));background:#fff;color:#0b0605;border:2px solid #fff;font-size:calc(14px*var(--lz));font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 0 3px rgba(23,71,230,.7)}
-#app[data-lnx="1"] #golive-lineup .lnxbtn:hover{background:#ffe9e9;border-color:#ff2a2a;box-shadow:0 0 0 3px rgba(255,42,42,.8)}
+#app[data-lnx="1"] #golive-lineup .lnxbtn{order:3;margin-left:auto;min-height:calc(40px*var(--lz));padding:0 calc(20px*var(--lz));background:linear-gradient(90deg,#1747E6,#A64DFF);color:#fff;border:2px solid rgba(255,255,255,.9);font-family:var(--logofont);font-size:calc(17px*var(--lz));font-weight:400;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 0 14px rgba(166,77,255,.75),0 0 30px rgba(23,71,230,.5);animation:lnxPop 2.2s ease-in-out infinite alternate}
+#app[data-lnx="1"] #golive-lineup .lnxbtn:hover{filter:brightness(1.18);box-shadow:0 0 18px rgba(199,155,255,.95),0 0 38px rgba(166,77,255,.7)}
+@keyframes lnxPop{from{box-shadow:0 0 10px rgba(166,77,255,.55),0 0 22px rgba(23,71,230,.35)}to{box-shadow:0 0 20px rgba(199,155,255,.95),0 0 40px rgba(166,77,255,.65)}}
+@media (prefers-reduced-motion:reduce){#app[data-lnx="1"] #golive-lineup .lnxbtn{animation:none}}
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
