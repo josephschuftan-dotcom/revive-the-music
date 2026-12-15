@@ -716,22 +716,15 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
   #app[data-pg="air"] .lcol>aside .row .rb{grid-column:2;grid-row:1;padding:10px 14px 6px}
   #app[data-pg="air"] .lcol>aside .row .rt{grid-column:2;grid-row:2;align-self:stretch;width:auto;height:auto;min-height:60px;margin:0 14px 12px}
 }
-/* Pull-down bars (same look as Style your TV): Chat rooms, Channel guide, Plans */
-#app .foldh{margin:0;font:inherit}
-#app .plans h2.foldh,#app .chat h2.foldh{background:none;color:inherit;-webkit-text-fill-color:currentColor;animation:none;filter:none;-webkit-background-clip:border-box;background-clip:border-box}
-#app .foldbar{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:0 16px;border:1px solid rgba(166,77,255,.55);background:var(--panel);color:#fff;font:400 22px/1 var(--logofont);letter-spacing:.08em;text-transform:uppercase;text-align:left;cursor:pointer;border-radius:0}
-#app .foldbar .chatcount{margin-left:auto;font:600 12px/1 var(--body);letter-spacing:.08em;color:#cfc8d2}
-#app .foldbar::after{content:"\25B4";margin-left:auto;font-size:20px;color:#c79bff}
-#app .foldbar[aria-expanded="false"]::after{content:"\25BE"}
-#app .foldbar:has(.chatcount)::after{margin-left:12px}
-#app .foldbar:focus-visible{outline:3px solid #1747E6;outline-offset:2px}
-#app .foldbody{padding-top:10px}
-#app .foldbody[hidden]{display:none!important}
-#app[data-pg="air"] .lcol>aside .foldbody{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
-#app[data-pg="air"] .lcol>aside .foldbody[hidden]{display:none!important}
-#app .chat .chatscr .foldbar{background:transparent;border-color:rgba(255,255,255,.14);padding:0 4px;min-height:48px}
-#app .foldbar .ttl{background:linear-gradient(90deg,#4F7BFF 0%,#A64DFF 35%,#C79BFF 55%,#4F7BFF 100%);background-size:300% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:ttlB 3.4s ease-in-out infinite alternate}
-@media (prefers-reduced-motion:reduce){#app .foldbar .ttl{animation:none;background-position:50% 50%;filter:drop-shadow(0 0 8px rgba(166,77,255,.5))}}
+/* Room pull-down (same bar as Style your TV): shows the room you are in, opens a list of rooms */
+#app[data-plan="host"] .roompick,#app[data-plan="viewer"] .roompick,#app[data-plan="plus"] .roompick{display:block!important;margin:0 0 8px}
+#app .roompick>summary .ttl{white-space:nowrap}
+#app .roompick>summary b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#app .roompick .rooms,#app .chat .roompick .rooms,:root[data-skin] #app .chat .roompick .rooms{display:flex;flex-direction:column;gap:0;margin:6px 0 0;padding:0;overflow:visible;border:1px solid rgba(166,77,255,.4);border-bottom:1px solid rgba(166,77,255,.4);background:rgba(0,0,0,.5)}
+#app .chat .roompick .room,:root[data-skin] #app .chat .roompick .room{width:100%;min-height:46px;padding:0 16px;margin:0;text-align:left;border:0;border-bottom:1px solid rgba(255,255,255,.08);font:400 16px/1 var(--logofont,var(--body));letter-spacing:.08em;color:#d6cfdb}
+#app .chat .roompick .room:last-child{border-bottom:0}
+#app .chat .roompick .room:hover,:root[data-skin] #app .chat .roompick .room:hover{background:rgba(166,77,255,.16);color:#fff}
+#app .chat .roompick .room[aria-selected="true"],:root[data-skin] #app .chat .roompick .room[aria-selected="true"],:root[data-skin] #app .chat .roompick .room[aria-selected="true"]:hover{background:rgba(166,77,255,.24);color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:inset 4px 0 0 var(--accent,#A64DFF)}
 .buildtag{grid-column:1/-1;margin:14px 0 0;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7d726b}
 /* CH Down / CH Up sit in the same row as Full screen and Keep screen on */
 .fsrow{align-items:flex-start}
@@ -1713,19 +1706,16 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
     </section>
 
     <aside aria-label="Channel guide">
-      <h2 class="foldh"><button type="button" class="foldbar" data-fold="guide" aria-expanded="true" aria-controls="fold-guide"><span class="ttl">Channel guide</span></button></h2>
-      <div class="foldbody" id="fold-guide">
+      <p class="gtitle" role="heading" aria-level="2">Channel guide</p>
       <p class="gsub">Tap a channel to tune in.</p>
       <div class="gfilter" role="group" aria-label="Guide filter"><button type="button" data-f="all" aria-pressed="true">All channels</button><button type="button" data-f="fol" aria-pressed="false" id="folfilter">Following</button></div>
       <div class="rows" id="rows"></div>
-      </div>
     </aside>
 <section class="chat" id="chat" aria-label="Chat rooms">
         <div class="chatscr">
-        <h2 class="foldh"><button type="button" class="foldbar" data-fold="chat" aria-expanded="true" aria-controls="fold-chat"><span class="ttl">Chat rooms</span><span class="chatcount" id="chcount"></span></button></h2>
-        <div class="foldbody" id="fold-chat">
+        <div class="chathead"><h2>Chat rooms</h2><span class="chatcount" id="chcount"></span></div>
         <p class="chatsub">Talk music with whoever is here. Be kind: no spam, no hate. Preview only: messages here are simulated and are not sent or saved.</p>
-        <div class="rooms" id="rooms" role="tablist" aria-label="Chat rooms"></div>
+        <details class="skindet roompick" id="roompick"><summary><span class="ttl">Pick a room</span><b id="roomname"></b></summary><div class="rooms" id="rooms" role="tablist" aria-label="Chat rooms"></div></details>
         <p class="roomtopic" id="roomtopic"></p>
         <div class="hosttools" id="hosttools" hidden><button type="button" id="slowtog" aria-pressed="false">Slow mode: off</button><span>Hosts can remove any message in their channel's room.</span></div>
         <ol class="msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></ol>
@@ -1735,7 +1725,6 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
           <button type="submit" id="chatsend">Send</button>
         </form>
         <p class="err" id="chaterr" role="alert"></p>
-        </div>
         </div>
       </section>
     </div>
@@ -1840,17 +1829,15 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
     </div>
 
     <section class="plans" aria-label="Plans">
-      <h2 class="foldh"><button type="button" class="foldbar" data-fold="plans" aria-expanded="true" aria-controls="fold-plans"><span class="ttl">Plans</span></button></h2>
-      <div class="foldbody" id="fold-plans">
+      <h2 class="curtitle">Plans</h2>
       <p class="cursub"><span class="hl">Every channel is watchable on every plan.</span> Plans add features, never access to the videos.</p>
       <div class="pgrid">
         <div class="plan"><h3>Viewer</h3><p class="pprice">Free</p><ul><li>Watch every channel</li><li>Channel guide</li><li>Up to 10 favorites</li></ul></div>
         <div class="plan"><h3>Viewer Plus</h3><p class="pprice">$6.66 a month</p><ul><li>Unlimited favorites</li><li>Sync across devices</li><li>Friends and watch-together</li><li>Viewer skins</li></ul><button type="button" class="tryplan" data-go="plus">Preview Viewer Plus</button></div>
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
-      </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-15 0058</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-15 0112</p>
 
   </div>
 </div>
@@ -2976,21 +2963,6 @@ window.addEventListener('message',function(e){
 });
 
 paintMeter();
-(function(){
-  var KEY='rtm_folds_v1',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
-  function apply(btn,open){
-    var body=document.getElementById(btn.getAttribute('aria-controls'));
-    btn.setAttribute('aria-expanded',open?'true':'false');if(body)body.hidden=!open;
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('.foldbar[data-fold]'),function(btn){
-    var k=btn.getAttribute('data-fold');apply(btn,st[k]!==0);
-    btn.addEventListener('click',function(){
-      var open=btn.getAttribute('aria-expanded')!=='true';apply(btn,open);
-      st[k]=open?1:0;try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}
-      if(k==='guide'&&open&&typeof sizeGuide==='function')setTimeout(function(){sizeGuide();},0);
-    });
-  });
-})();
 
 /* Up next: edit order (hosts) */
 (function(){
@@ -3171,6 +3143,7 @@ function paintRooms(){
     var b=document.createElement('button');b.type='button';b.className='room';b.setAttribute('role','tab');b.setAttribute('data-room',r.id);
     b.setAttribute('aria-selected',r.id===active?'true':'false');b.textContent=roomLabel(r);box.appendChild(b);
   });
+  var cr=ROOMS.filter(function(x){return x.id===active;})[0],rn=$('roomname');if(rn&&cr){rn.textContent=roomLabel(cr);rn.hidden=false;}
 }
 function paintHead(){
   var r=ROOMS.filter(function(x){return x.id===active;})[0];
@@ -3232,6 +3205,7 @@ function sim(){
 $('rooms').addEventListener('click',function(e){
   var b=e.target.closest('.room');if(!b)return;active=b.getAttribute('data-room');
   paintRooms();paintHead();paintMsgs(true);
+  var rp=$('roompick');if(rp)rp.open=false;
 });
 $('slowtog').addEventListener('click',function(){slow=!slow;this.setAttribute('aria-pressed',slow?'true':'false');this.textContent='Slow mode: '+(slow?'10s':'off');});
 $('chatform').addEventListener('submit',function(e){
