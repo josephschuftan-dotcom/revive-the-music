@@ -732,6 +732,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app .chat .chatscr .foldbar{background:transparent;border-color:rgba(255,255,255,.14);padding:0 4px;min-height:48px}
 #app .foldbar .ttl{background:linear-gradient(90deg,#4F7BFF 0%,#A64DFF 35%,#C79BFF 55%,#4F7BFF 100%);background-size:300% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:ttlB 3.4s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){#app .foldbar .ttl{animation:none;background-position:50% 50%;filter:drop-shadow(0 0 8px rgba(166,77,255,.5))}}
+.buildtag{grid-column:1/-1;margin:14px 0 0;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7d726b}
 /* CH Down / CH Up sit in the same row as Full screen and Keep screen on */
 .fsrow{align-items:flex-start}
 .fsrow .ctl{display:contents}
@@ -1849,6 +1850,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
       </div>
       </div>
     </section>
+    <p class="buildtag" id="buildtag">Build 2026-12-15 0058</p>
 
   </div>
 </div>
