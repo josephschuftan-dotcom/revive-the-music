@@ -49,3 +49,4 @@ Open question: the owner asked for a 20-channel cap on the free plan. That would
 Recommended gear: a "Recommended gear" button beside the Record intros title opens a placeholder panel (camera, microphone, lighting, stand: coming soon). Real picks come from the owner later.
 Sign-up headline motion: the kicker and four lines arrive one by one (blur and slide in), then loop quietly: the FREE line and the VJ line shimmer, "Style your channel." glows violet, and "Flip channels." glitches like a channel change every 7 seconds. Static with reduced motion.
 Sign-up kicker ("Videos curated for you and by you") uses the exact same font size and letter spacing as the four headline lines at every width.
+Each staff channel now has 20 placeholder videos (Sample video titles) so the lineup can be tested in the expanded Arrange lineup. Replace them with real links.
