@@ -1269,6 +1269,16 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
   #app[data-pg="program"] .studio .cvhead .pn{font-size:16px;min-width:.9em}
   #app[data-pg="program"] .studio .cv .tgl{min-height:34px;min-width:0;padding:0 8px;font-size:12px}
   #app[data-pg="program"] .lcol>aside .gtitle{margin-top:6px}
+  /* Program page: both columns end on the same line (bottom of the studio = bottom of the chat). The lineup list absorbs spare height so more rows show; Go Live is a bit larger. */
+  #app[data-pg="program"] .grid{align-items:stretch}
+  #app[data-pg="program"] .studio{flex:1 1 auto}
+  #app[data-pg="program"] .chat{flex:1 1 auto}
+  #app:not([data-lnx="1"])[data-pg="program"] #golive-lineup{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+  #app:not([data-lnx="1"])[data-pg="program"] #golive-lineup #cvlist{flex:1 1 0;min-height:236px;max-height:none}
+  #app[data-pg="program"] .studio #golive{padding:16px 14px;display:flex;flex-direction:column;gap:12px}
+  #app[data-pg="program"] .studio #golive .glsum{font-size:14px;margin:0}
+  #app[data-pg="program"] .studio #golive .golive{min-height:84px;font-size:32px}
+  #app[data-pg="program"] .studio #golive .glnote{margin:0;font-size:14px}
 }
 #app[data-pg="program"] .studio{container-type:inline-size}
 @container (max-width:400px){
