@@ -51,3 +51,4 @@ Sign-up headline motion: the kicker and four lines arrive one by one (blur and s
 Sign-up kicker ("Videos curated for you and by you") uses the exact same font size and letter spacing as the four headline lines at every width.
 Each staff channel now has 20 placeholder videos (Sample video titles) so the lineup can be tested in the expanded Arrange lineup. Replace them with real links.
 Expanded Arrange lineup scales everything (titles, rows, thumbnails, buttons, header) with A- / A+ controls from 100% to 250% (also + and - keys). Default 150% on desktop, 100% on phones; the choice is remembered on that device. The Intro button shows in the expanded view even on phones.
+Arrange lineup on the Program page is compact: the list is a scrolling window about 236px tall with a "20 videos. Scroll this list, or tap Expand" note; the full-length list and the longer instructions appear only in the expanded view.

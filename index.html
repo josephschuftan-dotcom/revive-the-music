@@ -1373,6 +1373,12 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app[data-lnx="1"] #golive-lineup .lnxbtn:hover{filter:brightness(1.18);box-shadow:0 0 18px rgba(199,155,255,.95),0 0 38px rgba(166,77,255,.7)}
 @keyframes lnxPop{from{box-shadow:0 0 10px rgba(166,77,255,.55),0 0 22px rgba(23,71,230,.35)}to{box-shadow:0 0 20px rgba(199,155,255,.95),0 0 40px rgba(166,77,255,.65)}}
 @media (prefers-reduced-motion:reduce){#app[data-lnx="1"] #golive-lineup .lnxbtn{animation:none}}
+/* Arrange lineup stays compact on the Program page; Expand is for the full list */
+#app .cs-long{display:none}
+#app[data-lnx="1"] .cs-short{display:none}
+#app[data-lnx="1"] .cs-long{display:inline}
+#app:not([data-lnx="1"]) #cvlist{max-height:236px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+#app:not([data-lnx="1"]) #golive-lineup .cursub{margin-bottom:8px}
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
@@ -1651,7 +1657,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         </div>
         <div class="glcard stp cur" id="golive-lineup" aria-label="Arrange lineup">
           <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><span class="lnxsaved" id="lnxsaved" role="status" hidden>Lineup saved</span><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button><span class="lnxsz" role="group" aria-label="Text and button size"><button type="button" id="lnxminus" aria-label="Make everything smaller">A&minus;</button><span id="lnxlvl" aria-live="polite">150%</span><button type="button" id="lnxplus" aria-label="Make everything bigger">A+</button></span></div>
-          <p class="cursub">Drag the ≡ handle, or tap ▲ ▼, to reorder. Tap Edit on a video for start and end times, VJ notes and its intro. This is a preview, so your changes last only while it stays open.</p>
+          <p class="cursub"><span class="cs-short"><span id="cvcount">20</span> videos. Scroll this list, or tap Expand to arrange them all at once.</span><span class="cs-long">Drag the ≡ handle, or tap ▲ ▼, to reorder. Tap Edit on a video for start and end times, VJ notes and its intro. This is a preview, so your changes last only while it stays open.</span></p>
           <div class="glrow">
             <button type="button" class="gbtn" id="shufnow">Shuffle order</button>
             <button type="button" class="gbtn" id="shuftog" aria-pressed="false">Shuffle on air: off</button>
@@ -1920,7 +1926,7 @@ function field(label,cls,val,i,key,ph){
   l.appendChild(inp);return l;
 }
 function renderCur(fi,fd){
-  var v=vids(C[cur]),list=$('cvlist');list.textContent='';
+  var v=vids(C[cur]),list=$('cvlist');list.textContent='';var cc=$('cvcount');if(cc)cc.textContent=v.length;
   if(typeof renderGuide==='function'){renderGuide();paintNow();}
   renderNext();
   if(typeof refreshProgram==='function')refreshProgram();
