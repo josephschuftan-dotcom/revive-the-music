@@ -708,6 +708,14 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app .chat .chatscr .msg .mm time,#app .chat .chatscr .msg .ma button,#app .chat .chatscr .msg .ma span{color:#b8b2bd}
 #app .chat .chatscr .err{margin:6px 0 0}
 
+/* On Air: the Channel Guide runs the full height of the page (down to the bottom of the chat). Rows grow and show a big thumbnail of what is playing. */
+@media (min-width:860px){
+  #app[data-pg="air"] .lcol>aside #rows{flex:1 1 auto;max-height:none!important;overflow:visible!important;min-height:0}
+  #app[data-pg="air"] .lcol>aside .rows>.row{flex:1 1 0;flex-shrink:1;min-height:150px;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #app[data-pg="air"] .lcol>aside .row .rn{grid-row:1/span 2;grid-column:1;width:auto}
+  #app[data-pg="air"] .lcol>aside .row .rb{grid-column:2;grid-row:1;padding:10px 14px 6px}
+  #app[data-pg="air"] .lcol>aside .row .rt{grid-column:2;grid-row:2;align-self:stretch;width:auto;height:auto;min-height:60px;margin:0 14px 12px}
+}
 /* CH Down / CH Up sit in the same row as Full screen and Keep screen on */
 .fsrow{align-items:flex-start}
 .fsrow .ctl{display:contents}
@@ -1281,9 +1289,10 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app #area{order:1}#app .studio{order:2}#app .nextwrap{order:3}#app .lcol>aside{order:4}#app .chat{order:5}#app .plans{order:6}
 @media (min-width:860px){
   #app[data-pg="air"] .lcol,#app[data-pg="air"] .rcol{display:contents}
-  #app[data-pg="air"] .grid>.lcol>section[aria-label="Now playing"]{display:block;grid-column:1;grid-row:1/span 2;order:0}
-  #app[data-pg="air"] .lcol>aside{grid-column:2;grid-row:1;order:0}
-  #app[data-pg="air"] .chat{grid-column:2;grid-row:2;order:0;margin-top:0}
+  #app[data-pg="air"] .grid{align-items:stretch}
+  #app[data-pg="air"] .grid>.lcol>section[aria-label="Now playing"]{display:block;grid-column:1;grid-row:1;order:0}
+  #app[data-pg="air"] .lcol>aside{grid-column:2;grid-row:1/span 2;order:0;display:flex;flex-direction:column;min-width:0}
+  #app[data-pg="air"] .chat{grid-column:1;grid-row:2;order:0;margin-top:0}
   #app .plans{grid-column:1/-1}
 }
 @media (min-width:1000px){
