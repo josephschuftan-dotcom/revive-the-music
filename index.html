@@ -1939,7 +1939,7 @@ function saveLineups(){
   try{
     var o={};
     C.forEach(function(c){if(!c.v)return;o[c.n]=c.v.map(function(x){return {t:x.t,a:x.a,id:x.id||null,pl:x.pl||null,s:x.s,e:x.e,note:x.note,intro:x.intro||'',introS:x.introS||'',dead:!!x.dead,meta:!!x.meta};});});
-    var prev=SAVEDL||{};Object.keys(o).forEach(function(k){prev[k]=o[k];});
+    var prev=SAVEDL||{};Object.keys(o).forEach(function(k){prev[k]=o[k];prev['m'+k]=1;});
     SAVEDL=prev;localStorage.setItem(LKEY,JSON.stringify(prev));
   }catch(e){}
 }
@@ -1957,11 +1957,12 @@ function exportText(){
   });
   return out.join('\n');
 }
+function addAt(it){var v=vids(C[cur]),k=-1,i;for(i=0;i<v.length;i++){if(!v[i].id&&!v[i].pl){k=i;break;}}if(k<0)v.push(it);else v.splice(k,0,it);return it;}
 function vids(c){
   if(!c.v){
     c.v=[{t:c.t,a:c.a,s:'0:00',e:'',note:c.vj}].concat(c.q.map(function(q){return {t:q[0],a:q[1],s:'0:00',e:'',note:''};}));
     if(c.name==='Hardcore Lives')c.v[2].dead=true;
-    var sv=SAVEDL&&SAVEDL[c.n];if(sv&&sv.length)c.v=sv.map(function(x){return {t:x.t,a:x.a,id:x.id||null,pl:x.pl||undefined,s:x.s||'0:00',e:x.e||'',note:x.note||'',intro:x.intro||'',introS:x.introS||'',dead:!!x.dead,meta:!!x.meta};});
+    var sv=SAVEDL&&SAVEDL[c.n];if(sv&&sv.length&&!SAVEDL['m'+c.n]){var re=sv.filter(function(x){return x.id||x.pl;}),ph=sv.filter(function(x){return !(x.id||x.pl);});sv=re.concat(ph);}if(sv&&sv.length)c.v=sv.map(function(x){return {t:x.t,a:x.a,id:x.id||null,pl:x.pl||undefined,s:x.s||'0:00',e:x.e||'',note:x.note||'',intro:x.intro||'',introS:x.introS||'',dead:!!x.dead,meta:!!x.meta};});
   }
   return c.v;
 }
@@ -2094,13 +2095,13 @@ $('addform').addEventListener('submit',function(e){
   var pm=val.match(/youtube\.com\/playlist\?(?:[^#]*&)?list=([A-Za-z0-9_-]{10,})/);
   if(pm){
     err.textContent='';
-    vids(C[cur]).push({t:'YouTube playlist',a:'Playlist ID '+pm[1]+'. The real app imports every video in it as its own item.',id:null,pl:pm[1],s:'0:00',e:'',note:''});
+    addAt({t:'YouTube playlist',a:'Playlist ID '+pm[1]+'. The real app imports every video in it as its own item.',id:null,pl:pm[1],s:'0:00',e:'',note:''});
     inp.value='';renderCur();playVideo(null,pm[1]);return;
   }
   var m=val.match(/(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
   if(!m){err.textContent='That is not a YouTube link. Paste a video link (youtube.com/watch or youtu.be) or a playlist link (youtube.com/playlist?list=...).';return;}
   err.textContent='';
-  vids(C[cur]).push({t:'Title loads from YouTube',a:'Video ID '+m[1],id:m[1],s:'0:00',e:'',note:''});
+  addAt({t:'Title loads from YouTube',a:'Video ID '+m[1],id:m[1],s:'0:00',e:'',note:''});
   inp.value='';renderCur();playVideo(m[1]);fetchMeta(m[1]);
 });
 
