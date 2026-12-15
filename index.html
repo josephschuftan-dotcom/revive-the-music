@@ -678,6 +678,22 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 :root[data-skin] #app .chatform input{background:var(--well,#000);border:2px solid #000;color:#fff}
 :root[data-skin] #app .msg .mm time,:root[data-skin] #app .msg .ma button,:root[data-skin] #app .msg .ma span{color:#a9a4ad}
 
+/* Chat look D: underlined room tabs, message bubbles (yours on the right in the skin's accent), pill input. Works with every skin through its variables. */
+#app .chat .rooms,:root[data-skin] #app .chat .rooms{gap:18px;padding:0;margin:4px 0 8px;border-bottom:1px solid rgba(255,255,255,.14)}
+#app .chat .room,:root[data-skin] #app .chat .room{min-height:40px;padding:0 2px;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;box-shadow:none;font:400 15px/1 var(--logofont,var(--body));letter-spacing:.08em;text-transform:uppercase;color:#a9a4ad;margin-bottom:-1px}
+#app .chat .room:hover,:root[data-skin] #app .chat .room:hover{background:transparent;filter:none;color:#fff}
+#app .chat .room[aria-selected="true"],:root[data-skin] #app .chat .room[aria-selected="true"],:root[data-skin] #app .chat .room[aria-selected="true"]:hover{background:transparent;border:0;border-bottom:3px solid #A64DFF;color:#fff;box-shadow:none}
+#app .chat .msgs,:root[data-skin] #app .chat .msgs{background:transparent;border:0;box-shadow:none;padding:6px 2px;gap:12px}
+#app .chat .msg{display:block;max-width:82%;align-self:flex-start}
+#app .chat .msg .av{display:none}
+#app .chat .msg .mm{font-size:12px;gap:6px}
+#app .chat .msg .mt{display:inline-block;max-width:100%;margin:3px 0 0;padding:8px 12px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.1);color:#fff;text-align:left}
+#app .chat .msg.self{align-self:flex-end;text-align:right}
+#app .chat .msg.self .mm,#app .chat .msg.self .ma{justify-content:flex-end}
+#app .chat .msg.self .mt{border-radius:14px 14px 4px 14px;background:var(--accent,#1747E6);color:var(--on-accent,#fff)}
+#app .chat .chatform input,:root[data-skin] #app .chat .chatform input{border-radius:22px;padding:0 16px;border:1px solid rgba(255,255,255,.22)}
+#app .chat .chatform button,:root[data-skin] #app .chat .chatform button{border-radius:22px;padding:0 22px;font:400 17px/1 var(--logofont,var(--body));letter-spacing:.1em;text-transform:uppercase}
+
 /* CH Down / CH Up sit in the same row as Full screen and Keep screen on */
 .fsrow{align-items:flex-start}
 .fsrow .ctl{display:contents}
