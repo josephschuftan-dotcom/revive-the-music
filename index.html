@@ -1246,6 +1246,13 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app #ahead>span:first-child{animation:onairA 3.4s ease-in-out infinite alternate}
 #app #ahead .pp{background:linear-gradient(90deg,#7A98FF 0%,#C79BFF 33%,#FF2A2A 66%,#FF2A2A 100%);background-size:300% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;animation:onairB 3.4s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){#ahead>span:first-child,#ahead .pp{animation:none}#ahead>span:first-child{color:#FF2A2A;-webkit-text-fill-color:#FF2A2A}#ahead .pp{background-position:100% 50%}}
+/* Page titles (all but ON AIR): same slow breathing as the ON AIR headline, in the page's blue and violet, with a glow that pops */
+@keyframes ttlB{0%,10%{background-position:0% 50%;filter:drop-shadow(0 0 0 rgba(122,152,255,0))}90%,100%{background-position:100% 50%;filter:drop-shadow(0 0 9px rgba(23,71,230,.85)) drop-shadow(0 0 18px rgba(166,77,255,.55))}}
+@keyframes ttlA{0%,10%{color:#fff;-webkit-text-fill-color:#fff;filter:none}90%,100%{color:#9FB6FF;-webkit-text-fill-color:#9FB6FF;filter:drop-shadow(0 0 12px rgba(23,71,230,.85))}}
+#app .glcard h3,#app .idcard h3,#app .nextwrap h2,#app .nexthead h2,#app .chathead h2,#app .gtitle,#app .plan h3,#app .stuhead h2,#app #phead .pp,#app .plans h2,#app .skindet:not(.jsd)>summary .ttl,#app .stdet>summary .ttl{background:linear-gradient(90deg,#4F7BFF 0%,#A64DFF 35%,#C79BFF 55%,#4F7BFF 100%);background-size:300% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:ttlB 3.4s ease-in-out infinite alternate}
+#app #phead>span:first-child{animation:ttlA 3.4s ease-in-out infinite alternate}
+#app .gtitle::after{-webkit-text-fill-color:initial}
+@media (prefers-reduced-motion:reduce){#app .glcard h3,#app .idcard h3,#app .nextwrap h2,#app .nexthead h2,#app .chathead h2,#app .gtitle,#app .plan h3,#app .stuhead h2,#app #phead .pp,#app .plans h2,#app .skindet:not(.jsd)>summary .ttl,#app .stdet>summary .ttl{animation:none;background-position:50% 50%;filter:drop-shadow(0 0 8px rgba(166,77,255,.5))}#app #phead>span:first-child{animation:none}}
 /* Host is already on the Host plan, so the Plans comparison is hidden there */
 #app[data-plan="host"] .plans{display:none}
 #app[data-plan="host"] .stuhead h2{display:none}
@@ -1608,7 +1615,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
           <p class="vj" id="vj"></p>
         </div>
 <span id="hdesc">Logo and header sit above the player, never on the video.</span><button type="button" class="idedit" id="idedit">Edit name and logo</button></div></div>
-        <details class="skindet"><summary>Style Your TV<b id="skinname" hidden></b></summary><div class="skins" role="group" aria-label="TV skin preview">
+        <details class="skindet"><summary><span class="ttl">Style Your TV</span><b id="skinname" hidden></b></summary><div class="skins" role="group" aria-label="TV skin preview">
     <span class="lbl">Skin</span>
     <button type="button" data-skin="basement" aria-pressed="true">Basement</button>
     <span class="lbl">Signature</span>
@@ -1770,7 +1777,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
           <p class="glnote" id="glnote" role="status" aria-live="polite"></p>
         </div>
         <details class="stdet" id="iddet">
-          <summary>Channel details: name, logo and description</summary>
+          <summary><span class="ttl">Channel details: name, logo and description</span></summary>
         <div class="idcard" id="idcard">
           <h3>Channel name and logo</h3>
           <label class="jf">Channel name<input id="chname" type="text" maxlength="40" autocomplete="off" placeholder="Name your channel"></label>
