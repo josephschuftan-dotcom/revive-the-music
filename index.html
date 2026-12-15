@@ -1398,6 +1398,9 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 .glyes{border:1px solid #A64DFF;background:linear-gradient(90deg,#1747E6,#A64DFF)}
 .glno{border:1px solid var(--btn-line);background:var(--btn);flex:0 0 auto}
 .glyes:focus-visible,.glno:focus-visible{outline:3px solid #1747E6;outline-offset:3px}
+#app[data-plan="host"] .hlogo{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+#app[data-plan="host"] .hlogo:hover{border-color:#A64DFF;box-shadow:0 0 0 2px rgba(166,77,255,.35)}
+#app[data-plan="host"] .hlogo:focus-visible{outline:3px solid #1747E6;outline-offset:2px}
 .svrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
 .svrow .gbtn{margin-top:0;min-height:36px;padding:0 12px;font-size:12px}
 .svnote{flex:1 1 100%;font-size:12px;color:var(--muted)}
@@ -1580,7 +1583,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
     <div class="lcol">
     <section aria-label="Now playing">
       <div id="area">
-        <div class="chhead"><div class="logo" id="hlogo" aria-hidden="true">Your logo</div><div><b id="hname"></b><span class="badge live" id="livechip" hidden>Live</span>
+        <div class="chhead"><div class="logo hlogo" id="hlogo" role="button" tabindex="0" aria-label="Upload or change your channel logo" title="Click to add or change your logo">Add logo</div><div><b id="hname"></b><span class="badge live" id="livechip" hidden>Live</span>
 <div class="lower" aria-live="polite">
           <div class="tags"><div class="tag n" id="num"></div><div class="tag c" id="cname"></div></div>
           <p class="song" id="song"></p>
@@ -2952,7 +2955,9 @@ nx.addEventListener('pointerup',function(){end(true);});
 nx.addEventListener('pointercancel',function(){end(false);});
 })();
 
-var me={name:'',logo:'',desc:''},HINT='Logo and header sit above the player, never on the video.';
+var me={name:'',logo:'',desc:''};try{var _m=JSON.parse(localStorage.getItem('rtm_me_v1')||'null');if(_m){me.name=String(_m.name||'').slice(0,40);me.desc=String(_m.desc||'').slice(0,140);me.logo=/^data:image\//.test(_m.logo||'')?_m.logo:'';}}catch(e){}
+function saveMe(){try{localStorage.setItem('rtm_me_v1',JSON.stringify(me));}catch(e){}}
+var HINT='Logo and header sit above the player, never on the video.';
 function readLogo(file,errEl,done,inp){
   errEl.__inp=inp||null;
   errEl.textContent='';
@@ -2979,11 +2984,11 @@ function paintLogo(el,url,empty){
   else{el.style.backgroundImage='';el.classList.remove('has');el.textContent=empty;}
 }
 function applyIdentity(){
-  var host=plan==='host';
+  var host=plan==='host';saveMe();
   if(host&&me.name)$('hname').textContent=me.name;
   else if(C[cur])$('hname').textContent=C[cur].h+"'s channel";
   $('hdesc').textContent=host&&me.desc?me.desc:HINT;
-  paintLogo($('hlogo'),host?me.logo:'','Your logo');
+  paintLogo($('hlogo'),host?me.logo:'',host?'Add logo':'Your logo');$('hlogo').setAttribute('aria-hidden',host?'false':'true');$('hlogo').tabIndex=host?0:-1;
   paintLogo($('chlogoprev'),me.logo,'No logo');
   $('chlogorm').hidden=!me.logo;
   if($('chname')!==document.activeElement)$('chname').value=me.name;
@@ -3003,6 +3008,9 @@ $('chlogo').addEventListener('change',function(){
   readLogo(f,$('chlogoerr'),function(u){me.logo=u;applyIdentity();},inp);
 });
 $('chlogorm').addEventListener('click',function(){me.logo='';applyIdentity();});
+function pickHostLogo(){if(plan!=='host')return;$('iddet').open=true;$('chlogo').click();}
+$('hlogo').addEventListener('click',pickHostLogo);
+$('hlogo').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pickHostLogo();}});
 $('idedit').addEventListener('click',function(){$('iddet').open=true;var c=$('idcard');c.scrollIntoView({block:'center'});$('chname').focus();});
 document.querySelectorAll('input[name=jplan]').forEach(function(r){r.addEventListener('change',function(){$('jch').hidden=document.querySelector('input[name=jplan]:checked').value!=='host';});});
 
