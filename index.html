@@ -1317,7 +1317,16 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #join .jhead .jl:nth-child(2){animation:jlIn .75s cubic-bezier(.2,.8,.2,1) .65s both,jShim 3.6s ease-in-out 1.6s infinite alternate;background-size:220% 100%}
 #join .jhead .jl:nth-child(3){animation:jlIn .75s cubic-bezier(.2,.8,.2,1) .95s both,jGlow 2.6s ease-in-out 1.9s infinite alternate}
 #join .jhead .jl:nth-child(4){animation:jlIn .75s cubic-bezier(.2,.8,.2,1) 1.25s both,jShim 3.6s ease-in-out 2.2s infinite alternate;background-size:220% 100%}
-@media (prefers-reduced-motion:reduce){#join .jkick,#join .jhead .jl{animation:none!important}}
+@keyframes jFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  /* gentle version: fades and colour only, no sliding, blur or glitch */
+  #join .jkick{animation:jFade 1s ease-out both}
+  #join .jhead .jl{animation:jFade 1s ease-out both}
+  #join .jhead .jl:nth-child(1){animation:jFade 1s ease-out .3s both}
+  #join .jhead .jl:nth-child(2){animation:jFade 1s ease-out .6s both,jShim 5s ease-in-out 1.6s infinite alternate}
+  #join .jhead .jl:nth-child(3){animation:jFade 1s ease-out .9s both,jGlow 3.4s ease-in-out 1.9s infinite alternate}
+  #join .jhead .jl:nth-child(4){animation:jFade 1s ease-out 1.2s both,jShim 5s ease-in-out 2.2s infinite alternate}
+}
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
