@@ -48,3 +48,4 @@ Expand (Program page): an "Expand to full screen" button in the page row widens 
 Open question: the owner asked for a 20-channel cap on the free plan. That would gate watching behind payment (III.F.3), so it was not built. Offered instead: raise free favorites to 20.
 Recommended gear: a "Recommended gear" button beside the Record intros title opens a placeholder panel (camera, microphone, lighting, stand: coming soon). Real picks come from the owner later.
 Sign-up headline motion: the kicker and four lines arrive one by one (blur and slide in), then loop quietly: the FREE line and the VJ line shimmer, "Style your channel." glows violet, and "Flip channels." glitches like a channel change every 7 seconds. Static with reduced motion.
+Sign-up kicker ("Videos curated for you and by you") uses the exact same font size and letter spacing as the four headline lines at every width.

@@ -368,6 +368,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #join{--logofont:'Anton','Haettenschweiler','Arial Narrow Bold',Impact,sans-serif}
 #join .jhead,#join .jform .curtitle{font-family:var(--logofont);font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.02}
 #join .jhead{font-size:clamp(42px,9.5vw,78px)}
+#join .jkick{font-size:clamp(42px,9.5vw,78px)!important}
 #join .jform .curtitle{font-size:clamp(30px,7vw,40px)}
 #join .jkick,#join .jform legend{font-family:var(--logofont);font-weight:400;letter-spacing:.12em;font-size:14px}
 #join .jgo,#join .gprimary{font-family:var(--logofont);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
@@ -375,6 +376,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
 /* sign-up page: larger, more legible titles */
 #join .jhead{font-size:clamp(54px,14vw,104px);line-height:1}
+#join .jkick{font-size:clamp(54px,14vw,104px)!important}
 #join .jform .curtitle{font-size:clamp(40px,10vw,54px)}
 #join .jkick{font-size:17px;letter-spacing:.1em}
 #join .jform legend{font-size:18px;letter-spacing:.08em}
@@ -387,6 +389,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
 /* three-line headline */
 #join .jhead{font-size:clamp(22px,7.4vw,46px);line-height:1.08}
+#join .jkick{font-size:clamp(22px,7.4vw,46px)!important}
 #join .jhead .jl{display:block;white-space:nowrap}
 #join .jhead .jp{background:linear-gradient(90deg,var(--pur-text),var(--pur));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 
@@ -1137,6 +1140,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 }
 @media (min-width:860px) and (max-width:1099px){
   #join .jhead{font-size:2.5vw}
+  #join .jkick{font-size:2.5vw!important}
 }
 
 /* Sign-up labels: whole group pulled toward the headline on its left */
@@ -1150,22 +1154,24 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
 @media (min-width:1100px){
   #join .jhead{font-size:min(2.35vw,40px)}
+  #join .jkick{font-size:min(2.35vw,40px)!important}
 }
 
 @media (max-width:859px){
   #join .jhead{font-size:5.4vw}
+  #join .jkick{font-size:5.4vw!important}
 }
 
 /* Sign-up top: headline alone, full width */
 #join .jhero{grid-template-columns:minmax(0,1fr)!important}
 
-@media (min-width:860px){#join .jhead{font-size:min(3.4vw,48px)}}
+@media (min-width:860px){#join .jhead{font-size:min(3.4vw,48px)}#join .jkick{font-size:min(3.4vw,48px)!important}}
 
 /* Sign-up top: option A, centered headline under the (untouched) banner */
 #join .jhl{text-align:center}
 #join .jhead,#join .jkick{text-align:center}
-#join .jkick{font-size:clamp(20px,3.2vw,30px)!important;letter-spacing:.08em!important;line-height:1.15}
-@media (min-width:860px){#join .jhead{font-size:min(3.8vw,54px)}}
+#join .jkick{letter-spacing:.02em!important;line-height:1.02}
+@media (min-width:860px){#join .jhead{font-size:min(3.8vw,54px)}#join .jkick{font-size:min(3.8vw,54px)!important}}
 
 /* Sign-up: bigger player, smaller form, skin preview */
 @media (min-width:860px){
