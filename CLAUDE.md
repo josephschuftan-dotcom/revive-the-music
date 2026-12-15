@@ -50,3 +50,4 @@ Recommended gear: a "Recommended gear" button beside the Record intros title ope
 Sign-up headline motion: the kicker and four lines arrive one by one (blur and slide in), then loop quietly: the FREE line and the VJ line shimmer, "Style your channel." glows violet, and "Flip channels." glitches like a channel change every 7 seconds. Static with reduced motion.
 Sign-up kicker ("Videos curated for you and by you") uses the exact same font size and letter spacing as the four headline lines at every width.
 Each staff channel now has 20 placeholder videos (Sample video titles) so the lineup can be tested in the expanded Arrange lineup. Replace them with real links.
+Expanded Arrange lineup scales everything (titles, rows, thumbnails, buttons, header) with A- / A+ controls from 100% to 250% (also + and - keys). Default 150% on desktop, 100% on phones; the choice is remembered on that device. The Intro button shows in the expanded view even on phones.

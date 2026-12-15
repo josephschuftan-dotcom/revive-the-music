@@ -1335,6 +1335,35 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app[data-lnx="1"] #golive-lineup .sth h3{font-size:clamp(22px,3vw,32px)}
 html:has(#app[data-lnx="1"]){overflow:hidden}
 #golive-lineup:fullscreen{overflow:auto;background:var(--bg,#0b0605);padding:18px 18px 40px}
+/* Expanded lineup: everything scales with --lz (A- / A+ controls) */
+#app .lnxsz{display:none;align-items:center;gap:6px;margin-left:8px}
+#app[data-lnx="1"] .lnxsz{display:inline-flex}
+#app .lnxsz button{min-width:40px;min-height:32px;padding:0 10px;border:1px solid rgba(166,77,255,.7);background:rgba(166,77,255,.14);color:#fff;font:700 14px/1 var(--body);cursor:pointer}
+#app .lnxsz button:disabled{opacity:.35;cursor:default}
+#app .lnxsz #lnxlvl{min-width:44px;text-align:center;font:600 12px/1 var(--body);color:#C79BFF}
+#app[data-lnx="1"] #golive-lineup{--lz:1.5}
+#app[data-lnx="1"] #golive-lineup>*{max-width:min(100%,calc(1100px*var(--lz)))}
+#app[data-lnx="1"] #golive-lineup .sth h3{font-size:calc(24px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .sth{flex-wrap:wrap;gap:calc(8px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .lnxbtn,#app[data-lnx="1"] #golive-lineup .lnxsz button{min-height:calc(32px*var(--lz));min-width:0;padding:0 calc(12px*var(--lz));font-size:calc(12px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .lnxsz{gap:calc(6px*var(--lz));margin-left:0}
+#app[data-lnx="1"] #golive-lineup .lnxsz #lnxlvl{font-size:calc(12px*var(--lz));min-width:calc(44px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .lnxbtn{margin-left:auto}
+#app[data-lnx="1"] #golive-lineup .stn{width:calc(28px*var(--lz));height:calc(28px*var(--lz));font-size:calc(16px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cursub{font-size:calc(13px*var(--lz));line-height:1.4}
+#app[data-lnx="1"] #golive-lineup .gbtn{min-height:calc(44px*var(--lz));padding:0 calc(14px*var(--lz));font-size:calc(13px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cvhead{gap:calc(10px*var(--lz));padding:calc(8px*var(--lz)) calc(10px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cv .grip{min-width:calc(30px*var(--lz));min-height:calc(38px*var(--lz));font-size:calc(18px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cv .mvb{min-width:calc(28px*var(--lz));min-height:calc(19px*var(--lz));height:calc(19px*var(--lz));font-size:calc(11px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cvhead .pn{font-size:calc(22px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cvhead .thumb{width:calc(64px*var(--lz));height:calc(36px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cvtitle b{font-size:calc(15px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cvtitle span{font-size:calc(13px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cv .tgl,#app[data-lnx="1"] #golive-lineup .cv .introgo{min-height:calc(34px*var(--lz));min-width:0;padding:0 calc(10px*var(--lz));font-size:calc(12px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cvbody{font-size:calc(13px*var(--lz));gap:calc(10px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cvbody input,#app[data-lnx="1"] #golive-lineup .cvbody select,#app[data-lnx="1"] #golive-lineup .cvbody textarea,#app[data-lnx="1"] #golive-lineup .cvbody label,#app[data-lnx="1"] #golive-lineup .cvbody button{font-size:calc(13px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cv .introgo{display:inline-flex!important;align-items:center}
+@media (max-width:700px){#app[data-lnx="1"] #golive-lineup .cvhead{flex-wrap:wrap}#app[data-lnx="1"] #golive-lineup .cvhead .cvtitle{flex:1 1 40%}}
 /* Universal controller set: the same round icon buttons on every skin. Only color follows the skin. */
 #app .tvbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 #app .tvbar .tvg{display:contents!important}
@@ -1612,7 +1641,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
       </form>
         </div>
         <div class="glcard stp cur" id="golive-lineup" aria-label="Arrange lineup">
-          <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button></div>
+          <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button><span class="lnxsz" role="group" aria-label="Text and button size"><button type="button" id="lnxminus" aria-label="Make everything smaller">A&minus;</button><span id="lnxlvl" aria-live="polite">150%</span><button type="button" id="lnxplus" aria-label="Make everything bigger">A+</button></span></div>
           <p class="cursub">Drag the ≡ handle, or tap ▲ ▼, to reorder. Tap Edit on a video for start and end times, VJ notes and its intro. This is a preview and nothing is saved.</p>
           <div class="glrow">
             <button type="button" class="gbtn" id="shufnow">Shuffle order</button>
@@ -2561,6 +2590,15 @@ function setPlanUI(){
   if(typeof applyIdentity==='function')applyIdentity();
 }
 var pg='program',pvOn=false;
+var LZ=[1,1.25,1.5,1.75,2,2.5],lzi=2;
+function setLz(i){
+  var card=$('golive-lineup');if(!card)return;
+  lzi=Math.max(0,Math.min(LZ.length-1,i));
+  card.style.setProperty('--lz',LZ[lzi]);
+  $('lnxlvl').textContent=Math.round(LZ[lzi]*100)+'%';
+  $('lnxminus').disabled=lzi===0;$('lnxplus').disabled=lzi===LZ.length-1;
+  try{localStorage.setItem('rtm_lnx_size',String(lzi));}catch(e){}
+}
 function setLnx(on){
   var app=$('app'),btn=$('lnxbtn'),card=$('golive-lineup');if(!app||!btn||!card)return;
   if(on)app.setAttribute('data-lnx','1');else app.removeAttribute('data-lnx');
@@ -2569,11 +2607,16 @@ function setLnx(on){
     if(on&&!document.fullscreenElement&&card.requestFullscreen){var r=card.requestFullscreen();if(r&&r.catch)r.catch(function(){});}
     else if(!on&&document.fullscreenElement&&document.exitFullscreen){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){});}
   }catch(e){}
-  if(on)card.scrollTop=0;
+  if(on){
+    var sv=null;try{sv=localStorage.getItem('rtm_lnx_size');}catch(e){}
+    setLz(sv!==null&&sv!==''&&!isNaN(+sv)?+sv:(window.innerWidth<600?1:2));
+    card.scrollTop=0;
+  }
 }
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#lnxminus,#lnxplus');if(t)setLz(lzi+(t.id==='lnxplus'?1:-1));});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#lnxbtn'))setLnx($('app').getAttribute('data-lnx')!=='1');});
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&$('app')&&$('app').getAttribute('data-lnx')==='1')setLnx(false);});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('app')&&$('app').getAttribute('data-lnx')==='1')setLnx(false);});
+document.addEventListener('keydown',function(e){var a=$('app');if(!a||a.getAttribute('data-lnx')!=='1')return;if(e.key==='Escape')setLnx(false);else if((e.key==='+'||e.key==='=')&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))setLz(lzi+1);else if(e.key==='-'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))setLz(lzi-1);});
 var PVINFO={plus:['Viewer Plus','$6.66 a month'],host:['Host','$13.13 a month']};
 function updatePv(){
   var bar=$('pvbar');if(!bar)return;
