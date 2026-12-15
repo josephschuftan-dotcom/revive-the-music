@@ -1364,6 +1364,9 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app[data-lnx="1"] #golive-lineup .cvbody input,#app[data-lnx="1"] #golive-lineup .cvbody select,#app[data-lnx="1"] #golive-lineup .cvbody textarea,#app[data-lnx="1"] #golive-lineup .cvbody label,#app[data-lnx="1"] #golive-lineup .cvbody button{font-size:calc(13px*var(--lz))}
 #app[data-lnx="1"] #golive-lineup .cv .introgo{display:inline-flex!important;align-items:center}
 @media (max-width:700px){#app[data-lnx="1"] #golive-lineup .cvhead{flex-wrap:wrap}#app[data-lnx="1"] #golive-lineup .cvhead .cvtitle{flex:1 1 40%}}
+#app .lnxsaved{margin-left:auto;margin-right:-4px;font:700 12px/1 var(--body);color:#C79BFF;letter-spacing:.04em}
+#app .lnxsaved:not([hidden])+.lnxbtn{margin-left:8px}
+#app .lnxsaved[hidden]{display:none}
 /* Expanded lineup: a big, obvious Close button and a header that stays in view while scrolling */
 #app[data-lnx="1"] #golive-lineup .sth{position:sticky;top:0;z-index:6;background:var(--bg,#0b0605);padding:max(18px,env(safe-area-inset-top,0px)) 0 calc(8px*var(--lz))}
 #app[data-lnx="1"] #golive-lineup .lnxbtn{order:3;margin-left:auto;min-height:calc(40px*var(--lz));padding:0 calc(20px*var(--lz));background:linear-gradient(90deg,#1747E6,#A64DFF);color:#fff;border:2px solid rgba(255,255,255,.9);font-family:var(--logofont);font-size:calc(17px*var(--lz));font-weight:400;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 0 14px rgba(166,77,255,.75),0 0 30px rgba(23,71,230,.5);animation:lnxPop 2.2s ease-in-out infinite alternate}
@@ -1647,8 +1650,8 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
       </form>
         </div>
         <div class="glcard stp cur" id="golive-lineup" aria-label="Arrange lineup">
-          <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button><span class="lnxsz" role="group" aria-label="Text and button size"><button type="button" id="lnxminus" aria-label="Make everything smaller">A&minus;</button><span id="lnxlvl" aria-live="polite">150%</span><button type="button" id="lnxplus" aria-label="Make everything bigger">A+</button></span></div>
-          <p class="cursub">Drag the ≡ handle, or tap ▲ ▼, to reorder. Tap Edit on a video for start and end times, VJ notes and its intro. This is a preview and nothing is saved.</p>
+          <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><span class="lnxsaved" id="lnxsaved" role="status" hidden>Lineup saved</span><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button><span class="lnxsz" role="group" aria-label="Text and button size"><button type="button" id="lnxminus" aria-label="Make everything smaller">A&minus;</button><span id="lnxlvl" aria-live="polite">150%</span><button type="button" id="lnxplus" aria-label="Make everything bigger">A+</button></span></div>
+          <p class="cursub">Drag the ≡ handle, or tap ▲ ▼, to reorder. Tap Edit on a video for start and end times, VJ notes and its intro. This is a preview, so your changes last only while it stays open.</p>
           <div class="glrow">
             <button type="button" class="gbtn" id="shufnow">Shuffle order</button>
             <button type="button" class="gbtn" id="shuftog" aria-pressed="false">Shuffle on air: off</button>
@@ -2608,7 +2611,9 @@ function setLz(i){
 function setLnx(on){
   var app=$('app'),btn=$('lnxbtn'),card=$('golive-lineup');if(!app||!btn||!card)return;
   if(on)app.setAttribute('data-lnx','1');else app.removeAttribute('data-lnx');
-  btn.setAttribute('aria-pressed',on?'true':'false');btn.textContent=on?'\u2715 Close':'Expand';
+  btn.setAttribute('aria-pressed',on?'true':'false');btn.textContent=on?'Save & Close':'Expand';
+  if(!on&&app.hasAttribute('data-lnxwas')){var sv2=$('lnxsaved');if(sv2){sv2.hidden=false;clearTimeout(setLnx.t);setLnx.t=setTimeout(function(){sv2.hidden=true;},2500);}}
+  if(on)app.setAttribute('data-lnxwas','1');else app.removeAttribute('data-lnxwas');
   if(on){
     var sv=null;try{sv=localStorage.getItem('rtm_lnx_size');}catch(e){}
     setLz(sv!==null&&sv!==''&&!isNaN(+sv)?+sv:(window.innerWidth<600?1:2));
