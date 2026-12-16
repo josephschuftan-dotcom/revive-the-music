@@ -1876,7 +1876,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-16 0005</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-16 0020</p>
 
   </div>
 </div>
@@ -2047,7 +2047,7 @@ function renderNext(){
     }else th.classList.add('ph');
     th.appendChild(make('i','pl'));
     li.appendChild(th);
-    var d=make('div','nt');var nb=titleEl(make('b',''),q.t);if(introOk(q))nb.appendChild(make('span','introtag','Intro'));d.appendChild(nb);d.appendChild(make('span','',q.a));
+    var d=make('div','nt');var nb=titleEl(make('b',''),barText(q));if(introOk(q))nb.appendChild(make('span','introtag','Intro'));d.appendChild(nb);
     li.appendChild(d);nx.appendChild(li);
   });
   nx.__seq=items.map(function(it){return it.vi;});
@@ -2212,7 +2212,7 @@ $('cvlist').addEventListener('input',function(e){
   var t=e.target;if(!t.getAttribute('data-k'))return;
   var xi=+t.getAttribute('data-i'),xx=vids(C[cur])[xi];xx[t.getAttribute('data-k')]=t.value;
   if(t.getAttribute('data-k')==='intro'&&t.value.trim())clipClear(xx);
-  if(t.getAttribute('data-k')==='ba'||t.getAttribute('data-k')==='bs'){try{nowBar();}catch(er){}}
+  if(t.getAttribute('data-k')==='ba'||t.getAttribute('data-k')==='bs'){try{nowBar();renderNext();}catch(er){}}
   var bx=t.closest('.introbox');if(bx){paintIntro(bx,xx);var li=bx.closest('li'),tt=li&&li.querySelector('.cvhead .cvtitle b'),tg=tt&&tt.querySelector('.introtag');if(tt){if(introOk(xx)&&!tg)tt.appendChild(make('span','introtag','Intro'));else if(!introOk(xx)&&tg)tg.remove();}renderNext();}
 });
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#cvlist'))saveSoon();});
