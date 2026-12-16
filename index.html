@@ -969,6 +969,19 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
   :root .tv:fullscreen .fschat,:root .tv.theater .fschat{grid-column:2;grid-row:2/4;max-height:none;margin-top:0}
 }
 
+/* Now playing bar and the tuned-in channel row pop */
+@keyframes npShift{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes npGlow{0%,100%{box-shadow:0 0 6px rgba(23,71,230,.45),0 0 0 rgba(166,77,255,0)}50%{box-shadow:0 0 18px rgba(79,123,255,.85),0 0 26px rgba(166,77,255,.55)}}
+@keyframes npDot{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1.25);opacity:1}}
+@keyframes rowGlow{0%,100%{box-shadow:inset 0 0 8px rgba(79,123,255,.35),0 0 6px rgba(23,71,230,.4)}50%{box-shadow:inset 0 0 22px rgba(166,77,255,.55),0 0 18px rgba(79,123,255,.8)}}
+@keyframes rowBadge{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
+.nowbar:not([hidden]){background:linear-gradient(90deg,rgba(23,71,230,.5),rgba(166,77,255,.4),rgba(23,71,230,.5));background-size:220% 100%;animation:npShift 3.4s ease-in-out infinite alternate,npGlow 2.4s ease-in-out infinite}
+.nowbar b{display:inline-flex;align-items:center;gap:6px}
+.nowbar b::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:npDot 1.2s ease-in-out infinite}
+#app .row[aria-current="true"]{animation:rowGlow 2.4s ease-in-out infinite}
+#app .row[aria-current="true"] .badge:not(.live):not(.fb){animation:rowBadge 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.nowbar:not([hidden]){animation:none;box-shadow:0 0 12px rgba(79,123,255,.6)}.nowbar b::before{animation:none}#app .row[aria-current="true"],#app .row[aria-current="true"] .badge{animation:none}#app .row[aria-current="true"]{box-shadow:inset 0 0 14px rgba(166,77,255,.4)}}
+
 /* Titles: shown exactly as YouTube gives them; long ones are cut to one line by display only */
 #app .chhead .song,#app aside .row .rsong,#app .next .nt b,#app .cvtitle b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #app .chhead .song{cursor:pointer}
@@ -1865,7 +1878,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-15 2310</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-15 2325</p>
 
   </div>
 </div>
