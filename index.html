@@ -1615,6 +1615,16 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app[data-pg="air"] .lcol>aside{contain:size;min-height:0}
 #app[data-pg="air"] .lcol>aside #rows{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin;scrollbar-color:#4F7BFF transparent}
 }
+
+/* Expanded Arrange lineup: add form on top and a Delete button on every row. Hidden in the compact view. */
+#app:not([data-lnx="1"]) #golive-lineup .lnxadd,#app:not([data-lnx="1"]) #golive-lineup .cv .delgo{display:none!important}
+#app[data-lnx="1"] #golive-lineup .lnxadd{margin:calc(8px*var(--lz)) 0 calc(10px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .lnxadd label{font-size:calc(13px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .lnxadd .addrow input{min-height:calc(44px*var(--lz));font-size:calc(14px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .lnxadd .addrow button{min-height:calc(44px*var(--lz));padding:0 calc(18px*var(--lz));font-size:calc(14px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .lnxadd .err{font-size:calc(12px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .cv .delgo{display:inline-flex!important;align-items:center;min-height:calc(34px*var(--lz));padding:0 calc(10px*var(--lz));font-size:calc(12px*var(--lz));color:#ffb4ad;border-color:#a8433b}
+#app[data-lnx="1"] #golive-lineup .cv .delgo[data-arm="1"]{background:#c0352b;color:#fff;border-color:#ff8b82}
 </style>
 
 <div class="wrap" id="join">
@@ -1879,7 +1889,12 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         </div>
         <div class="glcard stp cur" id="golive-lineup" aria-label="Arrange lineup">
           <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><span class="lnxsaved" id="lnxsaved" role="status" hidden>Lineup saved</span><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button><span class="lnxsz" role="group" aria-label="Text and button size"><button type="button" id="lnxminus" aria-label="Make everything smaller">A&minus;</button><span id="lnxlvl" aria-live="polite">150%</span><button type="button" id="lnxplus" aria-label="Make everything bigger">A+</button></span></div>
-          <p class="cursub"><span class="cs-short"><span id="cvcount">0</span> videos. Scroll this list, or tap Expand to arrange them all at once.</span><span class="cs-long">Drag the ≡ handle, or tap ▲ ▼, to reorder. Tap Edit on a video for start and end times, VJ notes and its intro. This is a preview, so your changes last only while it stays open.</span></p>
+          <p class="cursub"><span class="cs-short"><span id="cvcount">0</span> videos. Scroll this list, or tap Expand to arrange them all at once.</span><span class="cs-long">Drag the ≡ handle, or tap ▲ ▼, to reorder. Paste a link below to add a video or playlist, and tap Delete on a row to remove it. Tap Edit on a video for start and end times, VJ notes and its intro. This is a preview, so your changes last only while it stays open.</span></p>
+          <form class="addv lnxadd" id="addform2" novalidate>
+            <label for="addurl2">Add a video or playlist to this channel</label>
+            <div class="addrow"><input id="addurl2" type="text" inputmode="url" autocomplete="off" placeholder="Paste a YouTube video or playlist link"><button type="submit">Add</button></div>
+            <p class="err" id="adderr2" role="alert"></p>
+          </form>
           <p class="lntotal" id="lntotal" role="status" aria-live="polite" hidden><span class="lttag">Total time</span><b id="ltval"></b><span class="ltnote" id="ltnote"></span></p>
           <div class="glrow">
             <button type="button" class="gbtn" id="shufnow">Shuffle order</button>
@@ -1978,7 +1993,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-16 1730</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-16 1745</p>
 
   </div>
 </div>
@@ -2234,6 +2249,7 @@ function renderCur(fi,fd){
     var tg=make('button','tgl',x.open?'Done':'Edit');tg.type='button';
     tg.setAttribute('data-act','tgl');tg.setAttribute('data-i',i);tg.setAttribute('aria-expanded',x.open?'true':'false');
     hd.appendChild(tg);
+    var dl=make('button','tgl delgo','Delete');dl.type='button';dl.setAttribute('data-act','del');dl.setAttribute('data-i',i);dl.setAttribute('aria-label','Delete '+x.t+' from this channel');hd.appendChild(dl);
     li.appendChild(hd);
     if(x.open){
       var body=make('div','cvbody');
@@ -2314,6 +2330,20 @@ $('cvlist').addEventListener('click',function(e){
   if(a==='introgo'){v[i].open=true;renderCur();var ibx=document.querySelector('[data-introbox="'+i+'"]');if(ibx){ibx.scrollIntoView({block:'center',behavior:'smooth'});ibx.classList.add('flash');setTimeout(function(){ibx.classList.remove('flash');},1400);}return;}
   if(a==='up'||a==='down'){j=a==='up'?i-1:i+1;if(j<0||j>=v.length)return;var t0=v[i];v[i]=v[j];v[j]=t0;renderCur(j,a);refreshProgram();$('glnote').textContent='Moved to position '+(j+1)+'.';return;}
   if(a==='rm'){v.splice(i,1);renderCur();return;}
+  if(a==='del'){
+    if(b.getAttribute('data-arm')!=='1'){b.setAttribute('data-arm','1');b.textContent='Tap again to delete';setTimeout(function(){if(b.isConnected){b.removeAttribute('data-arm');b.textContent='Delete';}},3500);return;}
+    var nm=v[i]&&v[i].t;v.splice(i,1);renderCur();refreshProgram();try{renderNext();}catch(er){}
+    var ls=$('lnxsaved');if(ls){ls.textContent='Deleted'+(nm?': '+nm:'');ls.hidden=false;setTimeout(function(){ls.hidden=true;ls.textContent='Lineup saved';},1800);}
+    return;
+  }
+});
+$('addform2').addEventListener('submit',function(e){
+  e.preventDefault();
+  var a=$('addurl'),a2=$('addurl2'),e1=$('adderr'),e2=$('adderr2');
+  a.value=a2.value;e1.textContent='';
+  $('addform').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+  if(e1.textContent){e2.textContent=e1.textContent;}else{e2.textContent='';a2.value='';var cv=$('cvlist');try{cv.scrollTop=0;}catch(er){}}
+  e1.textContent='';
 });
 $('cvlist').addEventListener('input',function(e){
   var t=e.target;if(!t.getAttribute('data-k'))return;
