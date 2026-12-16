@@ -1608,6 +1608,12 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app .lntotal .lttag{font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#1747E6;border-radius:6px;padding:5px 8px}
 #app .lntotal b{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 0 12px rgba(79,123,255,.8)}
 #app .lntotal .ltnote{font-size:12px;color:#cfc8d2;flex:1 1 200px;min-width:0}
+
+/* On Air (wide): with more than about 8 channels the Guide keeps the height of the left column (player to chat) and scrolls inside, instead of stretching the page */
+@media (min-width:860px){
+#app[data-pg="air"] .lcol>aside{contain:size;min-height:0}
+#app[data-pg="air"] .lcol>aside #rows{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin;scrollbar-color:#4F7BFF transparent}
+}
 </style>
 
 <div class="wrap" id="join">
@@ -1971,7 +1977,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-16 1230</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-16 1415</p>
 
   </div>
 </div>
@@ -1982,7 +1988,12 @@ var C=[
 {n:'02',name:'Classic not Classy',t:'Chrome Heart Rate',a:'Neon Verdict',y:'1986',h:'@staff',vj:'Classic rock with the polish scraped off.',q:[['Midnight Telephone','The Paper Hearts'],['Glass Avenue','Neon Verdict'],['Taillight Romance','The Paper Hearts'],['Neon Parking Lot','Neon Verdict'],['Sample video 6','Sample artist'],['Sample video 7','Sample artist'],['Sample video 8','Sample artist'],['Sample video 9','Sample artist'],['Sample video 10','Sample artist'],['Sample video 11','Sample artist'],['Sample video 12','Sample artist'],['Sample video 13','Sample artist'],['Sample video 14','Sample artist'],['Sample video 15','Sample artist'],['Sample video 16','Sample artist'],['Sample video 17','Sample artist'],['Sample video 18','Sample artist'],['Sample video 19','Sample artist'],['Sample video 20','Sample artist']]},
 {n:'03',name:'Grooves of Chaos',t:'Sample video title',a:'Sample artist',y:'2024',h:'@staff',vj:'Heavy, swung and a little dangerous. Turn it up.',q:[['Sample video two','Sample artist'],['Sample video three','Sample artist'],['Sample video four','Sample artist'],['Sample video five','Sample artist'],['Sample video 6','Sample artist'],['Sample video 7','Sample artist'],['Sample video 8','Sample artist'],['Sample video 9','Sample artist'],['Sample video 10','Sample artist'],['Sample video 11','Sample artist'],['Sample video 12','Sample artist'],['Sample video 13','Sample artist'],['Sample video 14','Sample artist'],['Sample video 15','Sample artist'],['Sample video 16','Sample artist'],['Sample video 17','Sample artist'],['Sample video 18','Sample artist'],['Sample video 19','Sample artist'],['Sample video 20','Sample artist']]},
 {n:'04',name:'Hardcore Lives',t:'Concrete Halo',a:'Marrow',y:'1998',h:'@staff',vj:'Short, loud and still alive. Start the pit.',q:[['Spit and Varnish','Dead Letter Club'],['Kerosene Prayer','Harbor Lights Out'],['Rust Belt Hymn','Marrow'],['Last Train Out','Dead Letter Club'],['Sample video 6','Sample artist'],['Sample video 7','Sample artist'],['Sample video 8','Sample artist'],['Sample video 9','Sample artist'],['Sample video 10','Sample artist'],['Sample video 11','Sample artist'],['Sample video 12','Sample artist'],['Sample video 13','Sample artist'],['Sample video 14','Sample artist'],['Sample video 15','Sample artist'],['Sample video 16','Sample artist'],['Sample video 17','Sample artist'],['Sample video 18','Sample artist'],['Sample video 19','Sample artist'],['Sample video 20','Sample artist']]},
-{n:'05',name:'Good-time Punks',t:'Paper Moon Drive',a:'Lumen Kid',y:'2019',h:'@staff',vj:'Three chords, big grins, no bad days allowed.',q:[['Sunday Fever','Cassette Garden'],['Glow Stick Summer','Lumen Kid'],['Tangerine Static','Lumen Kid'],['Slow Summer Text','Cassette Garden'],['Sample video 6','Sample artist'],['Sample video 7','Sample artist'],['Sample video 8','Sample artist'],['Sample video 9','Sample artist'],['Sample video 10','Sample artist'],['Sample video 11','Sample artist'],['Sample video 12','Sample artist'],['Sample video 13','Sample artist'],['Sample video 14','Sample artist'],['Sample video 15','Sample artist'],['Sample video 16','Sample artist'],['Sample video 17','Sample artist'],['Sample video 18','Sample artist'],['Sample video 19','Sample artist'],['Sample video 20','Sample artist']]}
+{n:'05',name:'Good-time Punks',t:'Paper Moon Drive',a:'Lumen Kid',y:'2019',h:'@staff',vj:'Three chords, big grins, no bad days allowed.',q:[['Sunday Fever','Cassette Garden'],['Glow Stick Summer','Lumen Kid'],['Tangerine Static','Lumen Kid'],['Slow Summer Text','Cassette Garden'],['Sample video 6','Sample artist'],['Sample video 7','Sample artist'],['Sample video 8','Sample artist'],['Sample video 9','Sample artist'],['Sample video 10','Sample artist'],['Sample video 11','Sample artist'],['Sample video 12','Sample artist'],['Sample video 13','Sample artist'],['Sample video 14','Sample artist'],['Sample video 15','Sample artist'],['Sample video 16','Sample artist'],['Sample video 17','Sample artist'],['Sample video 18','Sample artist'],['Sample video 19','Sample artist'],['Sample video 20','Sample artist']]},
+{n:'06',name:'God Bless OZZY',t:'Sample video title',a:'Sample artist',y:'2024',h:'@staff',vj:'Raise a horn for the Prince of Darkness. Turn it up.',q:[]},
+{n:'07',name:'Bubblegum Pop',t:'Sample video title',a:'Sample artist',y:'2024',h:'@staff',vj:'Sugar-rush hooks and sing-along choruses.',q:[]},
+{n:'08',name:'Rock en Espa\u00f1ol',t:'Sample video title',a:'Sample artist',y:'2024',h:'@staff',vj:'Guitars and gritos from across the Spanish-speaking world.',q:[]},
+{n:'09',name:'Sports Anthems',t:'Sample video title',a:'Sample artist',y:'2024',h:'@staff',vj:'Stadium stompers and locker room fuel.',q:[]},
+{n:'10',name:'CMFT',t:'Sample video title',a:'Sample artist',y:'2024',h:'@staff',vj:'Slow down, settle in, comfort listening.',q:[]}
 ];
 var cur=0;
 function $(id){return document.getElementById(id);}
