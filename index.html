@@ -1876,7 +1876,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-15 2340</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-15 2352</p>
 
   </div>
 </div>
@@ -3056,7 +3056,7 @@ function nowBar(){var nb=$('nowbar');if(!nb)return;var on=document.querySelector
   if(!on){nb.hidden=true;return;}
   var np=null;C.forEach(function(c){vids(c).forEach(function(q){if(q.id===nowId&&!np)np=q;});});var cc=vids(C[cur]).filter(function(q){return q.id===nowId;})[0];np=cc||np;
   if(!np){nb.hidden=true;return;}
-  $('nowtxt').textContent=(np.a&&!/^(Video ID|Playlist ID)/.test(np.a)?np.a+' - ':'')+np.t;nb.hidden=false;}
+  var hasA=/\s[-\u2013\u2014|:]\s/.test(np.t);$('nowtxt').textContent=(!hasA&&np.a&&!/^(Video ID|Playlist ID)/.test(np.a)?np.a+' - ':'')+np.t;nb.hidden=false;}
 function setPlaying(on){document.querySelector('.tv').classList.toggle('playing',!!on);try{nowBar();}catch(e){}}
 window.addEventListener('message',function(e){
   if(!/youtube(-nocookie)?\.com$/.test((e.origin||'').replace(/^https?:\/\//,'')))return;
