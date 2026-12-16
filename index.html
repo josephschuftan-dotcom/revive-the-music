@@ -1601,6 +1601,13 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app .chat .chatscr{border:2px solid transparent!important;outline:var(--tb-edge,2px solid #000);outline-offset:-2px}
 #app .chat #chatsend{width:87px;box-sizing:border-box;white-space:nowrap}
 #app .chat #slowtog{width:115px;box-sizing:border-box;white-space:nowrap}
+
+/* Total time of the lineup (Program page, Arrange lineup card) */
+#app .lntotal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;padding:7px 12px;border-radius:12px;border:1px solid rgba(79,123,255,.55);background:linear-gradient(90deg,rgba(23,71,230,.28),rgba(166,77,255,.18))}
+#app .lntotal[hidden]{display:none}
+#app .lntotal .lttag{font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#1747E6;border-radius:6px;padding:5px 8px}
+#app .lntotal b{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 0 12px rgba(79,123,255,.8)}
+#app .lntotal .ltnote{font-size:12px;color:#cfc8d2;flex:1 1 200px;min-width:0}
 </style>
 
 <div class="wrap" id="join">
@@ -1866,6 +1873,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="glcard stp cur" id="golive-lineup" aria-label="Arrange lineup">
           <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><span class="lnxsaved" id="lnxsaved" role="status" hidden>Lineup saved</span><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button><span class="lnxsz" role="group" aria-label="Text and button size"><button type="button" id="lnxminus" aria-label="Make everything smaller">A&minus;</button><span id="lnxlvl" aria-live="polite">150%</span><button type="button" id="lnxplus" aria-label="Make everything bigger">A+</button></span></div>
           <p class="cursub"><span class="cs-short"><span id="cvcount">0</span> videos. Scroll this list, or tap Expand to arrange them all at once.</span><span class="cs-long">Drag the ≡ handle, or tap ▲ ▼, to reorder. Tap Edit on a video for start and end times, VJ notes and its intro. This is a preview, so your changes last only while it stays open.</span></p>
+          <p class="lntotal" id="lntotal" role="status" aria-live="polite" hidden><span class="lttag">Total time</span><b id="ltval"></b><span class="ltnote" id="ltnote"></span></p>
           <div class="glrow">
             <button type="button" class="gbtn" id="shufnow">Shuffle order</button>
             <button type="button" class="gbtn" id="shuftog" aria-pressed="false">Shuffle on air: off</button>
@@ -1963,7 +1971,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-16 0245</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-16 1230</p>
 
   </div>
 </div>
@@ -2184,7 +2192,7 @@ function field(label,cls,val,i,key,ph){
 }
 function renderCur(fi,fd){
   saveSoon();
-  var v=vids(C[cur]),list=$('cvlist');list.textContent='';var cc=$('cvcount');if(cc)cc.textContent=v.length;
+  var v=vids(C[cur]),list=$('cvlist');list.textContent='';var cc=$('cvcount');if(cc)cc.textContent=v.length;try{paintTotal();}catch(e){}
   if(typeof renderGuide==='function'){renderGuide();paintNow();}
   renderNext();
   if(typeof refreshProgram==='function')refreshProgram();
@@ -2955,7 +2963,28 @@ $('fsbtn').addEventListener('click',toggleFS);
 tvEl.addEventListener('dblclick',function(e){if(e.target.closest('.tvbar,button,.exitbar'))return;toggleFS();});
 $('addurl').addEventListener('input',function(){$('adderr').textContent='';});
 var CLK={};try{CLK=JSON.parse(localStorage.getItem('rtm_clock_v1')||'{}')||{};}catch(e){CLK={};}
-function learnDur(sec){if(!nowId)return;var ch=false;C.forEach(function(c){vids(c).forEach(function(x){if(x.id===nowId&&Math.abs((x.dur||0)-sec)>1){x.dur=Math.round(sec);x.durT=Date.now();ch=true;}});});if(ch)saveSoon();}
+
+function fmtTotal(sec){sec=Math.round(sec);if(sec<60)return sec+' sec';var h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);if(m===60){h++;m=0;}if(!h)return m+' min';return h+' hr'+(m?' '+m+' min':'');}
+function lineupTotal(c){
+  var l=playable(vids(c)).filter(function(x){return x.id||x.pl;}),tot=0,unk=0,i,x,len,st,en;
+  for(i=0;i<l.length;i++){x=l[i];len=0;
+    if(x.id){st=toSec(x.s||'');en=toSec(x.e||'');if(isNaN(st))st=0;if(isNaN(en))en=0;
+      if(en>st)len=en-st;else if(x.dur>0)len=Math.max(0,x.dur-st);else{unk++;}
+    }else unk++;
+    tot+=len;
+    if(x.clip&&x.clip.dur>0)tot+=x.clip.dur;else if(x.intro&&introWin(x))tot+=INTRO_MAX;
+  }
+  return {total:tot,unknown:unk,count:l.length};
+}
+function paintTotal(){
+  var box=$('lntotal');if(!box)return;var r=lineupTotal(C[cur]);
+  if(!r.count){box.hidden=true;return;}
+  box.hidden=false;
+  if(r.total<=0&&r.unknown===r.count){$('ltval').textContent='Not known yet';$('ltnote').textContent='A video\'s length is learned the first time it plays. Play your videos once and the total fills in.';return;}
+  $('ltval').textContent=(r.unknown?'At least ':'')+fmtTotal(r.total);
+  $('ltnote').textContent=r.unknown?r.unknown+(r.unknown===1?' video is':' videos are')+' not timed yet (played once, it fills in). Counts your start and end trims and intros.':'All '+r.count+(r.count===1?' video':' videos')+', counting your start and end trims and intros.';
+}
+function learnDur(sec){if(!nowId)return;var ch=false;C.forEach(function(c){vids(c).forEach(function(x){if(x.id===nowId&&Math.abs((x.dur||0)-sec)>1){x.dur=Math.round(sec);x.durT=Date.now();ch=true;}});});if(ch){saveSoon();try{paintTotal();}catch(e){}}}
 function clockPos(c){
   if(c.shuffle)return null;
   var l=playable(vids(c)).filter(function(x){return x.id||x.pl;});
