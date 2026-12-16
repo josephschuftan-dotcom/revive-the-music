@@ -1594,6 +1594,13 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 :root[data-skin="dali"]{--ground:#0d1418;--panel:#16232a;--well:#000;--line:#2f5a63;--accent:#ff9a3c;--on-accent:#1a0e05;--accent-text:#ffc27a;--tv-bg:#2bb3c0;--tv-img:linear-gradient(#5a2410,#5a2410),radial-gradient(ellipse 10px 18px at 50% 3px,#5a2410 0 9px,transparent 10px),linear-gradient(180deg,#2bb3c0 0%,#9fe0d6 30%,#ffd29a 55%,#f08a3c 72%,#8a3a1a 100%);--tv-pad:30px;--tv-r:44px 16px 50px 20px/20px 44px 18px 48px;--tv-border:3px solid #5a2410;--tv-glow:0 0 22px rgba(240,138,60,.45);--tv-ink:#2a1206;--tb-bg:#fff1d6;--tb-fg:#3a1a08;--tb-edge:2px solid #5a2410;--tb-r:999px;--tb-sh:0 2px 3px rgba(60,20,5,.5);--led:#ff9a3c}
 :root[data-skin="dali"] .tv,:root[data-skin="dali"] .vtr,:root[data-skin="dali"] .chat{background-size:100% 6px,24px 22px,100% 100%;background-position:0 calc(100% - 22px),0 100%,0 0;background-repeat:no-repeat,repeat-x,no-repeat}
 :root[data-skin="dali"] .tvl,:root[data-skin="dali"] .tvr{text-shadow:none}
+
+/* Same positions on every skin (Synthwave is the reference): the chat and recorder frames keep one fixed padding and border width; the skin's own border is drawn as an outline that takes no space */
+:root[data-skin] #app .chat,#app .chat{padding:13.2px!important;border:1px solid var(--btn-line)!important;outline:var(--tv-border,0 none);outline-offset:-1px}
+:root[data-skin] #app .vtr,#app .vtr{padding:9.2px!important;border:2px solid #0b0c0e!important;outline:var(--tv-border,0 none);outline-offset:-2px}
+#app .chat .chatscr{border:2px solid transparent!important;outline:var(--tb-edge,2px solid #000);outline-offset:-2px}
+#app .chat #chatsend{width:87px;box-sizing:border-box;white-space:nowrap}
+#app .chat #slowtog{width:115px;box-sizing:border-box;white-space:nowrap}
 </style>
 
 <div class="wrap" id="join">
@@ -1956,7 +1963,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-16 0215</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-16 0245</p>
 
   </div>
 </div>
