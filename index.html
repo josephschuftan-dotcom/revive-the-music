@@ -1978,7 +1978,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-16 1510</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-16 1730</p>
 
   </div>
 </div>
@@ -3615,5 +3615,62 @@ chatSync();setTimeout(sim,15000);
     det.querySelectorAll('button[data-s]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-s')===id?'true':'false')});
   }
   det.addEventListener('click',function(e){var x=e.target.closest('button[data-s]');if(x)pick(x.getAttribute('data-s'),x.textContent)});
+})();
+</script>
+
+<script>
+/* Preview-only Web / Mobile tabs. Mobile (and Web on a small screen) shows a second copy of this page in a frame sized like that device. Goes away in the real app. */
+(function(){
+  if(window.__RTM_INNER)return;
+  var css='#viewsw{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px 8px;background:#0b0a0d;border-bottom:1px solid #2a2530;font:600 12px/1 Arial,sans-serif;color:#9a93a6}'
+   +'#viewsw .vl{letter-spacing:.08em;text-transform:uppercase;margin-right:4px}'
+   +'#viewsw button{min-height:34px;padding:0 16px;background:#1b1820;color:#fff;border:1px solid #3a3444;font:600 13px/1 Arial,sans-serif;cursor:pointer}'
+   +'#viewsw button[aria-pressed="true"]{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:#6f8cff}'
+   +'#viewhold{display:flex;justify-content:center;padding:12px 8px 18px;background:#0b0a0d}#viewhold[hidden]{display:none}'
+   +'#viewhold .vframe{border:10px solid #1c1a20;border-radius:28px;overflow:hidden;background:#000;box-sizing:content-box;position:relative}'
+   +'#viewhold .vframe.web{border-width:6px;border-radius:10px}'
+   +'#viewhold iframe{border:0;display:block;background:#0b0a0d;transform-origin:0 0}'
+   +'#viewhold .vmsg{color:#c9c3d4;font:14px/1.5 Arial,sans-serif;max-width:360px;padding:20px;text-align:center}'
+   +'body.vm>*:not(#viewsw):not(#viewhold){display:none!important}';
+  var st=document.createElement('style');st.id='viewswcss';st.textContent=css;document.head.appendChild(st);
+  var bar=document.createElement('div');bar.id='viewsw';bar.setAttribute('role','group');bar.setAttribute('aria-label','Preview as');
+  bar.innerHTML='<span class="vl">Preview as</span><button type="button" data-v="web" aria-pressed="true">Web</button><button type="button" data-v="mobile" aria-pressed="false">Mobile</button>';
+  var hold=document.createElement('div');hold.id='viewhold';hold.hidden=true;
+  document.body.insertBefore(hold,document.body.firstChild);document.body.insertBefore(bar,document.body.firstChild);
+  var narrow=function(){return window.innerWidth<1000;},mode=narrow()?null:'web',src=null;
+  function build(txt){
+    var tag='<script>window.__RTM_INNER=1;<\/script>',dt=/^\s*<!doctype[^>]*>/i.exec(txt);
+    return dt?txt.slice(0,dt.index+dt[0].length)+tag+txt.slice(dt.index+dt[0].length):'<!doctype html>'+tag+txt;
+  }
+  function getSrc(cb){
+    if(src)return cb(src);
+    var done=false;function fb(){if(done)return;done=true;try{var c=document.documentElement.cloneNode(true);['viewsw','viewhold','viewswcss'].forEach(function(i){var n=c.querySelector('#'+i);if(n)n.remove();});src=build(c.outerHTML);}catch(e){src='';}cb(src);}
+    try{fetch(location.href.split('#')[0]).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){if(done)return;if(t.length<5000)throw 0;done=true;src=build(t);cb(src);}).catch(fb);}catch(e){fb();}
+  }
+  function planNow(){var a=document.getElementById('app');return a&&!a.hidden?a.getAttribute('data-plan'):null;}
+  function show(){
+    hold.innerHTML='';
+    var w=window.innerWidth,h=window.innerHeight,fw,fh,sc=1,cls='';
+    if(mode==='mobile'){fw=Math.min(390,w-36);fh=Math.max(520,Math.min(844,h-110));}
+    else{cls=' web';fw=1280;sc=Math.min(1,(w-28)/1280);fh=Math.max(560,(h-90)/sc);}
+    var fr=document.createElement('div');fr.className='vframe'+cls;fr.style.width=Math.round(fw*sc)+'px';fr.style.height=Math.round(fh*sc)+'px';
+    var msg=document.createElement('div');msg.className='vmsg';msg.textContent='Loading preview...';fr.appendChild(msg);hold.appendChild(fr);
+    var plan=planNow();
+    getSrc(function(t){
+      if(!t){msg.textContent='The preview frame could not load here. Open the live site to see this view.';return;}
+      var f=document.createElement('iframe');f.title=mode==='mobile'?'Mobile preview':'Web preview';f.style.width=fw+'px';f.style.height=fh+'px';f.style.transform=sc<1?'scale('+sc+')':'';
+      f.addEventListener('load',function(){msg.remove();if(!plan)return;try{var a=f.contentDocument.querySelector('a[data-go="'+plan+'"]');if(a)a.click();}catch(e){}});
+      f.srcdoc=t;fr.appendChild(f);
+    });
+  }
+  function set(m){
+    mode=m;Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===m?'true':'false');});
+    var needFrame=m==='mobile'||(m==='web'&&narrow());
+    document.body.classList.toggle('vm',needFrame);hold.hidden=!needFrame;
+    if(needFrame)show();else hold.innerHTML='';
+  }
+  bar.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');set(narrow()&&v===mode?null:v);});
+  set(mode);
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(mode)set(mode);},250);});
 })();
 </script>
