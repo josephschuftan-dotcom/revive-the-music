@@ -949,12 +949,16 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .fschat .fsh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--btn-line,#3a3a3a);font:400 16px/1 var(--logofont,inherit);letter-spacing:.1em;text-transform:uppercase}
 .fschat .fsh span{font:600 11px/1.2 var(--body,inherit);letter-spacing:.06em;color:#bbb;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fschat .fslist{list-style:none;margin:0;padding:8px 12px;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.fschat .fsform{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--btn-line,#3a3a3a)}
+.fschat .fsform input{flex:1;min-width:0;min-height:44px;padding:0 16px;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:22px;font:inherit;font-size:16px}
+.fschat .fssend{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--accent,#1747E6);color:#fff;font:400 15px/1 var(--logofont,inherit);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.fschat .fserr{margin:0;padding:0 12px 6px;min-height:0;font-size:12px;color:#ff9a9a}.fschat .fserr:empty{display:none}
 .fschat .fsm{font-size:clamp(13px,1.15vw,17px);line-height:1.35;overflow-wrap:anywhere}
 .fschat .fsm b{margin-right:6px}
 .fschat .fsm.self span{color:#fff}
 /* stacked: chat sits between the video and the controls */
 .tv:fullscreen .slot,.tv.theater .slot{order:1}
-.tv:fullscreen .fschat,.tv.theater .fschat{order:2;flex:0 0 26vh;max-height:26vh;margin-top:10px}
+.tv:fullscreen .fschat,.tv.theater .fschat{order:2;flex:0 0 34vh;max-height:34vh;margin-top:10px}
 .tv:fullscreen .tvbar,.tv.theater .tvbar{order:3}
 /* wide landscape: chat column beside the video */
 @media (min-width:760px) and (orientation:landscape){
@@ -1693,7 +1697,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
     <span class="lbl">Modern</span>
     <button type="button" data-skin="glass" aria-pressed="false">Glass edge</button>
   </div></details>
-        <div class="tv"><div class="exitbar"><button type="button" id="fsexit">Exit full screen</button></div><div class="slot">YouTube player goes here</div><aside class="fschat" id="fschat" aria-label="Chat comments"><div class="fsh"><b>Chat</b><span id="fsroom"></span></div><ol class="fslist" id="fslist"></ol></aside><div class="tvbar" role="group" aria-label="TV controls"><span class="tvlogo" role="img" aria-label="Revive the Music"></span><div class="tvg"><span class="tvl">CH</span><button type="button" class="tb" id="tvchd" aria-label="Channel down" title="Channel down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>CH<span class="chw"> DOWN</span></span></button><button type="button" class="tb" id="tvchu" aria-label="Channel up" title="Channel up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>CH<span class="chw"> UP</span></span></button></div><div class="tvg"><button type="button" class="tb tbw" id="tvshuf" aria-pressed="false" aria-label="Shuffle" title="Shuffle videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span class="tbt">Shuffle</span></button></div><div class="tvg vg"><button type="button" class="tb tbi" id="tvmute" aria-pressed="false" aria-label="Mute" title="Mute"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><input type="range" id="tvvol" min="0" max="100" step="1" value="50" aria-label="Volume"><span class="tvr" id="volread" aria-live="polite">VOL 50</span></div><button type="button" class="tb tbi" id="fsbtn" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="en" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="ex" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><span class="grille" aria-hidden="true"></span><span class="led" aria-hidden="true"></span></div></div>
+        <div class="tv"><div class="exitbar"><button type="button" id="fsexit">Exit full screen</button></div><div class="slot">YouTube player goes here</div><aside class="fschat" id="fschat" aria-label="Chat comments"><div class="fsh"><b>Chat</b><span id="fsroom"></span></div><ol class="fslist" id="fslist"></ol><form class="fsform" id="fsform" novalidate><input id="fsin" type="text" maxlength="280" autocomplete="off" aria-label="Message to the chat" placeholder="Say something to the chat"><button type="submit" class="fssend">Send</button></form><p class="fserr" id="fserr" role="alert"></p></aside><div class="tvbar" role="group" aria-label="TV controls"><span class="tvlogo" role="img" aria-label="Revive the Music"></span><div class="tvg"><span class="tvl">CH</span><button type="button" class="tb" id="tvchd" aria-label="Channel down" title="Channel down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>CH<span class="chw"> DOWN</span></span></button><button type="button" class="tb" id="tvchu" aria-label="Channel up" title="Channel up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>CH<span class="chw"> UP</span></span></button></div><div class="tvg"><button type="button" class="tb tbw" id="tvshuf" aria-pressed="false" aria-label="Shuffle" title="Shuffle videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span class="tbt">Shuffle</span></button></div><div class="tvg vg"><button type="button" class="tb tbi" id="tvmute" aria-pressed="false" aria-label="Mute" title="Mute"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><input type="range" id="tvvol" min="0" max="100" step="1" value="50" aria-label="Volume"><span class="tvr" id="volread" aria-live="polite">VOL 50</span></div><button type="button" class="tb tbi" id="fsbtn" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="en" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="ex" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><span class="grille" aria-hidden="true"></span><span class="led" aria-hidden="true"></span></div></div>
         <p class="upnext" id="upnext" hidden><b>Up next</b><span id="upnexttxt"></span></p>
         <div class="recdock" id="recdock" hidden></div>
         <p class="plog" id="plog" aria-live="polite"></p>
@@ -1859,7 +1863,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-15 1900</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-15 2225</p>
 
   </div>
 </div>
@@ -3292,17 +3296,18 @@ $('rooms').addEventListener('click',function(e){
   var rp=$('roompick');if(rp)rp.open=false;
 });
 $('slowtog').addEventListener('click',function(){slow=!slow;this.setAttribute('aria-pressed',slow?'true':'false');this.textContent='Slow mode: '+(slow?'10s':'off');});
-$('chatform').addEventListener('submit',function(e){
-  e.preventDefault();
-  var inp=$('chatin'),t=inp.value.replace(/\s+/g,' ').trim(),err=$('chaterr');err.textContent='';
+function postFrom(inp,err,roomId){
+  var t=inp.value.replace(/\s+/g,' ').trim();err.textContent='';
   if(!t){err.textContent='Type a message first.';return;}
   var gap=slow&&!(typeof plan!=='undefined'&&plan==='host')?10000:2000,wait=lastSend+gap-Date.now();
   if(wait>0){err.textContent=(slow?'Slow mode is on. ':'')+'Wait '+Math.ceil(wait/1000)+' more second'+(wait>1000?'s':'')+' before posting again.';return;}
-  lastSend=Date.now();var k=key(active);
+  lastSend=Date.now();var k=key(roomId);
   add(k,{id:uid(),u:'you',t:t.slice(0,280),ts:Date.now(),self:true});
-  inp.value='';paintMsgs(true);
+  inp.value='';paintMsgs(true);paintFS();
   var rk=k;setTimeout(function(){if(!document.hidden)add(rk,{id:uid(),u:USERS[Math.floor(Math.random()*USERS.length)],t:POOL[Math.floor(Math.random()*POOL.length)],ts:Date.now()});},3000+Math.random()*3000);
-});
+}
+$('chatform').addEventListener('submit',function(e){e.preventDefault();postFrom($('chatin'),$('chaterr'),active);});
+$('fsform').addEventListener('submit',function(e){e.preventDefault();postFrom($('fsin'),$('fserr'),'ch');});
 window.chatSync=function(){paintRooms();paintHead();paintMsgs(false);paintFS();};
 chatSync();setTimeout(sim,15000);
 })();
