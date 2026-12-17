@@ -1665,6 +1665,23 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app[data-lnx="1"] #golive-lineup .lnxadd .err{font-size:calc(12px*var(--lz))}
 #app[data-lnx="1"] #golive-lineup .cv .delgo{display:inline-flex!important;align-items:center;min-height:calc(34px*var(--lz));padding:0 calc(10px*var(--lz));font-size:calc(12px*var(--lz));color:#ffb4ad;border-color:#a8433b}
 #app[data-lnx="1"] #golive-lineup .cv .delgo[data-arm="1"]{background:#c0352b;color:#fff;border-color:#ff8b82}
+/* compact sign-up form (2026-12-17) */
+#join .jform{padding:14px;gap:9px}
+#join .jform .curtitle{font-size:clamp(24px,6vw,32px);padding-bottom:8px;margin:0}
+#join .jform .curtitle::after{height:3px;width:60px}
+#join .jform .gsign{min-height:42px;padding-top:0;padding-bottom:0;font-size:14px}
+#join .jrow2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#join .jform .jf{gap:2px;font-size:12px}
+#join .jform .jf input[type=text],#join .jform .jf input[type=email],#join .jform .jf input[type=password]{min-height:42px;padding-top:6px;padding-bottom:6px}
+#join .jform fieldset:not(.jch){display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}
+#join .jform fieldset:not(.jch) legend{width:100%;margin:0 0 4px;font-size:15px}
+#join .jform fieldset:not(.jch) .opt{position:relative;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:6px 4px;text-align:center;font-size:14px;line-height:1.1}
+#join .jform fieldset:not(.jch) .opt input{position:absolute;opacity:0;width:1px;height:1px}
+#join .jform fieldset:not(.jch) .opt small{margin:0;font-size:12px}
+#join .jform fieldset:not(.jch) .opt:has(input:focus-visible){outline:2px solid #fff;outline-offset:1px}
+#join .jform .jgo{min-height:48px}
+#join .jform .jfine,#join .jform .jlogin{margin:0;font-size:12px}
+@media (max-width:859px){#join .jform .jgo{display:none}}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -1703,8 +1720,8 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
       <h2 class="curtitle">Create your account</h2>
       <button type="button" class="gbtn gsign" id="gsign" aria-expanded="false">Continue with Google</button>
       <p class="gsnote" id="gsnote" hidden><b>Coming soon.</b> Signing in with Google will fill in your name and email and link your YouTube channel, so your playlists can be picked without pasting links. We only ask to view your YouTube account, and you can disconnect it any time. For now, use the form below.</p>
-      <label class="jf">Name<input id="jname" type="text" autocomplete="name"></label>
-      <label class="jf">Email<input id="jemail" type="email" autocomplete="email"></label>
+      <div class="jrow2"><label class="jf">Name<input id="jname" type="text" autocomplete="name"></label>
+      <label class="jf">Email<input id="jemail" type="email" autocomplete="email"></label></div>
       <label class="jf">Password<input id="jpass" type="password" autocomplete="new-password"></label>
       <fieldset>
         <legend>How will you use it?</legend>
@@ -2032,7 +2049,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-17 0030</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-17 0045</p>
 
   </div>
 </div>
