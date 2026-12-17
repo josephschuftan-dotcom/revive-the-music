@@ -1998,7 +1998,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-16 2310</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-16 2320</p>
 
   </div>
 </div>
@@ -3650,6 +3650,7 @@ chatSync();setTimeout(sim,15000);
     det.querySelectorAll('button[data-s]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-s')===id?'true':'false')});
   }
   det.addEventListener('click',function(e){var x=e.target.closest('button[data-s]');if(x)pick(x.getAttribute('data-s'),x.textContent)});
+  pick('rtm','Revive the Music');
 })();
 </script>
 
