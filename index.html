@@ -1682,6 +1682,14 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #join .jform .jgo{min-height:48px}
 #join .jform .jfine,#join .jform .jlogin{margin:0;font-size:12px}
 @media (max-width:859px){#join .jform .jgo{display:none}}
+/* Style your TV attached to the top of the player (owner, 2026-12-17) */
+#app .skindet:not(.roompick){margin:0}
+#app .skindet:not(.roompick)>summary{background:linear-gradient(rgba(8,6,12,.82),rgba(8,6,12,.82)),var(--tv-bg,var(--panel));color:#fff;border:0;border-radius:var(--tv-r,0) var(--tv-r,0) 0 0;outline:var(--tv-border,0 none);outline-offset:-2px;min-height:44px}
+#app .skindet:not(.roompick)>summary::after{color:#fff}
+#app .skindet:not(.roompick)[open] .skins{background:var(--panel);padding:10px;border:1px solid var(--btn-line);border-top:0}
+#app .skindet:not(.roompick)+.tv{border-top-left-radius:0;border-top-right-radius:0}
+#join .jsd{margin:0}
+#join .jsd>summary{border-radius:6px 6px 0 0;margin-bottom:0}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2049,7 +2057,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-17 0045</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-17 0055</p>
 
   </div>
 </div>
