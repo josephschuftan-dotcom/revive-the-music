@@ -1683,16 +1683,25 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #join .jform .jfine,#join .jform .jlogin{margin:0;font-size:12px}
 @media (max-width:859px){#join .jform .jgo{display:none}}
 /* Style your TV attached to the top of the player (owner, 2026-12-17) */
-#app .skindet:not(.roompick){margin:0 0 -3px;position:relative;z-index:2}
 #join .jsd>summary{background:linear-gradient(rgba(8,6,12,.82),rgba(8,6,12,.82)),linear-gradient(135deg,#1747e6,#3a1a9a 55%,#12063a);color:#fff;border:0;border-radius:4px 4px 0 0;outline:3px solid #fff;outline-offset:-2px;min-height:44px}
-#app .skindet:not(.roompick)>summary{box-sizing:border-box;background:linear-gradient(rgba(8,6,12,.82),rgba(8,6,12,.82)),linear-gradient(135deg,#1747e6,#3a1a9a 55%,#12063a);color:#fff;border:var(--tv-border,3px solid #fff);border-width:3px 3px 0;border-style:solid;border-radius:var(--tv-r,4px) var(--tv-r,4px) 0 0;outline:0;min-height:44px;box-shadow:var(--tv-glow,none);clip-path:inset(-60px -60px 0 -60px)}
 #app .skindet:not(.roompick)>summary::after{color:#fff}
-#app .skindet:not(.roompick)[open] .skins,#join .jsd[open] .jsk-b{background:#1b0f2e;padding:10px;border:1px solid var(--btn-line);border-top:0}
-#app .skindet:not(.roompick)+.tv{border-top-left-radius:0;border-top-right-radius:0}
+#join .jsd[open] .jsk-b{background:#1b0f2e;padding:10px;border:1px solid var(--btn-line);border-top:0}
 #join .jsd>summary::after,#app .skindet:not(.roompick)>summary::after{color:#fff}
 #join .jsd{margin:0}
 #join .jsd>summary{margin-bottom:0}
 #join .jsd[open] .jsk-b{padding:10px;border:1px solid rgba(82,55,42,1);border-top:0}
+/* Style your TV inside the cabinet (owner, 2026-12-17): the bar is the first thing inside the TV frame, a screen-colored strip like the player, so the skin pattern, border and glow wrap around it */
+#app .tv>.skindet{margin:0 0 8px}
+#app .tv>.skindet>summary{box-sizing:border-box;min-height:44px;background:var(--well,#000);color:#fff;border:0;border-radius:2px;outline:0;box-shadow:none;padding:0 12px}
+#app .tv>.skindet>summary::after{color:#fff}
+#app .tv>.skindet[open] .skins{background:var(--well,#000);padding:10px;border:0;margin-top:2px}
+#app .tv:fullscreen>.skindet,#app .tv.theater>.skindet{display:none}
+#join .tv>.jsd[open] .jsk-b{background:var(--well,#000);padding:10px;border:0;margin-top:2px}
+#join .tv>.jsd{margin:0 0 8px}
+#join #jtvwrap .tv>.jsd{display:block!important}
+#join .jsd>summary{white-space:nowrap;min-width:0}
+#join .jsd>summary b{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#join .jsd>summary,#join .jsd>summary b,#join .jsd>summary span{font-size:min(1em,4.4vw)}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -1839,7 +1848,8 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
           <p class="vj" id="vj"></p>
         </div>
 <span id="hdesc">Logo and header sit above the player, never on the video.</span><button type="button" class="idedit" id="idedit">Edit name and logo</button></div></div>
-        <details class="skindet"><summary><span class="ttl">Style Your TV</span><b id="skinname" hidden></b></summary><div class="skins" role="group" aria-label="TV skin preview">
+        
+        <div class="tv"><details class="skindet"><summary><span class="ttl">Style Your TV</span><b id="skinname" hidden></b></summary><div class="skins" role="group" aria-label="TV skin preview">
     <span class="lbl">Skin</span>
     <button type="button" data-skin="basement" aria-pressed="true">Basement</button>
     <span class="lbl">Signature</span>
@@ -1886,8 +1896,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
     <button type="button" data-skin="glamspray" aria-pressed="false">Glam Spray</button>
     <button type="button" data-skin="dusk" aria-pressed="false">Seattle Dusk</button>
     <button type="button" data-skin="circus" aria-pressed="false">The Circus</button>
-  </div></details>
-        <div class="tv"><div class="exitbar"><button type="button" id="fsexit">Exit full screen</button></div><div class="slot">YouTube player goes here</div><aside class="fschat" id="fschat" aria-label="Chat comments"><div class="fsh"><b>Chat</b><span id="fsroom"></span></div><ol class="fslist" id="fslist"></ol><form class="fsform" id="fsform" novalidate><input id="fsin" type="text" maxlength="280" autocomplete="off" aria-label="Message to the chat" placeholder="Say something to the chat"><button type="submit" class="fssend">Send</button></form><p class="fserr" id="fserr" role="alert"></p></aside><div class="tvbar" role="group" aria-label="TV controls"><span class="tvlogo" role="img" aria-label="Revive the Music"></span><div class="tvg"><span class="tvl">CH</span><button type="button" class="tb" id="tvchd" aria-label="Channel down" title="Channel down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>CH<span class="chw"> DOWN</span></span></button><button type="button" class="tb" id="tvchu" aria-label="Channel up" title="Channel up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>CH<span class="chw"> UP</span></span></button></div><div class="tvg"><button type="button" class="tb tbw" id="tvshuf" aria-pressed="false" aria-label="Shuffle" title="Shuffle videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span class="tbt">Shuffle</span></button></div><button type="button" class="tb tbi" id="tvplay" aria-pressed="false" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><div class="tvg vg"><button type="button" class="tb tbi" id="tvmute" aria-pressed="false" aria-label="Mute" title="Mute"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><input type="range" id="tvvol" min="0" max="100" step="1" value="50" aria-label="Volume"><span class="tvr" id="volread" aria-live="polite">VOL 50</span></div><button type="button" class="tb tbi" id="fsbtn" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="en" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="ex" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><span class="grille" aria-hidden="true"></span><span class="led" aria-hidden="true"></span></div></div>
+  </div></details><div class="exitbar"><button type="button" id="fsexit">Exit full screen</button></div><div class="slot">YouTube player goes here</div><aside class="fschat" id="fschat" aria-label="Chat comments"><div class="fsh"><b>Chat</b><span id="fsroom"></span></div><ol class="fslist" id="fslist"></ol><form class="fsform" id="fsform" novalidate><input id="fsin" type="text" maxlength="280" autocomplete="off" aria-label="Message to the chat" placeholder="Say something to the chat"><button type="submit" class="fssend">Send</button></form><p class="fserr" id="fserr" role="alert"></p></aside><div class="tvbar" role="group" aria-label="TV controls"><span class="tvlogo" role="img" aria-label="Revive the Music"></span><div class="tvg"><span class="tvl">CH</span><button type="button" class="tb" id="tvchd" aria-label="Channel down" title="Channel down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>CH<span class="chw"> DOWN</span></span></button><button type="button" class="tb" id="tvchu" aria-label="Channel up" title="Channel up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>CH<span class="chw"> UP</span></span></button></div><div class="tvg"><button type="button" class="tb tbw" id="tvshuf" aria-pressed="false" aria-label="Shuffle" title="Shuffle videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span class="tbt">Shuffle</span></button></div><button type="button" class="tb tbi" id="tvplay" aria-pressed="false" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><div class="tvg vg"><button type="button" class="tb tbi" id="tvmute" aria-pressed="false" aria-label="Mute" title="Mute"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><input type="range" id="tvvol" min="0" max="100" step="1" value="50" aria-label="Volume"><span class="tvr" id="volread" aria-live="polite">VOL 50</span></div><button type="button" class="tb tbi" id="fsbtn" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="en" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="ex" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><span class="grille" aria-hidden="true"></span><span class="led" aria-hidden="true"></span></div></div>
         <p class="upnext nowbar" id="nowbar" hidden><b>Now playing</b><span id="nowtxt"></span></p>
         <p class="upnext" id="upnext" hidden><b>Up next</b><span id="upnexttxt"></span></p>
         <div class="recdock" id="recdock" hidden></div>
@@ -2060,7 +2069,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-17 0140</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-17 0215</p>
 
   </div>
 </div>
@@ -3642,13 +3651,13 @@ chatSync();setTimeout(sim,15000);
   if(!jp||!slot||!det||!src)return;
   var wrap=document.createElement('div');wrap.id='jtvwrap';wrap.className='jtvr';wrap.style.containerType='inline-size';wrap.setAttribute('data-plan','viewer');
   var tv=src.cloneNode(true);
-  var junk=tv.querySelectorAll('.exitbar,.fschat');for(var a=0;a<junk.length;a++)junk[a].remove();
+  var junk=tv.querySelectorAll('.exitbar,.fschat,.skindet');for(var a=0;a<junk.length;a++)junk[a].remove();
   var ids=[];var withId=tv.querySelectorAll('[id]');
   for(var b=0;b<withId.length;b++){ids.push(withId[b].id);withId[b].id='jx-'+withId[b].id}
   var oldSlot=tv.querySelector('.slot');
   if(oldSlot)oldSlot.parentNode.replaceChild(slot,oldSlot);
   var bar=tv.querySelector('.tvbar');if(bar){bar.setAttribute('inert','');bar.setAttribute('aria-hidden','true')}
-  wrap.appendChild(tv);jp.insertBefore(wrap,jp.firstChild);
+  tv.insertBefore(det,tv.firstChild);wrap.appendChild(tv);jp.insertBefore(wrap,jp.firstChild);
   function tr(sel){
     var hasRoot=sel.indexOf(':root')>=0,hasApp=/#app\b/.test(sel),o;
     if(hasRoot&&hasApp)o=sel.replace(/:root/g,'#jtvwrap.jtvr').replace(/\s+#app(?=[\[.:])/g,'').replace(/#app\b/g,'');
