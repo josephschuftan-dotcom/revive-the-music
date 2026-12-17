@@ -1683,8 +1683,9 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #join .jform .jfine,#join .jform .jlogin{margin:0;font-size:12px}
 @media (max-width:859px){#join .jform .jgo{display:none}}
 /* Style your TV attached to the top of the player (owner, 2026-12-17) */
-#app .skindet:not(.roompick){margin:0}
-#app .skindet:not(.roompick)>summary,#join .jsd>summary{background:linear-gradient(rgba(8,6,12,.82),rgba(8,6,12,.82)),linear-gradient(135deg,#1747e6,#3a1a9a 55%,#12063a);color:#fff;border:0;border-radius:4px 4px 0 0;outline:3px solid #fff;outline-offset:-2px;min-height:44px}
+#app .skindet:not(.roompick){margin:0 0 -3px;position:relative;z-index:2}
+#join .jsd>summary{background:linear-gradient(rgba(8,6,12,.82),rgba(8,6,12,.82)),linear-gradient(135deg,#1747e6,#3a1a9a 55%,#12063a);color:#fff;border:0;border-radius:4px 4px 0 0;outline:3px solid #fff;outline-offset:-2px;min-height:44px}
+#app .skindet:not(.roompick)>summary{box-sizing:border-box;background:linear-gradient(rgba(8,6,12,.82),rgba(8,6,12,.82)),linear-gradient(135deg,#1747e6,#3a1a9a 55%,#12063a);color:#fff;border:var(--tv-border,3px solid #fff);border-width:3px 3px 0;border-style:solid;border-radius:var(--tv-r,4px) var(--tv-r,4px) 0 0;outline:0;min-height:44px;box-shadow:var(--tv-glow,none);clip-path:inset(-60px -60px 0 -60px)}
 #app .skindet:not(.roompick)>summary::after{color:#fff}
 #app .skindet:not(.roompick)[open] .skins,#join .jsd[open] .jsk-b{background:#1b0f2e;padding:10px;border:1px solid var(--btn-line);border-top:0}
 #app .skindet:not(.roompick)+.tv{border-top-left-radius:0;border-top-right-radius:0}
@@ -2059,7 +2060,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-17 0125</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-17 0140</p>
 
   </div>
 </div>
