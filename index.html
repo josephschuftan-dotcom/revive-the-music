@@ -1738,6 +1738,19 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app[data-pg="air"] .lcol>aside .row .rname{display:block;font-size:10px;line-height:1.1;letter-spacing:.02em;overflow-wrap:anywhere}
 #app[data-pg="air"] .lcol>aside .row .rname .badge,#app[data-pg="air"] .lcol>aside .row .rnow,#app[data-pg="air"] .lcol>aside .row .rsong,#app[data-pg="air"] .lcol>aside .row .rart,#app[data-pg="air"] .lcol>aside .row .rt{display:none}
 }
+/* Compact top of the On Air page on phones (owner, 2026-12-17): the banner and logo stay full size; the channel count moves up beside the ON AIR title, the build stamp drops to the bottom, and the channel header shrinks to a CH tag and name on one line plus a one-line VJ note. */
+@media (max-width:859px){
+#app[data-pg="air"] .top{padding-bottom:0;margin-bottom:0}
+#app[data-pg="air"] .top .pos{position:absolute;right:2px;bottom:-34px;margin:0}
+#app[data-pg="air"] #ahead{margin:6px 0 6px}
+#app[data-pg="air"] .buildtag{order:99;margin:12px 0 0}
+#app[data-pg="air"] #hlogo{display:none}
+#app[data-pg="air"] #num,#app[data-pg="air"] #cname{white-space:nowrap}
+#app[data-pg="air"] .chhead{padding-bottom:6px;gap:8px}
+#app[data-pg="air"] .chhead .tags{display:flex;flex-wrap:nowrap;align-items:center;gap:8px}
+#app[data-pg="air"] #hdesc{display:none}
+#app[data-pg="air"] #vj{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2106,7 +2119,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-17 0315</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-17 0345</p>
 
   </div>
 </div>
