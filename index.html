@@ -1751,6 +1751,26 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app[data-pg="air"] #hdesc{display:none}
 #app[data-pg="air"] #vj{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:0}
 }
+/* Mobile On Air top, A + D combined (owner, 2026-12-17): the Style your TV bar carries a red ON AIR dot, the CH tag and "1 of 10"; the separate ON AIR title, count and CH tag rows are gone; the channel name and a one-line VJ note sit on one row above the TV. Phones only. */
+.onbar,.tts{display:none}
+@media (max-width:859px){
+#app[data-pg="air"] #ahead,#app[data-pg="air"] .top .pos,#app[data-pg="air"] #num,#app[data-pg="air"] #yr{display:none}
+#app[data-pg="air"] .tv>.skindet .ttf{display:none}
+#app[data-pg="air"] .tv>.skindet .tts{display:inline}
+#app[data-pg="air"] .tv>.skindet .onbar{display:inline-flex;align-items:center;gap:8px;margin-right:auto;white-space:nowrap}
+#app[data-pg="air"] .tv>.skindet>summary{font-size:17px;gap:8px;padding:0 10px}
+#app .onbar .odot{width:10px;height:10px;border-radius:50%;background:#ff2a1f;box-shadow:0 0 8px #ff2a1f;animation:odp 1.6s ease-in-out infinite}
+#app .onbar .otxt{font:400 18px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#ff5a4f;text-shadow:0 0 10px rgba(255,42,31,.7)}
+#app .onbar .otag{font:400 15px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.04em;padding:3px 7px 2px;border-radius:8px;outline:2px solid #fff;outline-offset:-2px;background:var(--grad,linear-gradient(135deg,#1747E6,#A64DFF));color:rgba(255,255,255,.14);-webkit-text-stroke:1px #dfe7ff;text-shadow:0 0 5px #050a3a,0 0 11px #1a0a5c}
+#app .onbar .opos{font:400 12px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.1em;color:var(--pur-text,#C79BFF)}
+#app[data-pg="air"] .chhead .tags{display:block}
+#app[data-pg="air"] #idedit{display:none}
+#app[data-pg="air"] .chhead>div:last-child{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0}
+#app[data-pg="air"] .chhead .lower{display:flex;flex-direction:row;align-items:center;gap:8px;min-width:0;flex:1;padding:0;margin:0;border:0}
+#app[data-pg="air"] #vj{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;-webkit-line-clamp:unset}
+}
+@keyframes odp{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){#app .onbar .odot{animation:none}}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -1898,7 +1918,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         </div>
 <span id="hdesc">Logo and header sit above the player, never on the video.</span><button type="button" class="idedit" id="idedit">Edit name and logo</button></div></div>
         
-        <div class="tv"><details class="skindet"><summary><span class="ttl">Style Your TV</span><b id="skinname" hidden></b></summary><div class="skins" role="group" aria-label="TV skin preview">
+        <div class="tv"><details class="skindet"><summary><span class="onbar"><i class="odot"></i><span class="otxt">On Air</span><span class="otag" id="sbnum"></span><span class="opos" id="sbpos"></span></span><span class="ttl tts">Style</span><span class="ttl ttf">Style Your TV</span><b id="skinname" hidden></b></summary><div class="skins" role="group" aria-label="TV skin preview">
     <span class="lbl">Skin</span>
     <button type="button" data-skin="basement" aria-pressed="true">Basement</button>
     <span class="lbl">Signature</span>
@@ -2119,7 +2139,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-17 0345</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-17 0410</p>
 
   </div>
 </div>
@@ -2143,12 +2163,14 @@ function make(tag,cls,text){var e=document.createElement(tag);if(cls)e.className
 function render(){
   var c=C[cur];
   $('pos').textContent='Channel '+(cur+1)+' of '+C.length;
+  $('sbpos').textContent=(cur+1)+' of '+C.length;
   $('hname').textContent=c.h+"'s channel";
   if(typeof applyIdentity==='function')applyIdentity();
   renderFav();
   renderFollow();
   renderCur();
   $('num').textContent='CH '+c.n;
+  $('sbnum').textContent='CH '+c.n;
   $('cname').textContent=c.name;
   paintNow();
   $('vj').textContent='VJ '+c.h+': '+c.vj;
