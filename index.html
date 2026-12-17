@@ -870,8 +870,11 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #join .jtabs button+button{border-left:1px solid rgba(166,77,255,.35)}
 #join .jtabs button.on{background:linear-gradient(90deg,#1747E6,#A64DFF);color:#fff}
 #join[data-jt="watch"] #joinform,#join[data-jt="watch"] #jplans,#join[data-jt="signup"] #jwatch,#join[data-jt="signup"] #jplans,#join[data-jt="plans"] #jwatch,#join[data-jt="plans"] #joinform{display:none}
-#join .jgrid{gap:18px}
 #join #jwatch .gprimary{display:none}
+#join #jwatch .gnote,#join #jwatch .tryhead{display:none}
+#join #jwatch .tryrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#join #jwatch .tryrow .gbtn{width:100%;min-width:0;min-height:44px;margin:0;padding:0 4px;font-size:14px;white-space:nowrap;display:flex;align-items:center;justify-content:center;text-align:center}
+#join .jgrid{gap:12px}
 #join .jbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:#0d0705;border-top:2px solid #7A5CFF;box-shadow:0 -10px 28px -10px rgba(23,71,230,.7)}
 #join .jbar .gbtn{flex:1;margin:0;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 19px/1 var(--logofont);letter-spacing:.08em;text-transform:uppercase;padding:0 6px;color:#fff;text-decoration:none}
 #join .jbar .jbg{background:transparent;border:2px solid #4F7BFF}
@@ -2029,7 +2032,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-17 0020</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-17 0030</p>
 
   </div>
 </div>
