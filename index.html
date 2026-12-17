@@ -1998,7 +1998,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-16 1930</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-16 1955</p>
 
   </div>
 </div>
@@ -3043,7 +3043,7 @@ function clockPos(c){
   return {item:l[0],off:0,i:0};
 }
 function tuneIn(){try{bcStop();if(playable(vids(C[cur])).filter(function(x){return x.id||x.pl;}).length){var ck=clockPos(C[cur]);bcStart(true,ck);}}catch(e){}}
-var CHSKIN={'07':'warhol'};
+var CHSKIN={'05':'spandex','07':'warhol'};
 function chanSkin(){try{var k=CHSKIN[C[cur].n];if(!k)return;if(document.documentElement.getAttribute('data-skin')===k)return;var b=document.querySelector('.skins button[data-skin="'+k+'"]');if(b)b.click();}catch(e){}}
 function go(d){cur=(cur+d+C.length)%C.length;chanSkin();render();try{setPlaying(false);slotEl.classList.remove('live');slotEl.textContent='YouTube player goes here';$('plog').textContent='';}catch(e){}tuneIn();}
 $('rows').addEventListener('click',function(e){
