@@ -1707,6 +1707,37 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app .row .rn::before{content:"CH";font:700 10px/1 var(--body,Inter,Arial,sans-serif);letter-spacing:.2em;color:#fff;-webkit-text-stroke:0;text-shadow:none}
 #app .tag.n{border-radius:8px;outline:2px solid #fff;outline-offset:-2px;color:rgba(255,255,255,.14);-webkit-text-stroke:1.2px #dfe7ff;text-shadow:0 0 5px #050a3a,0 0 11px #1a0a5c,0 0 18px #2a0f6e}
 #app .row[aria-current="true"] .rn{text-shadow:0 0 5px #050a3a,0 0 11px #1a0a5c,0 0 18px #2a0f6e}
+/* Mobile On Air (owner picked A + E, 2026-12-17): under 860px the page keeps banner, title, player and Now playing, then a tab bar (Up next / Guide / Chat / Plans) shows one pane at a time. The Guide pane is a 5 by 2 grid of channel tiles. Wide screens are unchanged. */
+.otabs{display:none}
+@media (max-width:859px){
+#app[data-pg="air"] .otabs{display:flex;order:2;margin:8px 0 10px;border:1px solid var(--btn-line,#3a3444)}
+#app .otabs button{flex:1;min-width:0;min-height:44px;padding:0;border:0;border-right:1px solid var(--btn-line,#3a3444);background:#1b1820;color:#cbbfd0;font:400 15px/1 Anton,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#app .otabs button:last-child{border-right:0}
+#app .otabs button[aria-selected="true"]{background:linear-gradient(90deg,#1747E6,#A64DFF);color:#fff}
+#app[data-plan="host"] .otabs [data-ot="plans"]{display:none}
+#app[data-pg="air"]:not([data-ot="next"]) .nextwrap{display:none}
+#app[data-pg="air"][data-ot]:not([data-ot="guide"]) .lcol>aside{display:none}
+#app[data-pg="air"]:not([data-ot="chat"]) .chat{display:none}
+#app[data-pg="air"]:not([data-ot="plans"]) .plans{display:none}
+#app[data-plan="host"][data-pg="air"] .plans{display:none!important}
+/* compact player area */
+#app[data-pg="air"] .hint:not(.adnote),#app[data-pg="air"] #favcount{display:none}
+#app[data-pg="air"] .favrow{display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px}
+#app[data-pg="air"] .favrow button{flex:1 1 0;min-width:0;padding:0 6px;font-size:12px;white-space:normal;line-height:1.1;min-height:40px}
+#app[data-pg="air"] .adnote{font-size:11px;margin:6px 0 0}
+#app[data-pg="air"] .grid{row-gap:0}
+#app[data-pg="air"] .chat .chatsub{display:none}
+#app[data-pg="air"] .nextwrap,#app[data-pg="air"] .lcol>aside,#app[data-pg="air"] .chat,#app[data-pg="air"] .plans{margin-top:0}
+/* Guide as a 5 by 2 channel grid */
+#app[data-pg="air"] .lcol>aside .gsub{display:none}
+#app[data-pg="air"] .lcol>aside .gtitle{font-size:22px;margin:0 0 6px}
+#app[data-pg="air"] .lcol>aside #rows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-height:none!important;overflow:visible!important;margin-top:8px}
+#app[data-pg="air"] .lcol>aside .rows>.row{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:0;height:auto;padding:5px 3px 6px;text-align:center}
+#app[data-pg="air"] .lcol>aside .row .rn{width:auto;min-height:44px;margin:0 3px;font-size:24px}
+#app[data-pg="air"] .lcol>aside .row .rb{padding:0;min-width:0}
+#app[data-pg="air"] .lcol>aside .row .rname{display:block;font-size:10px;line-height:1.1;letter-spacing:.02em;overflow-wrap:anywhere}
+#app[data-pg="air"] .lcol>aside .row .rname .badge,#app[data-pg="air"] .lcol>aside .row .rnow,#app[data-pg="air"] .lcol>aside .row .rsong,#app[data-pg="air"] .lcol>aside .row .rart,#app[data-pg="air"] .lcol>aside .row .rt{display:none}
+}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -1914,6 +1945,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 
 
 
+      <div class="otabs" id="otabs" role="tablist" aria-label="On Air sections"><button type="button" role="tab" data-ot="next" aria-selected="false">Up next</button><button type="button" role="tab" data-ot="guide" aria-selected="true">Guide</button><button type="button" role="tab" data-ot="chat" aria-selected="false">Chat</button><button type="button" role="tab" data-ot="plans" aria-selected="false">Plans</button></div>
       <div class="nextwrap">
         <div class="nexthead"><h2>Up next on this channel</h2><button type="button" class="gbtn nxedit" id="nxedit" aria-pressed="false">Edit order</button></div><p class="nxhint" id="nxhint" hidden>Drag the ≡ handle, or tap ▲ ▼, to change the order. This changes your channel lineup.</p>
         <ul class="next" id="next"></ul>
@@ -2074,7 +2106,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-17 0250</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-17 0315</p>
 
   </div>
 </div>
@@ -3790,3 +3822,17 @@ chatSync();setTimeout(sim,15000);
   var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(mode)set(mode);},250);});
 })();
 </script>
+<script>
+(function(){
+  var app=document.getElementById('app'),bar=document.getElementById('otabs');
+  if(!app||!bar)return;
+  app.setAttribute('data-ot','guide');
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-ot]');if(!b)return;
+    app.setAttribute('data-ot',b.getAttribute('data-ot'));
+    bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    if(b.getAttribute('data-ot')==='chat'){var m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight}
+  });
+})();
+</script>
+
