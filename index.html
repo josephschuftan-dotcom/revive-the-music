@@ -1492,7 +1492,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app .lnxsaved:not([hidden])+.lnxbtn{margin-left:8px}
 #app .lnxsaved[hidden]{display:none}
 /* Expanded lineup: a big, obvious Close button and a header that stays in view while scrolling */
-#app[data-lnx="1"] #golive-lineup>.sth{position:sticky;top:0;z-index:6;background:var(--bg,#0b0605);padding:max(18px,env(safe-area-inset-top,0px)) 0 calc(8px*var(--lz))}
+#app[data-lnx="1"] #golive-lineup .sth{position:sticky;top:0;z-index:6;background:var(--bg,#0b0605);padding:max(18px,env(safe-area-inset-top,0px)) 0 calc(8px*var(--lz))}
 #app[data-lnx="1"] #golive-lineup .lnxbtn{order:3;margin-left:auto;min-height:calc(40px*var(--lz));padding:0 calc(20px*var(--lz));background:linear-gradient(90deg,#1747E6,#A64DFF);color:#fff;border:2px solid rgba(255,255,255,.9);font-family:var(--logofont);font-size:calc(17px*var(--lz));font-weight:400;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 0 14px rgba(166,77,255,.75),0 0 30px rgba(23,71,230,.5);animation:lnxPop 2.2s ease-in-out infinite alternate}
 #app[data-lnx="1"] #golive-lineup .lnxbtn:hover{filter:brightness(1.18);box-shadow:0 0 18px rgba(199,155,255,.95),0 0 38px rgba(166,77,255,.7)}
 @keyframes lnxPop{from{box-shadow:0 0 10px rgba(166,77,255,.55),0 0 22px rgba(23,71,230,.35)}to{box-shadow:0 0 20px rgba(199,155,255,.95),0 0 40px rgba(166,77,255,.65)}}
@@ -1771,29 +1771,6 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 }
 @keyframes odp{0%,100%{opacity:1}50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){#app .onbar .odot{animation:none}}
-/* Program page on the web (owner, 2026-12-18): the main page is a channel picker plus one big "Program your channel" button. All four steps (add videos, arrange, record intros, go live) plus channel details live in the full-window panel. Phones keep the old page. */
-#app .pnlentry,#app .pnl2h{display:none}
-@media (min-width:860px){
-#app[data-pg="program"] .pnlentry{display:flex;flex-direction:column;gap:12px}
-#app[data-pg="program"] .stusub{display:none}
-#app[data-pg="program"]:not([data-lnx="1"]) :is(#st1,#golive-lineup,#introstudio,#golive,#iddet){display:none!important}
-#app .pnlq{margin:0;font:400 16px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:var(--pur-text,#C79BFF)}
-#app .pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-#app .pickgrid button{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 10px 4px 6px;border:1px solid var(--btn-line,#3a2a33);background:var(--panel,#170d09);color:#fff;cursor:pointer;text-align:left}
-#app .pickgrid .pkn{flex:none;min-width:36px;text-align:center;padding:4px 0 3px;border-radius:7px;outline:2px solid #fff;outline-offset:-2px;background:linear-gradient(135deg,#1747E6,#A64DFF);font:400 17px/1 var(--logofont,Anton,Impact,sans-serif);color:rgba(255,255,255,.14);-webkit-text-stroke:1px #dfe7ff;text-shadow:0 0 5px #050a3a,0 0 11px #1a0a5c}
-#app .pickgrid .pkt{font:400 14px/1.1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.04em;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
-#app .pickgrid button[aria-pressed="true"]{background:linear-gradient(90deg,rgba(23,71,230,.55),rgba(166,77,255,.55));border:2px solid #9db4ff;box-shadow:0 0 14px rgba(120,140,255,.7)}
-#app .pnlgo{min-height:72px;border:2px solid rgba(255,255,255,.85);border-radius:4px;background:linear-gradient(90deg,#1747E6,#A64DFF);color:#fff;font:400 32px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 22px rgba(166,77,255,.65),0 0 44px rgba(23,71,230,.45)}
-#app .pnlgo:hover{filter:brightness(1.15)}
-#app .pnlsub{margin:0;text-align:center;font-size:13px;color:var(--muted,#b9a8a0)}
-}
-/* inside the panel */
-#app[data-pnl="1"] #golive-lineup>.sth .stn{display:none}
-#app[data-pnl="1"] #golive-lineup .pnl2h{display:flex;align-items:center;gap:calc(8px*var(--lz,1.5));margin:calc(14px*var(--lz,1.5)) 0 calc(4px*var(--lz,1.5))}
-#app[data-pnl="1"] #golive-lineup .pnl2h h3{margin:0;font-size:calc(22px*var(--lz,1.5))}
-#app[data-pnl="1"] #golive-lineup .lnxadd{display:none!important}
-#app[data-pnl="1"] #golive-lineup>.glcard,#app[data-pnl="1"] #golive-lineup>details{margin-top:calc(16px*var(--lz,1.5))}
-#app[data-pnl="1"] #golive-lineup .sth h3{font-size:clamp(20px,calc(24px*var(--lz,1.5)),48px)}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2036,12 +2013,6 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
     <section class="studio" id="studio" aria-label="Program your channel">
         <div class="stuhead"><h2>Program your channel</h2><span class="sub-badge">Host</span></div>
         <p class="stusub">Four steps: add videos, arrange the lineup, record intros, then go live.</p>
-        <div class="pnlentry" id="pnlentry">
-          <p class="pnlq">Pick the channel to program</p>
-          <div class="pickgrid" id="pickgrid" role="group" aria-label="Channel to program"></div>
-          <button type="button" class="pnlgo" id="pnlgo">Program your channel</button>
-          <p class="pnlsub" id="pnlsub" role="status" aria-live="polite"></p>
-        </div>
         <div class="glcard stp" id="st1">
           <div class="sth"><span class="stn">1</span><h3>Add videos</h3></div>
       <form class="addv" id="addform" novalidate>
@@ -2064,7 +2035,6 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         </div>
         <div class="glcard stp cur" id="golive-lineup" aria-label="Arrange lineup">
           <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><span class="lnxsaved" id="lnxsaved" role="status" hidden>Lineup saved</span><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button><span class="lnxsz" role="group" aria-label="Text and button size"><button type="button" id="lnxminus" aria-label="Make everything smaller">A&minus;</button><span id="lnxlvl" aria-live="polite">150%</span><button type="button" id="lnxplus" aria-label="Make everything bigger">A+</button></span></div>
-          <div class="pnl2h"><span class="stn">2</span><h3>Arrange lineup</h3></div>
           <p class="cursub"><span class="cs-short"><span id="cvcount">0</span> videos. Scroll this list, or tap Expand to arrange them all at once.</span><span class="cs-long">Drag the ≡ handle, or tap ▲ ▼, to reorder. Paste a link below to add a video or playlist, and tap Delete on a row to remove it. Tap Edit on a video for start and end times, VJ notes and its intro. This is a preview, so your changes last only while it stays open.</span></p>
           <form class="addv lnxadd" id="addform2" novalidate>
             <label for="addurl2">Add a video or playlist to this channel</label>
@@ -2169,7 +2139,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-19 0015</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-19 0100</p>
 
   </div>
 </div>
@@ -2199,7 +2169,6 @@ function render(){
   var c=C[cur];
   $('pos').textContent='Channel '+(cur+1)+' of '+C.length;
   $('sbpos').textContent=(cur+1)+' of '+C.length;
-  pnlUpd();
   $('hname').textContent=c.h+"'s channel";
   if(typeof applyIdentity==='function')applyIdentity();
   renderFav();
@@ -3261,43 +3230,12 @@ function setLz(i){
   $('lnxminus').disabled=lzi===0;$('lnxplus').disabled=lzi===LZ.length-1;
   try{localStorage.setItem('rtm_lnx_size',String(lzi));}catch(e){}
 }
-var PNLMV=['st1','introstudio','golive','iddet'],pnlTitle0=null;
-function pnlMode(on){
-  var app=$('app'),card=$('golive-lineup');if(!app||!card)return;
-  var h=card.querySelector('.sth h3');
-  if(on&&window.innerWidth>=860&&app.getAttribute('data-pg')==='program'){
-    app.setAttribute('data-pnl','1');
-    var sth=card.querySelector('.sth');
-    PNLMV.forEach(function(id){var el=$(id);if(!el||el.__ph)return;var ph=document.createComment(id);el.parentNode.insertBefore(ph,el);el.__ph=ph;
-      if(id==='st1')card.insertBefore(el,sth.nextSibling);else card.appendChild(el);});
-    if(h){if(pnlTitle0===null)pnlTitle0=h.textContent;h.textContent='Program: CH '+C[cur].n+' '+C[cur].name;}
-  }else if(app.hasAttribute('data-pnl')){
-    app.removeAttribute('data-pnl');
-    PNLMV.forEach(function(id){var el=$(id);if(el&&el.__ph&&el.__ph.parentNode){el.__ph.parentNode.insertBefore(el,el.__ph);el.__ph.parentNode.removeChild(el.__ph);el.__ph=null;}});
-    if(h&&pnlTitle0!==null){h.textContent=pnlTitle0;pnlTitle0=null;}
-  }
-}
-function pnlUpd(){
-  var g=$('pickgrid');if(!g)return;
-  if(!g.children.length){
-    g.innerHTML=C.map(function(c,i){return '<button type="button" data-i="'+i+'" aria-pressed="false"><span class="pkn">'+c.n+'</span><span class="pkt">'+c.name+'</span></button>';}).join('');
-  }
-  Array.prototype.forEach.call(g.children,function(b,i){b.setAttribute('aria-pressed',i===cur?'true':'false');});
-  var n=$('cvcount'),sub=$('pnlsub');
-  if(sub)sub.textContent='CH '+C[cur].n+' '+C[cur].name+(n?' \u00b7 '+n.textContent+' video'+(n.textContent==='1'?'':'s'):'');
-}
-document.addEventListener('click',function(e){
-  var b=e.target.closest&&e.target.closest('#pickgrid button[data-i]');
-  if(b){var i=+b.getAttribute('data-i');if(i!==cur)go(i-cur);pnlUpd();return;}
-  if(e.target.closest&&e.target.closest('#pnlgo')){setLnx(true);}
-});
 function setLnx(on){
   var app=$('app'),btn=$('lnxbtn'),card=$('golive-lineup');if(!app||!btn||!card)return;
   if(on)app.setAttribute('data-lnx','1');else app.removeAttribute('data-lnx');
   btn.setAttribute('aria-pressed',on?'true':'false');btn.textContent=on?'Save & Close':'Expand';
   if(!on&&app.hasAttribute('data-lnxwas')){var sv2=$('lnxsaved');if(sv2){sv2.hidden=false;clearTimeout(setLnx.t);setLnx.t=setTimeout(function(){sv2.hidden=true;},2500);}}
   if(on)app.setAttribute('data-lnxwas','1');else app.removeAttribute('data-lnxwas');
-  pnlMode(on);
   if(on){
     var sv=null;try{sv=localStorage.getItem('rtm_lnx_size');}catch(e){}
     setLz(sv!==null&&sv!==''&&!isNaN(+sv)?+sv:(window.innerWidth<600?1:2));
@@ -3438,7 +3376,7 @@ $('glyes').addEventListener('click',function(){
   refreshProgram();render();bcStart();$('glwatch').hidden=false;$('glwatchgo').focus();
 });
 $('glstay').addEventListener('click',function(){$('glwatch').hidden=true;});
-$('glwatchgo').addEventListener('click',function(){$('glwatch').hidden=true;setLnx(false);pg='air';setPg();try{window.scrollTo(0,0);}catch(e){}});
+$('glwatchgo').addEventListener('click',function(){$('glwatch').hidden=true;pg='air';setPg();try{window.scrollTo(0,0);}catch(e){}});
 
 $('tvshuf').addEventListener('click',function(){
   vshuf=!vshuf;C.forEach(function(c){c.vq=null;});
