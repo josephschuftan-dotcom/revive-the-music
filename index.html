@@ -1795,6 +1795,13 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app[data-pnl="1"] #golive-lineup .lnxadd{display:none!important}
 #app[data-pnl="1"] #golive-lineup>.glcard,#app[data-pnl="1"] #golive-lineup>details{margin-top:calc(16px*var(--lz,1.5))}
 #app[data-pnl="1"] #golive-lineup .sth h3{font-size:clamp(20px,calc(24px*var(--lz,1.5)),48px)}
+/* owner 2026-12-19: the picker and Program button live inside the Arrange lineup card on the web; the compact lineup is removed there and shows only in the panel */
+@media (min-width:860px){
+#app[data-pg="program"]:not([data-lnx="1"]) #golive-lineup :is(.cursub,.lnxadd,.lntotal,.glrow,#cvlist,#lnxbtn,.lnxsz,.pnl2h){display:none!important}
+#app[data-pg="program"]:not([data-lnx="1"]) #golive-lineup .pnlentry{margin:12px 0 0}
+#app:not([data-lnx="1"])[data-pg="program"] #golive-lineup{flex:0 0 auto}
+}
+#app[data-lnx="1"] #golive-lineup .pnlentry{display:none!important}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2037,11 +2044,6 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
     <section class="studio" id="studio" aria-label="Program your channel">
         <div class="stuhead"><h2>Program your channel</h2><span class="sub-badge">Host</span></div>
         <p class="stusub">Four steps: add videos, arrange the lineup, record intros, then go live.</p>
-        <div class="pnlentry" id="pnlentry">
-          <details class="skindet roompick pickdet" id="pickdet"><summary><span class="ttl">Program</span><b id="pickname"></b></summary><div class="pickgrid" id="pickgrid" role="group" aria-label="Channel to program"></div></details>
-          <button type="button" class="pnlgo" id="pnlgo">Program your channel</button>
-          <p class="pnlsub" id="pnlsub" role="status" aria-live="polite"></p>
-        </div>
         <div class="glcard stp" id="st1">
           <div class="sth"><span class="stn">1</span><h3>Add videos</h3></div>
       <form class="addv" id="addform" novalidate>
@@ -2064,6 +2066,11 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         </div>
         <div class="glcard stp cur" id="golive-lineup" aria-label="Arrange lineup">
           <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><span class="lnxsaved" id="lnxsaved" role="status" hidden>Lineup saved</span><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button><span class="lnxsz" role="group" aria-label="Text and button size"><button type="button" id="lnxminus" aria-label="Make everything smaller">A&minus;</button><span id="lnxlvl" aria-live="polite">150%</span><button type="button" id="lnxplus" aria-label="Make everything bigger">A+</button></span></div>
+          <div class="pnlentry" id="pnlentry">
+          <details class="skindet roompick pickdet" id="pickdet"><summary><span class="ttl">Program</span><b id="pickname"></b></summary><div class="pickgrid" id="pickgrid" role="group" aria-label="Channel to program"></div></details>
+          <button type="button" class="pnlgo" id="pnlgo">Program your channel</button>
+          <p class="pnlsub" id="pnlsub" role="status" aria-live="polite"></p>
+        </div>
           <div class="pnl2h"><span class="stn">2</span><h3>Arrange lineup</h3></div>
           <p class="cursub"><span class="cs-short"><span id="cvcount">0</span> videos. Scroll this list, or tap Expand to arrange them all at once.</span><span class="cs-long">Drag the ≡ handle, or tap ▲ ▼, to reorder. Paste a link below to add a video or playlist, and tap Delete on a row to remove it. Tap Edit on a video for start and end times, VJ notes and its intro. This is a preview, so your changes last only while it stays open.</span></p>
           <form class="addv lnxadd" id="addform2" novalidate>
@@ -2169,7 +2176,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-19 0135</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-19 0200</p>
 
   </div>
 </div>
