@@ -1776,11 +1776,15 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 @media (min-width:860px){
 #app[data-pg="program"] .pnlentry{display:flex;flex-direction:column;gap:12px;margin:0 0 14px}
 #app .pnlq{margin:0;font:400 16px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:var(--pur-text,#C79BFF)}
-#app .pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-#app .pickgrid button{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 10px 4px 6px;border:1px solid var(--btn-line,#3a2a33);background:var(--panel,#170d09);color:#fff;cursor:pointer;text-align:left}
+#app .pickdet{display:block!important;margin:0}
+#app .pickdet>summary .ttl{white-space:nowrap}
+#app .pickdet>summary b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#app .pickgrid{display:flex;flex-direction:column;margin:6px 0 0;border:1px solid rgba(166,77,255,.4);background:#1b0f2e;max-height:340px;overflow-y:auto}
+#app .pickgrid button{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 10px;border:0;border-bottom:1px solid rgba(255,255,255,.08);background:transparent;color:#fff;cursor:pointer;text-align:left}
+#app .pickgrid button:hover{background:rgba(166,77,255,.16)}
 #app .pickgrid .pkn{flex:none;min-width:36px;text-align:center;padding:4px 0 3px;border-radius:7px;outline:2px solid #fff;outline-offset:-2px;background:linear-gradient(135deg,#1747E6,#A64DFF);font:400 17px/1 var(--logofont,Anton,Impact,sans-serif);color:rgba(255,255,255,.14);-webkit-text-stroke:1px #dfe7ff;text-shadow:0 0 5px #050a3a,0 0 11px #1a0a5c}
-#app .pickgrid .pkt{font:400 14px/1.1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.04em;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
-#app .pickgrid button[aria-pressed="true"]{background:linear-gradient(90deg,rgba(23,71,230,.55),rgba(166,77,255,.55));border:2px solid #9db4ff;box-shadow:0 0 14px rgba(120,140,255,.7)}
+#app .pickgrid .pkt{font:400 15px/1.1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.04em;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+#app .pickgrid button[aria-pressed="true"]{background:rgba(166,77,255,.24)}
 #app .pnlgo{min-height:72px;border:2px solid rgba(255,255,255,.85);border-radius:4px;background:linear-gradient(90deg,#1747E6,#A64DFF);color:#fff;font:400 32px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 22px rgba(166,77,255,.65),0 0 44px rgba(23,71,230,.45)}
 #app .pnlgo:hover{filter:brightness(1.15)}
 #app .pnlsub{margin:0;text-align:center;font-size:13px;color:var(--muted,#b9a8a0)}
@@ -2034,8 +2038,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="stuhead"><h2>Program your channel</h2><span class="sub-badge">Host</span></div>
         <p class="stusub">Four steps: add videos, arrange the lineup, record intros, then go live.</p>
         <div class="pnlentry" id="pnlentry">
-          <p class="pnlq">Pick the channel to program</p>
-          <div class="pickgrid" id="pickgrid" role="group" aria-label="Channel to program"></div>
+          <details class="skindet roompick pickdet" id="pickdet"><summary><span class="ttl">Program</span><b id="pickname"></b></summary><div class="pickgrid" id="pickgrid" role="group" aria-label="Channel to program"></div></details>
           <button type="button" class="pnlgo" id="pnlgo">Program your channel</button>
           <p class="pnlsub" id="pnlsub" role="status" aria-live="polite"></p>
         </div>
@@ -2166,7 +2169,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-19 0110</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-19 0125</p>
 
   </div>
 </div>
@@ -3280,12 +3283,13 @@ function pnlUpd(){
     g.innerHTML=C.map(function(c,i){return '<button type="button" data-i="'+i+'" aria-pressed="false"><span class="pkn">'+c.n+'</span><span class="pkt">'+c.name+'</span></button>';}).join('');
   }
   Array.prototype.forEach.call(g.children,function(b,i){b.setAttribute('aria-pressed',i===cur?'true':'false');});
+  var pn=$('pickname');if(pn)pn.textContent='CH '+C[cur].n+' \u00b7 '+C[cur].name;
   var n=$('cvcount'),sub=$('pnlsub');
   if(sub)sub.textContent='CH '+C[cur].n+' '+C[cur].name+(n?' \u00b7 '+n.textContent+' video'+(n.textContent==='1'?'':'s'):'');
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('#pickgrid button[data-i]');
-  if(b){var i=+b.getAttribute('data-i');if(i!==cur)go(i-cur);pnlUpd();return;}
+  if(b){var i=+b.getAttribute('data-i');if(i!==cur)go(i-cur);pnlUpd();var pd=$('pickdet');if(pd)pd.open=false;return;}
   if(e.target.closest&&e.target.closest('#pnlgo')){setLnx(true);}
 });
 function setLnx(on){
