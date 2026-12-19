@@ -1776,10 +1776,10 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 @media (min-width:860px){
 #app[data-pg="program"] .pnlentry{display:flex;flex-direction:column;gap:12px;margin:0 0 14px}
 #app .pnlq{margin:0;font:400 16px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:var(--pur-text,#C79BFF)}
-#app .pickdet{display:block!important;margin:0}
+#app .pickdet{display:block!important;margin:0;position:relative}
 #app .pickdet>summary .ttl{white-space:nowrap}
 #app .pickdet>summary{gap:8px}#app .pickdet>summary .ttl{font-size:15px}#app .pickdet>summary b{font-size:15px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-#app .pickgrid{display:flex;flex-direction:column;margin:6px 0 0;border:1px solid rgba(166,77,255,.4);background:#1b0f2e;max-height:340px;overflow-y:auto}
+#app .pickgrid{position:absolute;top:100%;left:0;right:0;z-index:30;box-shadow:0 12px 30px rgba(0,0,0,.65);display:flex;flex-direction:column;margin:2px 0 0;border:1px solid rgba(166,77,255,.4);background:#1b0f2e;max-height:340px;overflow-y:auto}
 #app .pickgrid button{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 10px;border:0;border-bottom:1px solid rgba(255,255,255,.08);background:transparent;color:#fff;cursor:pointer;text-align:left}
 #app .pickgrid button:hover{background:rgba(166,77,255,.16)}
 #app .pickgrid .pkn{flex:none;min-width:36px;text-align:center;padding:4px 0 3px;border-radius:7px;outline:2px solid #fff;outline-offset:-2px;background:linear-gradient(135deg,#1747E6,#A64DFF);font:400 17px/1 var(--logofont,Anton,Impact,sans-serif);color:rgba(255,255,255,.14);-webkit-text-stroke:1px #dfe7ff;text-shadow:0 0 5px #050a3a,0 0 11px #1a0a5c}
@@ -2176,7 +2176,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-19 0200</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-19 0215</p>
 
   </div>
 </div>
