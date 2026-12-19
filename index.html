@@ -1816,6 +1816,8 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
   :root .tv:fullscreen .fschat,:root .tv.theater .fschat{grid-row:2/5}
 }
 @media (prefers-reduced-motion:no-preference){.tv:fullscreen .fsnow:not([hidden]),.tv.theater .fsnow:not([hidden]){animation:npGlow 4.5s ease-in-out infinite}}
+.fsnow.isnext b{background:#A64DFF;color:#fff}
+.tv:fullscreen .fsnow.isnext:not([hidden]),.tv.theater .fsnow.isnext:not([hidden]){background:linear-gradient(90deg,rgba(166,77,255,.75),rgba(23,71,230,.65))}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2190,7 +2192,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-19 0240</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-19 0255</p>
 
   </div>
 </div>
@@ -3471,12 +3473,20 @@ $('tvshuf').addEventListener('click',function(){
 
 
 function paintMeter(){var t=document.querySelector('.tv');t.classList.toggle('muted',!!muted||vol===0);}
+var fsNowT='',fsNextT='',fsKey=null,fsPh=0,fsSec=0,FS_NOW=14,FS_NEXT=7;
+function fsNextOf(np){var c=C[cur];if(!c||c.shuffle)return null;var all=vids(c),ok=all.filter(function(q){return !q.dead&&(q.id||q.pl);});if(ok.length<2)return null;
+  var i=ok.indexOf(np);if(i<0)return null;
+  if(vshuf&&c.vq&&c.vq.length){var f=c.vq.filter(function(it){return it.q!==np&&!it.q.dead;})[0];if(f)return f.q;}
+  return ok[(i+1)%ok.length]===np?null:ok[(i+1)%ok.length];}
+function fsPaint(){var fn=$('fsnow');if(!fn)return;var nxt=fsPh===1&&fsNextT;fn.classList.toggle('isnext',!!nxt);fn.querySelector('b').textContent=nxt?'Up next':'Now playing';$('fsnowtxt').textContent=nxt?fsNextT:fsNowT;}
+setInterval(function(){var fn=$('fsnow');if(!fn||fn.hidden||!fsNextT){if(fsPh){fsPh=0;fsSec=0;try{fsPaint();}catch(e){}}return;}
+  fsSec++;if(fsPh===0&&fsSec>=FS_NOW){fsPh=1;fsSec=0;fsPaint();}else if(fsPh===1&&fsSec>=FS_NEXT){fsPh=0;fsSec=0;fsPaint();}},1000);
 function nowBar(){var nb=$('nowbar');if(!nb)return;var on=document.querySelector('.tv').classList.contains('playing')&&nowId;
   var fn=$('fsnow');
   if(!on){nb.hidden=true;if(fn)fn.hidden=true;return;}
   var np=null;C.forEach(function(c){vids(c).forEach(function(q){if(q.id===nowId&&!np)np=q;});});var cc=vids(C[cur]).filter(function(q){return q.id===nowId;})[0];np=cc||np;
   if(!np){nb.hidden=true;if(fn)fn.hidden=true;return;}
-  $('nowtxt').textContent=barText(np);nb.hidden=false;if(fn){$('fsnowtxt').textContent=barText(np);fn.hidden=false;}}
+  $('nowtxt').textContent=barText(np);nb.hidden=false;if(fn){fsNowT=barText(np);var nx=fsNextOf(np);fsNextT=nx?barText(nx):'';if(fsKey!==nowId){fsKey=nowId;fsPh=0;fsSec=0;}fsPaint();fn.hidden=false;}}
 function setPlaying(on){isPlay=!!on;try{paintPlay();}catch(e){}document.querySelector('.tv').classList.toggle('playing',!!on);try{nowBar();}catch(e){}}
 window.addEventListener('message',function(e){
   if(!/youtube(-nocookie)?\.com$/.test((e.origin||'').replace(/^https?:\/\//,'')))return;
