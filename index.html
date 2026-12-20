@@ -1852,11 +1852,11 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 .gcard{display:none}
 @media (min-width:860px){
 #app[data-pg="air"] .lcol>aside .gsub{display:none}
-#app[data-pg="air"] .lcol>aside #rows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:0 0 auto;max-height:none!important;overflow:visible!important;margin-top:12px}
-#app[data-pg="air"] .lcol>aside .rows>.row{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-height:0;height:auto;padding:6px 4px 8px;text-align:center}
-#app[data-pg="air"] .lcol>aside .row .rn{width:auto;min-height:54px;margin:0 3px;font-size:38px}
+#app[data-pg="air"] .lcol>aside #rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:0 0 auto;max-height:none!important;overflow:visible!important;margin-top:12px}
+#app[data-pg="air"] .lcol>aside .rows>.row{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-height:0;height:auto;padding:8px 6px 10px;text-align:center}
+#app[data-pg="air"] .lcol>aside .row .rn{width:auto;min-height:74px;margin:0 4px;font-size:54px}
 #app[data-pg="air"] .lcol>aside .row .rb{padding:0;min-width:0}
-#app[data-pg="air"] .lcol>aside .row .rname{display:block;font-size:11px;line-height:1.1;letter-spacing:.02em;overflow-wrap:anywhere}
+#app[data-pg="air"] .lcol>aside .row .rname{display:block;font-size:15px;line-height:1.15;letter-spacing:.02em;overflow-wrap:anywhere}
 #app[data-pg="air"] .lcol>aside .row .rname .badge,#app[data-pg="air"] .lcol>aside .row .rnow,#app[data-pg="air"] .lcol>aside .row .rsong,#app[data-pg="air"] .lcol>aside .row .rart,#app[data-pg="air"] .lcol>aside .row .rt{display:none}
 #app[data-pg="air"] .gcard{display:block;flex:0 0 auto;margin-top:10px;padding:10px;border:2px solid #b9c8ff;background:linear-gradient(90deg,rgba(23,71,230,.55),rgba(166,77,255,.45));box-shadow:0 0 18px rgba(120,110,255,.55)}
 #app .gcard .gth{aspect-ratio:16/9;background:#050308;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -2247,7 +2247,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-20 0215</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-20 0235</p>
 
   </div>
 </div>
@@ -2367,7 +2367,7 @@ function gcard(i){
   r.addEventListener('focusin',function(e){var b=e.target.closest('.row');if(b)gcard(+b.getAttribute('data-i'));});
   r.addEventListener('mouseleave',function(){gcard(cur);});
   r.addEventListener('focusout',function(){setTimeout(function(){if(!r.contains(document.activeElement))gcard(cur);},0);});
-  r.addEventListener('keydown',function(e){var k=e.key,d=k==='ArrowRight'?1:k==='ArrowLeft'?-1:k==='ArrowDown'?5:k==='ArrowUp'?-5:0;if(!d)return;var rs=[].slice.call(r.querySelectorAll('.row')),i=rs.indexOf(document.activeElement.closest('.row'));if(i<0)return;e.preventDefault();var t=rs[Math.max(0,Math.min(rs.length-1,i+d))];if(t)t.focus();});
+  r.addEventListener('keydown',function(e){var k=e.key,d=k==='ArrowRight'?1:k==='ArrowLeft'?-1:k==='ArrowDown'?3:k==='ArrowUp'?-3:0;if(!d)return;var rs=[].slice.call(r.querySelectorAll('.row')),i=rs.indexOf(document.activeElement.closest('.row'));if(i<0)return;e.preventDefault();var t=rs[Math.max(0,Math.min(rs.length-1,i+d))];if(t)t.focus();});
 })();
 /* The guide shows 5 channels at a time; the rest scroll inside the list. */
 function sizeGuide(keep){
