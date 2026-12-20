@@ -151,3 +151,5 @@ Sports Anthems skins (owner, 2026-12-20; picked options 5 and 7 of the CH 09 rou
 Trophy Gold skin and CH 09 default (owner, 2026-12-20; option 8 of the CH 09 round): new skin key trophy, listed after Checkered Flag. Brushed champion gold (diagonal gold gradient with fine brushed lines), dark brown 3px outline with a soft gold glow, near-black buttons with gold edges, gold accent and LED, dark brown cabinet lettering. Original design. `CHSKIN` maps 09 Sports Anthems to it (Ice Rink and Checkered Flag stay as pickable skins, not channel defaults). Layout check passed on all 46.
 
 CH 12 default skin (owner, 2026-12-20): `CHSKIN` maps 12 Behind the Music to The Salvador Dali (dali), same rules as the other mapped channels.
+
+CH 13 default skin (owner, 2026-12-20): `CHSKIN` maps 13 Industrial Revolution to Black Chrome Worn (blackchrome, the textured one), same rules as the other mapped channels.
