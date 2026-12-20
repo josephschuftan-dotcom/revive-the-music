@@ -1884,6 +1884,12 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app .gcard .gcl span{min-width:0;overflow-wrap:anywhere}
 #app .gcard .gcvj{margin:8px 0 0;font-size:12px;font-style:italic;color:#d9cdf0}
 }
+
+/* Soft starts and ends: the logo sits BEHIND the player; the player fades in once it is really playing and out when it ends, so black never shows. Nothing is ever in front of the player. */
+.slot.live{background-image:var(--rtmlogo);background-repeat:no-repeat;background-position:center;background-size:min(76%,680px) auto;background-color:#000}
+.slot.live iframe{opacity:0;transition:opacity .7s ease}
+.slot.live.show iframe{opacity:1}
+@media (prefers-reduced-motion:reduce){.slot.live iframe{transition:none}}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2263,7 +2269,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-20 0250</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-20 0300</p>
 
   </div>
 </div>
@@ -3249,10 +3255,12 @@ function bcEnded(){
 }
 function bcError(){if(bcOn()&&!chainNext)setTimeout(bcPlay,600);}
 function ytId(u){var m=(u||'').match(/(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null;}
+var showT=null;
 function playVideo(id,pl,opt){
   clearInterval(fadeT);fadeVol=null;introFade=null;hideUpNext();stopClip();
   nowId=id||null;paintNow();if(id)fetchMeta(id);
-  slotEl.textContent='';slotEl.classList.add('live');
+  slotEl.textContent='';slotEl.classList.remove('show');slotEl.classList.add('live');
+  clearTimeout(showT);showT=setTimeout(function(){slotEl.classList.add('show');},3500);
   setPlaying(true);
   var f=document.createElement('iframe');
   f.src=pl?ytHost+'/embed/videoseries?list='+pl+'&autoplay=1&playsinline=1&rel=0&enablejsapi=1&widgetid=1':ytHost+'/embed/'+id+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&widgetid=1'+(opt&&opt.end?'&start='+opt.start+'&end='+opt.end:(opt&&opt.start>0?'&start='+Math.floor(opt.start):''));
@@ -3584,6 +3592,8 @@ window.addEventListener('message',function(e){
   if(!d||typeof d!=='object')return;
   var st=d.event==='onStateChange'?d.info:(d.info&&typeof d.info.playerState==='number'?d.info.playerState:null);
   if(st===1||st===3)setPlaying(true);else if(st===2||st===0||st===5)setPlaying(false);
+  if(st===1){clearTimeout(showT);slotEl.classList.add('show');}
+  if(st===0){clearTimeout(showT);slotEl.classList.remove('show');}
   if(st===1||st===3)clearTimeout(bc.plT);
   if(st===0){if(chainNext)runChain();else bcEnded();}
   if(d.event==='onError'||(d.info&&typeof d.info.errorCode==='number'))bcError();
