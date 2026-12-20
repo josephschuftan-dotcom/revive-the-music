@@ -1913,7 +1913,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){.slot.live iframe{transition:none}}
 
 /* Phone Arrange lineup expansion, option A (owner, 2026-12-20): four step tabs at the bottom, one step at a time, big thumbnails, a more menu per row. Web is unchanged. */
-.lntabs,.moreb,.brk{display:none}
+.lntabs,.moreb,.brk,.bkbtn{display:none}
 @media (max-width:859px){
 #app[data-lnx="1"] #golive-lineup{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #app[data-lnx="1"] #golive-lineup>.lntabs{display:flex;position:fixed;left:0;right:0;bottom:0;max-width:none;margin:0;z-index:1010;background:#120b1c;border-top:1px solid #2a1f3a;padding:0 0 env(safe-area-inset-bottom,0px)}
@@ -1923,11 +1923,23 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 /* one step at a time */
 #app[data-lnx="1"] #golive-lineup>:where(#st1,.pnl2h,.cursub,#addform2,.lntotal,.glrow,#cvlist,#introstudio,#golive,#iddet){display:none!important}
 #app[data-lnx="1"][data-lt="1"] #golive-lineup>#st1{display:block!important}
-#app[data-lnx="1"][data-lt="2"] #golive-lineup>:is(.lntotal,.glrow){display:flex!important}
-#app[data-lnx="1"][data-lt="2"] #golive-lineup>#cvlist{display:block!important}
-#app[data-lnx="1"][data-lt="2"] #golive-lineup>.lntotal[hidden]{display:none!important}
-#app[data-lnx="1"][data-lt="3"] #golive-lineup>#introstudio{display:block!important}
-#app[data-lnx="1"][data-lt="4"] #golive-lineup>:is(#golive,#iddet){display:block!important}
+#app[data-lnx="1"][data-lt="1"] #golive-lineup>:is(.lntotal,.glrow){display:flex!important}
+#app[data-lnx="1"][data-lt="1"] #golive-lineup>#cvlist{display:block!important}
+#app[data-lnx="1"][data-lt="1"] #golive-lineup>.lntotal[hidden]{display:none!important}
+#app[data-lnx="1"][data-lt="2"] #golive-lineup>#introstudio{display:block!important}
+#app[data-lnx="1"][data-lt="3"] #golive-lineup>:is(#golive,#iddet){display:block!important}
+/* Add + Arrange: slim add bar on top, backup buttons behind the more button */
+#app[data-lnx="1"] #st1>.sth{display:none}
+#app[data-lnx="1"] #st1{padding:10px 12px;margin-top:6px}
+#app[data-lnx="1"] #st1 #addform label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#app[data-lnx="1"] #st1 .addrow{display:flex;gap:6px}
+#app[data-lnx="1"] #st1 .addrow input{flex:1 1 0;min-width:0}
+#app[data-lnx="1"] #st1 .addrow .bkbtn{display:grid;place-items:center;flex:none;min-width:44px;border:1px solid var(--line,#5a4a7a);border-radius:8px;background:#241a36;color:#fff;font-size:20px;cursor:pointer}
+#app[data-lnx="1"] #st1.bk .addrow .bkbtn{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:#cfe}
+#app[data-lnx="1"] #st1 .svrow{display:none}
+#app[data-lnx="1"] #st1.bk .svrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#app[data-lnx="1"] #st1 .err:empty{display:none}
+#app[data-lnx="1"] .lntabs button:first-child{flex:1.5}
 /* compact header: one row */
 #app[data-lnx="1"] #golive-lineup>.sth{flex-wrap:nowrap;align-items:center;gap:8px;padding-bottom:8px}
 #app[data-lnx="1"] #golive-lineup>.sth .stn{display:none}
@@ -2220,7 +2232,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
           <div class="sth"><span class="stn">1</span><h3>Add videos</h3></div>
       <form class="addv" id="addform" novalidate>
         <label for="addurl">Add a YouTube video or playlist</label>
-        <div class="addrow"><input id="addurl" type="text" inputmode="url" autocomplete="off" placeholder="Paste a YouTube video or playlist link"><button type="submit">Add</button></div>
+        <div class="addrow"><input id="addurl" type="text" inputmode="url" autocomplete="off" placeholder="Paste a YouTube video or playlist link"><button type="submit">Add</button><button type="button" class="bkbtn" id="bkbtn" aria-expanded="false" aria-label="Backup, restore and clear lineups">&#8943;</button></div>
         <p class="err" id="adderr" role="alert"></p>
       </form>
       <div class="svrow" id="svrow">
@@ -2238,7 +2250,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         </div>
         <div class="glcard stp cur" id="golive-lineup" aria-label="Arrange lineup">
           <div class="sth"><span class="stn">2</span><h3>Arrange lineup</h3><span class="lnxsaved" id="lnxsaved" role="status" hidden>Lineup saved</span><button type="button" class="lnxbtn" id="lnxbtn" aria-pressed="false">Expand</button><span class="lnxsz" role="group" aria-label="Text and button size"><button type="button" id="lnxminus" aria-label="Make everything smaller">A&minus;</button><span id="lnxlvl" aria-live="polite">150%</span><button type="button" id="lnxplus" aria-label="Make everything bigger">A+</button></span></div>
-          <div class="lntabs" id="lntabs" role="tablist" aria-label="Programming steps"><button type="button" role="tab" data-lt="1"><b>1</b>Add</button><button type="button" role="tab" data-lt="2" aria-selected="true"><b>2</b>Arrange</button><button type="button" role="tab" data-lt="3"><b>3</b>Intros</button><button type="button" role="tab" data-lt="4"><b>4</b>Go live</button></div>
+          <div class="lntabs" id="lntabs" role="tablist" aria-label="Programming steps"><button type="button" role="tab" data-lt="1" aria-selected="true"><b>1</b>Add + Arrange</button><button type="button" role="tab" data-lt="2"><b>2</b>Intros</button><button type="button" role="tab" data-lt="3"><b>3</b>Go LIVE</button></div>
           <div class="pnlentry" id="pnlentry">
           <details class="skindet roompick pickdet" id="pickdet"><summary><span class="ttl">Program</span><b id="pickname"></b></summary><div class="pickgrid" id="pickgrid" role="group" aria-label="Channel to program"></div></details>
           <button type="button" class="pnlgo" id="pnlgo">Program your channel</button>
@@ -2349,7 +2361,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-20 1740</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-20 1815</p>
 
   </div>
 </div>
@@ -3504,6 +3516,7 @@ document.addEventListener('click',function(e){
 function lnTab(n){var app=$('app');if(!app)return;app.setAttribute('data-lt',String(n));
   Array.prototype.forEach.call(document.querySelectorAll('#lntabs button'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-lt')==String(n)?'true':'false');});
   var card=$('golive-lineup');if(card)card.scrollTop=0;}
+document.addEventListener('click',function(e){var bk=e.target.closest&&e.target.closest('#bkbtn');if(bk){var c1=$('st1');if(c1){var on=c1.classList.toggle('bk');bk.setAttribute('aria-expanded',on?'true':'false');}return;}});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#lntabs button');if(t)lnTab(+t.getAttribute('data-lt'));});
 function setLnx(on){
   var app=$('app'),btn=$('lnxbtn'),card=$('golive-lineup');if(!app||!btn||!card)return;
@@ -3515,7 +3528,7 @@ function setLnx(on){
   if(on){
     var sv=null;try{sv=localStorage.getItem('rtm_lnx_size');}catch(e){}
     setLz(sv!==null&&sv!==''&&!isNaN(+sv)?+sv:(window.innerWidth<600?0:2));
-    card.scrollTop=0;lnTab(2);
+    card.scrollTop=0;lnTab(1);
   }
 }
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#lnxminus,#lnxplus');if(t)setLz(lzi+(t.id==='lnxplus'?1:-1));});
