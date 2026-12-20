@@ -153,3 +153,5 @@ Trophy Gold skin and CH 09 default (owner, 2026-12-20; option 8 of the CH 09 rou
 CH 12 default skin (owner, 2026-12-20): `CHSKIN` maps 12 Behind the Music to The Salvador Dali (dali), same rules as the other mapped channels.
 
 CH 13 default skin (owner, 2026-12-20): `CHSKIN` maps 13 Industrial Revolution to Black Chrome Worn (blackchrome, the textured one), same rules as the other mapped channels.
+
+CH 14 default skin (owner, 2026-12-20): `CHSKIN` maps 14 Not so Nu, Metal to Checkered Flag (checkered), same rules as the other mapped channels.
