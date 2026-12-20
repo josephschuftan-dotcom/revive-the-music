@@ -1851,19 +1851,18 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 /* Channel Guide on the web (owner, 2026-12-20, A + C): a big card for the tuned-in channel (thumbnail, Now, Next, VJ note) on top of the 5 by 3 number-tile menu. Pointing at or focusing a tile previews that channel in the card; leaving returns to the tuned-in one. Arrow keys move between tiles. Phones keep their own tile grid and tabs. */
 .gcard{display:none}
 @media (min-width:860px){
-#app[data-pg="air"] .lcol>aside{align-self:start;position:sticky;top:10px}
 #app[data-pg="air"] .lcol>aside .gsub{display:none}
-#app[data-pg="air"] .lcol>aside #rows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:none;max-height:none!important;overflow:visible!important;margin-top:12px}
+#app[data-pg="air"] .lcol>aside #rows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:0 0 auto;max-height:none!important;overflow:visible!important;margin-top:12px}
 #app[data-pg="air"] .lcol>aside .rows>.row{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-height:0;height:auto;padding:6px 4px 8px;text-align:center}
 #app[data-pg="air"] .lcol>aside .row .rn{width:auto;min-height:54px;margin:0 3px;font-size:38px}
 #app[data-pg="air"] .lcol>aside .row .rb{padding:0;min-width:0}
 #app[data-pg="air"] .lcol>aside .row .rname{display:block;font-size:11px;line-height:1.1;letter-spacing:.02em;overflow-wrap:anywhere}
 #app[data-pg="air"] .lcol>aside .row .rname .badge,#app[data-pg="air"] .lcol>aside .row .rnow,#app[data-pg="air"] .lcol>aside .row .rsong,#app[data-pg="air"] .lcol>aside .row .rart,#app[data-pg="air"] .lcol>aside .row .rt{display:none}
-#app[data-pg="air"] .gcard{display:block;margin-top:10px;padding:10px;border:2px solid #b9c8ff;background:linear-gradient(90deg,rgba(23,71,230,.55),rgba(166,77,255,.45));box-shadow:0 0 18px rgba(120,110,255,.55)}
+#app[data-pg="air"] .gcard{display:block;flex:0 0 auto;margin-top:10px;padding:10px;border:2px solid #b9c8ff;background:linear-gradient(90deg,rgba(23,71,230,.55),rgba(166,77,255,.45));box-shadow:0 0 18px rgba(120,110,255,.55)}
 #app .gcard .gth{aspect-ratio:16/9;background:#050308;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;overflow:hidden}
 #app .gcard .gth img{width:100%;height:100%;object-fit:contain;display:block}
 #app .gcard .gth.ph::after{content:"No video yet";color:#8a7f95;font-size:12px}
-#app .gcard .gct{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+#app .gcard .gct{flex:none;display:flex;gap:10px;align-items:center;margin-top:10px}
 #app .gcard .gcn{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:60px;border-radius:8px;outline:2px solid #fff;outline-offset:-2px;background:linear-gradient(135deg,#1747E6,#A64DFF);font:400 40px/1 var(--logofont,Anton,Impact,sans-serif);color:rgba(255,255,255,.14);-webkit-text-stroke:1.5px #dfe7ff;text-shadow:0 0 5px #050a3a,0 0 11px #1a0a5c,0 0 18px #2a0f6e}
 #app .gcard .gcb{min-width:0;flex:1}
 #app .gcard .gcname{font:400 19px/1.1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
@@ -2092,7 +2091,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
       <p class="gtitle" role="heading" aria-level="2">Channel guide</p>
       <p class="gsub">Tap a channel to tune in.</p>
       <div class="gfilter" role="group" aria-label="Guide filter"><button type="button" data-f="all" aria-pressed="true">All channels</button><button type="button" data-f="fol" aria-pressed="false" id="folfilter">Following</button></div>
-      <div class="gcard" id="gcard" aria-live="polite"><div class="gth" id="gcth"></div><div class="gct"><span class="gcn" id="gcnum"></span><div class="gcb"><div class="gcname" id="gcname"></div><div class="gcl"><b>Now</b><span id="gcnow"></span></div><div class="gcl"><b>Next</b><span id="gcnext"></span></div></div></div><p class="gcvj" id="gcvj"></p></div>
+      <div class="gcard" id="gcard" aria-live="polite"><div class="gth" id="gcth"></div><div class="gct"><span class="gcn" id="gcnum"></span><div class="gcb"><div class="gcname" id="gcname"></div></div></div></div>
       <div class="rows" id="rows"></div>
     </aside>
 <section class="chat" id="chat" aria-label="Chat rooms">
@@ -2248,7 +2247,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-20 0145</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-20 0215</p>
 
   </div>
 </div>
@@ -2354,15 +2353,12 @@ function renderGuide(){
 }
 function gcard(i){
   var c=C[i];if(!c||!$('gcard'))return;
-  var vs=vids(c),ok=vs.filter(function(q){return !q.dead&&(q.id||q.pl);}),np=null,nx=null;
-  if(i===cur&&nowId){np=vs.filter(function(q){return q.id===nowId;})[0]||null;if(np)nx=fsNextOf(np);}
-  if(!np){np=ok[0]||null;nx=ok[1]||null;}
+  var vs=vids(c),ok=vs.filter(function(q){return !q.dead&&(q.id||q.pl);}),np=null;
+  if(i===cur&&nowId)np=vs.filter(function(q){return q.id===nowId;})[0]||null;
+  if(!np)np=ok[0]||null;
   $('gcard').classList.toggle('tuned',i===cur);
   $('gcnum').textContent=String(parseInt(c.n,10));
-  var nm=$('gcname');nm.textContent=c.name;if(i===cur)nm.appendChild(make('span','gcbadge','Tuned in'));
-  $('gcnow').textContent=np?barText(np):'No videos yet. This channel is being programmed.';
-  $('gcnext').textContent=nx?barText(nx):'\u2014';
-  $('gcvj').textContent=c.vj||'';
+  $('gcname').textContent=c.name;
   var th=$('gcth');th.textContent='';th.className='gth';
   if(np&&np.id){var im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';im.src='https://i.ytimg.com/vi/'+np.id+'/mqdefault.jpg';im.addEventListener('error',function(){im.remove();th.classList.add('ph');});th.appendChild(im);}else th.classList.add('ph');
 }
