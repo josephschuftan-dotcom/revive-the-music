@@ -2010,6 +2010,30 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 .fschat .fsm .rxb:hover{background:rgba(166,77,255,.32)}
 .fschat .fsm .rxb.on{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:#C79BFF}
 .fschat .fsm .rxb.rxadd{background:transparent;border-style:dashed;color:#C79BFF;font-size:14px}
+
+#app .chhead .vj .vjp{display:inline;margin:0;font-size:inherit;color:inherit}
+/* Channel info, option C (owner, 2026-12-21): lower-third bar (CH plate, big channel name, year) with a dark notes strip attached underneath (VJ NOTE, ABOUT). Web only (860px and wider); phones keep the compact one-line header. */
+@media (min-width:860px){
+#app #chinfo{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;position:relative}
+#app #chinfo .lower{display:contents}
+#app #chinfo::before{content:"";grid-area:1/1/2/3;z-index:0;background:linear-gradient(90deg,#1747E6,#7a3df0 60%,#A64DFF);border:2px solid rgba(255,255,255,.7);border-bottom:0;border-radius:10px 10px 0 0}
+#app #chinfo::after{content:"";grid-area:2/1/5/3;z-index:0;background:#06040d;border:2px solid rgba(255,255,255,.7);border-top:1px solid #4F7BFF;border-radius:0 0 10px 10px}
+#app #chinfo>*,#app #chinfo .lower>*{position:relative;z-index:1}
+#app #chinfo .tags{grid-area:1/1;display:flex;align-items:center;gap:14px;margin:8px 0 8px 14px;order:0}
+#app #chinfo .tag.n{font-size:32px;line-height:1;padding:7px 12px 4px;background:rgba(0,0,0,.3)}
+#app #chinfo .tag.c{font-size:46px;line-height:1;padding:0;background:none;color:#fff;text-shadow:0 0 14px rgba(0,0,40,.6);white-space:nowrap}
+#app #chinfo .yr{grid-area:1/2;justify-self:end;align-self:center;margin:0 16px 0 0;font-size:15px;letter-spacing:.08em;color:#fff;order:0}
+#app #chinfo #livechip:not([hidden]){position:absolute;top:10px;right:84px;margin:0;z-index:2}
+#app #chinfo .vj{grid-area:2/1/3/3;margin:0;padding:10px 16px 0;border:0;font-size:16px;line-height:1.3;color:#dcd6ee;order:0;flex:none}
+#app #chinfo .vj:empty{display:none}
+#app #chinfo .vj .vjp{display:none}
+#app #chinfo .vj::before,#app #chinfo #hdesc::before{display:inline-block;min-width:74px;font:400 13px/1 var(--logofont,Anton,Impact,sans-serif);font-style:normal;letter-spacing:.1em;color:#C79BFF}
+#app #chinfo .vj::before{content:"VJ NOTE"}
+#app #chinfo #hdesc{grid-area:3/1/4/3;display:block;margin:0;padding:4px 16px 10px;font-size:13px;line-height:1.3;color:#b5aecb;-webkit-line-clamp:unset;overflow:visible}
+#app #chinfo #hdesc::before{content:"ABOUT"}
+#app #chinfo #hdesc:empty{display:none}
+#app #chinfo .idedit{grid-area:4/1/5/3;justify-self:start;margin:-8px 0 0;padding:0 16px 10px;min-height:0}
+}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2147,7 +2171,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
     <div class="lcol">
     <section aria-label="Now playing">
       <div id="area">
-        <div class="chhead"><div class="logo hlogo" id="hlogo" role="button" tabindex="0" aria-label="Upload or change your channel logo" title="Click to add or change your logo">Add logo</div><div><b id="hname"></b><span class="badge live" id="livechip" hidden>Live</span>
+        <div class="chhead"><div class="logo hlogo" id="hlogo" role="button" tabindex="0" aria-label="Upload or change your channel logo" title="Click to add or change your logo">Add logo</div><div id="chinfo"><b id="hname"></b><span class="badge live" id="livechip" hidden>Live</span>
 <div class="lower" aria-live="polite">
           <div class="tags"><div class="tag n" id="num"></div><div class="tag c" id="cname"></div></div>
           <p class="song" id="song"></p>
@@ -2397,7 +2421,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-21 0105</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-21 1710</p>
 
   </div>
 </div>
@@ -2440,7 +2464,7 @@ function render(){
   $('sbnum').textContent='CH '+c.n;
   $('cname').textContent=c.name;
   paintNow();
-  $('vj').textContent='VJ '+c.h+': '+c.vj;
+  var vjn=$('vj');vjn.textContent='';var vjp=document.createElement('span');vjp.className='vjp';vjp.textContent='VJ ';vjn.appendChild(vjp);vjn.appendChild(document.createTextNode(c.h+': '+c.vj));
   renderNext();
   renderGuide();
 }
