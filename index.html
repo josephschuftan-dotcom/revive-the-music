@@ -2053,6 +2053,14 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app[data-plan="viewer"][data-pg="air"] .tv>.skindet{display:block;pointer-events:none}
 #app[data-plan="viewer"][data-pg="air"] .tv>.skindet .tts,#app[data-plan="viewer"][data-pg="air"] .tv>.skindet>summary::after,#app[data-plan="viewer"][data-pg="air"] .tv>.skindet .skins,#app[data-plan="viewer"][data-pg="air"] .tv>.skindet #skinname{display:none}
 }
+/* Host Program page on phones (owner, 2026-12-21: "Yes"): the CH plate and "n of 18" also sit in the bar on top of the player, without the ON AIR dot and text (the channel is not necessarily on air). */
+@media (max-width:859px){
+#app[data-pg="program"] .tv>.skindet .onbar{display:inline-flex;align-items:center;gap:8px;margin-right:auto;white-space:nowrap}
+#app[data-pg="program"] .tv>.skindet .onbar .odot,#app[data-pg="program"] .tv>.skindet .onbar .otxt{display:none}
+#app[data-pg="program"] .tv>.skindet .ttf{display:none}
+#app[data-pg="program"] .tv>.skindet .tts{display:inline}
+#app[data-pg="program"] .tv>.skindet>summary{font-size:17px;gap:8px;padding:0 10px}
+}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2440,7 +2448,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-21 1830</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-21 1845</p>
 
   </div>
 </div>

@@ -185,3 +185,5 @@ Channel Guide note merged (owner, 2026-12-21: "mix vj notes and about me so the 
 Up next on the On Air page (owner, 2026-12-21): the "Up next on this channel" list on On Air (Viewer, Viewer Plus and Host) shows only the very next video (1, was 4). The Program page still shows 2. Edit order (Host) still lists the whole lineup. Layout check 150 OK.
 
 Free Viewer phone bar fix (owner, 2026-12-21: "mobile version is not showing the channel number on top of the player"): on the free Viewer plan the whole Style bar was hidden (`#app[data-plan="viewer"] .skindet{display:none}`), which also hid the ON AIR dot, CH plate and "n of 18" that live inside it on phones. Under 860px on On Air the bar now shows for Viewer too, as a non-interactive strip (no Style title, arrow, skin name or list, pointer-events none), since skins stay Viewer Plus. Viewer Plus and Host were already fine. Layout check 150 OK.
+
+Host Program phone bar (owner, 2026-12-21): under 860px on the Program page the bar on top of the player now also shows the CH plate and "n of 18" (without the ON AIR dot and text), with the short "Style" title. The header CH tag above stays. Layout check 150 OK.
