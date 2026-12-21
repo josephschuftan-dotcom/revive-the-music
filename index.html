@@ -704,20 +704,24 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app .chat .chatscr .msg .mm time,#app .chat .chatscr .msg .ma button,#app .chat .chatscr .msg .ma span{color:#b8b2bd}
 #app .chat .chatscr .err{margin:6px 0 0}
 /* Chat look: neon outline cards + reactions (owner, 2026-12-21) */
-#app .chat .chatscr .msgs,:root[data-skin] #app .chat .chatscr .msgs{gap:12px;padding:8px 6px 10px}
-#app .chat .chatscr .msg,#app .chat .chatscr .msg.self{display:block;max-width:none;width:88%;align-self:flex-start;text-align:left;border:1.5px solid #4F7BFF;border-radius:12px;padding:8px 12px 6px;background:rgba(10,14,40,.55);box-shadow:0 0 12px -2px #1747E6,inset 0 0 8px -4px #4F7BFF}
+#app .chat .chatscr .msgs,:root[data-skin] #app .chat .chatscr .msgs{gap:8px;padding:6px 6px 8px}
+#app .chat .chatscr .msg,#app .chat .chatscr .msg.self{display:block;max-width:none;width:88%;align-self:flex-start;text-align:left;border:1.5px solid #4F7BFF;border-radius:10px;padding:5px 10px 4px;background:rgba(10,14,40,.55);box-shadow:0 0 12px -2px #1747E6,inset 0 0 8px -4px #4F7BFF}
 #app .chat .chatscr .msg.self{align-self:flex-end;width:88%;border-color:#A64DFF;background:rgba(30,10,50,.55);box-shadow:0 0 12px -2px #A64DFF,inset 0 0 8px -4px #A64DFF}
 #app .chat .chatscr .msg:has(.mbadge){border-color:#FFD96A;background:rgba(40,30,6,.5);box-shadow:0 0 12px -2px #FFD96A,inset 0 0 8px -4px #FFD96A}
-#app .chat .chatscr .msg .mt,#app .chat .chatscr .msg.self .mt{display:block;margin:3px 0 0;padding:0;border-radius:0;background:none;color:#fff;text-align:left;font-size:14px;line-height:1.35}
+#app .chat .chatscr .msg .mt,#app .chat .chatscr .msg.self .mt{display:block;flex:0 0 100%;margin:1px 0 0;padding:0;border-radius:0;background:none;color:#fff;text-align:left;font-size:14px;line-height:1.3}
+#app .chat .chatscr .msg .mb{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
+#app .chat .chatscr .msg .mm{flex:0 0 100%}
 #app .chat .chatscr .msg.self .mm,#app .chat .chatscr .msg.self .ma{justify-content:flex-start}
 #app .chat .chatscr .msg .mbadge{color:#fff}
-#app .chat .chatscr .msg .rx{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-#app .chat .chatscr .msg .rxb{min-height:30px;min-width:34px;padding:2px 10px;border-radius:15px;border:1px solid rgba(166,77,255,.55);background:rgba(166,77,255,.18);color:#fff;font:600 13px/1 var(--body);cursor:pointer;text-decoration:none}
+#app .chat .chatscr .msg .rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;flex:1 1 auto;min-width:0}
+#app .chat .chatscr .msg .rxb{min-height:24px;min-width:28px;padding:0 8px;border-radius:12px;border:1px solid rgba(166,77,255,.55);background:rgba(166,77,255,.18);color:#fff;font:600 12px/1 var(--body);cursor:pointer;text-decoration:none}
 #app .chat .chatscr .msg .rxb:hover{background:rgba(166,77,255,.32)}
 #app .chat .chatscr .msg .rxb.on{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:#C79BFF}
-#app .chat .chatscr .msg .rxb.rxadd{background:transparent;border-style:dashed;color:#C79BFF;font-size:16px}
-#app .chat .chatscr .msg .ma{margin-top:0}
-#app .chat .chatscr .msg .mm{align-items:center;min-height:20px;line-height:1}
+#app .chat .chatscr .msg .rxb.rxadd{background:transparent;border-style:dashed;color:#C79BFF;font-size:14px}
+#app .chat .chatscr .msg .ma{margin-top:3px;flex:none;gap:10px}
+#app .chat .chatscr .msg .ma button{min-height:24px;padding:0}
+#app .chat .chatscr .msg .ma span{padding:0}
+#app .chat .chatscr .msg .mm{align-items:center;min-height:16px;line-height:1}
 #app .chat .chatscr .msg .mm b,#app .chat .chatscr .msg .mm time{line-height:1}
 
 /* On Air: the Channel Guide runs the full height of the page (down to the bottom of the chat). Rows grow and show a big thumbnail of what is playing. */
@@ -2377,7 +2381,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-21 0030</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-21 0050</p>
 
   </div>
 </div>
