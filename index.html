@@ -2435,7 +2435,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-21 1745</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-21 1810</p>
 
   </div>
 </div>
@@ -2617,7 +2617,7 @@ function renderNext(){
     items=c0.vq;
   }
   nx.classList.toggle('editing',ed);
-  if(!ed)items=items.slice(0,(plan==='host'&&pg==='program')?2:4);
+  if(!ed)items=items.slice(0,(plan==='host'&&pg==='program')?2:1);
   items.forEach(function(it,k){
     var q=it.q,li=make('li'),th=make('div','thumb');
     li.setAttribute('data-k',k);
