@@ -1994,6 +1994,22 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app[data-lnx="1"] #golive-lineup li.am .cvhead .delgo{order:13}
 #app[data-lnx="1"] #golive-lineup li.am .cvhead .moreb{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:#cfe}
 }
+
+/* Full screen chat: same neon cards and reactions as the Chat rooms card (owner, 2026-12-21) */
+.fschat .fslist{gap:8px;padding:8px 10px}
+.fschat .fsm{display:block;width:92%;align-self:flex-start;border:1.5px solid #4F7BFF;border-radius:10px;padding:5px 10px 4px;background:rgba(10,14,40,.55);box-shadow:0 0 12px -2px #1747E6,inset 0 0 8px -4px #4F7BFF;font-size:clamp(13px,1.1vw,16px);line-height:1.3}
+.fschat .fsm.self{align-self:flex-end;border-color:#A64DFF;background:rgba(30,10,50,.55);box-shadow:0 0 12px -2px #A64DFF,inset 0 0 8px -4px #A64DFF}
+.fschat .fsm.staff{border-color:#FFD96A;background:rgba(40,30,6,.5);box-shadow:0 0 12px -2px #FFD96A,inset 0 0 8px -4px #FFD96A}
+.fschat .fsm .mm{display:flex;align-items:center;gap:8px;min-height:16px;line-height:1;flex-wrap:wrap}
+.fschat .fsm .mm b{margin:0;font-family:var(--logofont,var(--body));font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.fschat .fsm .mm time{font-size:11px;color:#b8b2bd}
+.fschat .fsm .mbadge{font-size:10px;letter-spacing:.1em;padding:2px 5px;background:linear-gradient(90deg,#1747E6,#A64DFF);color:#fff}
+.fschat .fsm .mt{margin:1px 0 0;color:#fff;overflow-wrap:anywhere}
+.fschat .fsm .rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.fschat .fsm .rxb{min-height:24px;min-width:28px;padding:0 8px;border-radius:12px;border:1px solid rgba(166,77,255,.55);background:rgba(166,77,255,.18);color:#fff;font:600 12px/1 var(--body);cursor:pointer}
+.fschat .fsm .rxb:hover{background:rgba(166,77,255,.32)}
+.fschat .fsm .rxb.on{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:#C79BFF}
+.fschat .fsm .rxb.rxadd{background:transparent;border-style:dashed;color:#C79BFF;font-size:14px}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2381,7 +2397,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-21 0050</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-21 0105</p>
 
   </div>
 </div>
@@ -3971,10 +3987,14 @@ function paintFS(){
   var near=ol.scrollHeight-ol.scrollTop-ol.clientHeight<80,arr=seed(key('ch'),'ch').slice(-40);
   ol.textContent='';
   arr.forEach(function(m){
-    var li=document.createElement('li');li.className='fsm'+(m.self?' self':'');
-    var nm=document.createElement('b');nm.textContent=m.self?'you':m.u;nm.style.color=m.self?'#fff':hue(m.u);
-    var tx=document.createElement('span');tx.textContent=m.t;
-    li.appendChild(nm);li.appendChild(tx);ol.appendChild(li);
+    var li=document.createElement('li');li.className='fsm'+(m.self?' self':'')+(m.badge?' staff':'');
+    var mm=document.createElement('div');mm.className='mm';
+    var nm=document.createElement('b');nm.textContent=m.self?'you':m.u;nm.style.color=m.self?'#fff':hue(m.u);mm.appendChild(nm);
+    if(m.badge){var bd=document.createElement('span');bd.className='mbadge';bd.textContent=m.badge;mm.appendChild(bd);}
+    var tm=document.createElement('time');tm.textContent=clock(m.ts);mm.appendChild(tm);
+    var tx=document.createElement('p');tx.className='mt';tx.textContent=m.t;
+    var rx=document.createElement('div');rx.className='rx';paintRx(rx,m);
+    li.appendChild(mm);li.appendChild(tx);li.appendChild(rx);ol.appendChild(li);
   });
   if(near||!ol.dataset.s){ol.scrollTop=ol.scrollHeight;ol.dataset.s='1';}
 }
