@@ -703,6 +703,22 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app .chat .msg .mm b,:root[data-skin] #app .chat .msg .mm b{font-family:var(--logofont,var(--body));font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
 #app .chat .chatscr .msg .mm time,#app .chat .chatscr .msg .ma button,#app .chat .chatscr .msg .ma span{color:#b8b2bd}
 #app .chat .chatscr .err{margin:6px 0 0}
+/* Chat look: neon outline cards + reactions (owner, 2026-12-21) */
+#app .chat .chatscr .msgs,:root[data-skin] #app .chat .chatscr .msgs{gap:12px;padding:8px 6px 10px}
+#app .chat .chatscr .msg,#app .chat .chatscr .msg.self{display:block;max-width:none;width:88%;align-self:flex-start;text-align:left;border:1.5px solid #4F7BFF;border-radius:12px;padding:8px 12px 6px;background:rgba(10,14,40,.55);box-shadow:0 0 12px -2px #1747E6,inset 0 0 8px -4px #4F7BFF}
+#app .chat .chatscr .msg.self{align-self:flex-end;width:88%;border-color:#A64DFF;background:rgba(30,10,50,.55);box-shadow:0 0 12px -2px #A64DFF,inset 0 0 8px -4px #A64DFF}
+#app .chat .chatscr .msg:has(.mbadge){border-color:#FFD96A;background:rgba(40,30,6,.5);box-shadow:0 0 12px -2px #FFD96A,inset 0 0 8px -4px #FFD96A}
+#app .chat .chatscr .msg .mt,#app .chat .chatscr .msg.self .mt{display:block;margin:3px 0 0;padding:0;border-radius:0;background:none;color:#fff;text-align:left;font-size:14px;line-height:1.35}
+#app .chat .chatscr .msg.self .mm,#app .chat .chatscr .msg.self .ma{justify-content:flex-start}
+#app .chat .chatscr .msg .mbadge{color:#fff}
+#app .chat .chatscr .msg .rx{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#app .chat .chatscr .msg .rxb{min-height:30px;min-width:34px;padding:2px 10px;border-radius:15px;border:1px solid rgba(166,77,255,.55);background:rgba(166,77,255,.18);color:#fff;font:600 13px/1 var(--body);cursor:pointer;text-decoration:none}
+#app .chat .chatscr .msg .rxb:hover{background:rgba(166,77,255,.32)}
+#app .chat .chatscr .msg .rxb.on{background:linear-gradient(90deg,#1747E6,#A64DFF);border-color:#C79BFF}
+#app .chat .chatscr .msg .rxb.rxadd{background:transparent;border-style:dashed;color:#C79BFF;font-size:16px}
+#app .chat .chatscr .msg .ma{margin-top:0}
+#app .chat .chatscr .msg .mm{align-items:center;min-height:20px;line-height:1}
+#app .chat .chatscr .msg .mm b,#app .chat .chatscr .msg .mm time{line-height:1}
 
 /* On Air: the Channel Guide runs the full height of the page (down to the bottom of the chat). Rows grow and show a big thumbnail of what is playing. */
 @media (min-width:860px){
@@ -2361,7 +2377,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-20 1925</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-21 0030</p>
 
   </div>
 </div>
@@ -3895,6 +3911,29 @@ function paintHead(){
   var host=(typeof plan!=='undefined'&&plan==='host')&&active==='ch';
   $('hosttools').hidden=!host;
 }
+var RXE=['\uD83E\uDD18','\uD83D\uDD25','\uD83D\uDC4D','\u2764\uFE0F'],RXN=['rock on','fire','thumbs up','love'],rxs={};
+function rxState(m){
+  var r=rxs[m.id];if(r)return r;r={n:{},mine:{},open:0};
+  if(!m.self){var h=0,t=String(m.id);for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;
+    if(h%3){r.n[RXE[h%4]]=1+(h>>>3)%9;if(h%5===0)r.n[RXE[(h>>>5)%4]]=1+(h>>>7)%4;}}
+  return rxs[m.id]=r;
+}
+function paintRx(box,m){
+  var r=rxState(m);box.textContent='';
+  RXE.forEach(function(e,i){
+    var n=r.n[e]||0;if(!n&&!r.open)return;
+    var b=document.createElement('button');b.type='button';b.className='rxb'+(r.mine[e]?' on':'');
+    b.setAttribute('aria-pressed',r.mine[e]?'true':'false');b.setAttribute('aria-label',RXN[i]+(n?', '+n:''));
+    b.textContent=e+(n?' '+n:'');
+    b.addEventListener('click',function(){
+      if(r.mine[e]){r.mine[e]=0;r.n[e]=Math.max(0,(r.n[e]||1)-1);}else{r.mine[e]=1;r.n[e]=(r.n[e]||0)+1;}
+      paintRx(box,m);
+    });box.appendChild(b);
+  });
+  var a=document.createElement('button');a.type='button';a.className='rxb rxadd';a.textContent=r.open?'\u2212':'+';
+  a.setAttribute('aria-label',r.open?'Hide reactions':'Add a reaction');a.setAttribute('aria-expanded',r.open?'true':'false');
+  a.addEventListener('click',function(){r.open=r.open?0:1;paintRx(box,m);});box.appendChild(a);
+}
 function paintMsgs(stick){
   var ol=$('msgs'),near=ol.scrollHeight-ol.scrollTop-ol.clientHeight<80;
   var k=key(active),arr=seed(k,active);ol.innerHTML='';
@@ -3909,6 +3948,7 @@ function paintMsgs(stick){
     var tm=document.createElement('time');tm.textContent=clock(m.ts);meta.appendChild(tm);
     body.appendChild(meta);
     var tx=document.createElement('p');tx.className='mt';tx.textContent=m.t;body.appendChild(tx);
+    var rxd=document.createElement('div');rxd.className='rx';body.appendChild(rxd);paintRx(rxd,m);
     var ac=document.createElement('div');ac.className='ma';
     function act(label,fn){var b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);ac.appendChild(b);}
     if(m.self)act('Delete',function(){remove(m.id);});
@@ -3940,6 +3980,7 @@ function add(k,m){var a=log[k]||(log[k]=[]);a.push(m);if(a.length>60)a.shift();i
 function sim(){
   if(!document.hidden){
     var id=active,k=key(id),pool=(SEED[id]||[]).concat(POOL);
+    var la=log[k]||[];if(la.length){var tm=la[Math.max(0,la.length-1-Math.floor(Math.random()*6))],tr=rxState(tm),te=RXE[Math.floor(Math.random()*4)];tr.n[te]=(tr.n[te]||0)+1;}
     add(k,{id:uid(),u:USERS[Math.floor(Math.random()*USERS.length)],t:pool[Math.floor(Math.random()*pool.length)],ts:Date.now()});
     presence=Math.max(12,presence+Math.floor(Math.random()*5)-2);$('chcount').textContent=presence+' here now';
   }
