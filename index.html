@@ -2048,6 +2048,11 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app .gcard .gcvjr span{font-style:italic;color:#dcd6ee;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 }
+/* Free Viewer on phones (owner, 2026-12-21): the bar shows ON AIR and the CH plate, but it is not a skin picker (skins are Viewer Plus), so no Style title, arrow or list and it does not open. */
+@media (max-width:859px){
+#app[data-plan="viewer"][data-pg="air"] .tv>.skindet{display:block;pointer-events:none}
+#app[data-plan="viewer"][data-pg="air"] .tv>.skindet .tts,#app[data-plan="viewer"][data-pg="air"] .tv>.skindet>summary::after,#app[data-plan="viewer"][data-pg="air"] .tv>.skindet .skins,#app[data-plan="viewer"][data-pg="air"] .tv>.skindet #skinname{display:none}
+}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2435,7 +2440,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-21 1810</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-21 1830</p>
 
   </div>
 </div>
