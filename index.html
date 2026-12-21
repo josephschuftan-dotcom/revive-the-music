@@ -2045,8 +2045,8 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app #chinfo .idedit{grid-area:2/1/3/3;margin:0;padding:6px 16px 8px;min-height:0}
 #app .gcard .gcl b{width:62px}
 #app .gcard .gcl[hidden]{display:none}
-#app .gcard .gcvjr span{font-style:italic;color:#dcd6ee;font-size:14px}
-#app .gcard .gcabr span{color:#b5aecb}
+#app .gcard .gcvjr span{font-style:italic;color:#dcd6ee;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
 }
 </style>
 
@@ -2278,7 +2278,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
       <p class="gtitle" role="heading" aria-level="2">Channel guide</p>
       <p class="gsub">Tap a channel to tune in.</p>
       <div class="gfilter" role="group" aria-label="Guide filter"><button type="button" data-f="all" aria-pressed="true">All channels</button><button type="button" data-f="fol" aria-pressed="false" id="folfilter">Following</button></div>
-      <div class="gcard" id="gcard" aria-live="polite"><div class="gth" id="gcth"></div><div class="gct"><span class="gcn" id="gcnum"></span><div class="gcb"><div class="gcname" id="gcname"></div></div></div><div class="gcl gcvjr"><b>VJ note</b><span id="gcvj"></span></div><div class="gcl gcabr"><b>About</b><span id="gcab"></span></div></div>
+      <div class="gcard" id="gcard" aria-live="polite"><div class="gth" id="gcth"></div><div class="gct"><span class="gcn" id="gcnum"></span><div class="gcb"><div class="gcname" id="gcname"></div></div></div><div class="gcl gcvjr"><b>VJ note</b><span id="gcvj"></span></div></div>
       <div class="rows" id="rows"></div>
     </aside>
 <section class="chat" id="chat" aria-label="Chat rooms">
@@ -2435,7 +2435,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-21 1725</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-21 1745</p>
 
   </div>
 </div>
@@ -2550,7 +2550,7 @@ function gcard(i){
   $('gcard').classList.toggle('tuned',i===cur);
   $('gcnum').textContent=String(parseInt(c.n,10));
   $('gcname').textContent=c.name;
-  var gv=$('gcvj'),ga=$('gcab');if(gv){gv.textContent=c.h+': '+(c.vj||'');gv.parentNode.hidden=!c.vj;}if(ga){var at=i===cur&&$('hdesc')?$('hdesc').textContent:'';ga.textContent=at;ga.parentNode.hidden=!at;}
+    var gv=$('gcvj');if(gv){var at=i===cur&&$('hdesc')?$('hdesc').textContent.trim():'';var tx=(c.vj?c.h+': '+c.vj:'');if(at)tx=tx?tx+' \u00b7 '+at:at;gv.textContent=tx;gv.parentNode.hidden=!tx;}
   var th=$('gcth');th.textContent='';th.className='gth';
   if(np&&np.id){var im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';im.src='https://i.ytimg.com/vi/'+np.id+'/mqdefault.jpg';im.addEventListener('error',function(){im.remove();th.classList.add('ph');});th.appendChild(im);}else th.classList.add('ph');
 }
