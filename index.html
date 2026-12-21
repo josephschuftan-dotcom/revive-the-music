@@ -2361,7 +2361,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-20 1815</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-20 1925</p>
 
   </div>
 </div>
@@ -4134,7 +4134,7 @@ chatSync();setTimeout(sim,15000);
   function getSrc(cb){
     if(src)return cb(src);
     var done=false;function fb(){if(done)return;done=true;try{var c=document.documentElement.cloneNode(true);['viewsw','viewhold','viewswcss'].forEach(function(i){var n=c.querySelector('#'+i);if(n)n.remove();});src=build(c.outerHTML);}catch(e){src='';}cb(src);}
-    try{fetch(location.href.split('#')[0]).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){if(done)return;if(t.length<5000)throw 0;done=true;src=build(t);cb(src);}).catch(fb);}catch(e){fb();}
+    try{fetch(location.href.split('#')[0],{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){if(done)return;if(t.length<5000)throw 0;var bt=document.getElementById('buildtag'),mine=bt&&/\d{4}-\d\d-\d\d \d{4}/.exec(bt.textContent),theirs=/id="buildtag"[^>]*>[^<]*?(\d{4}-\d\d-\d\d \d{4})/.exec(t);if(!mine||!theirs||mine[0]!==theirs[1])throw 0;done=true;src=build(t);cb(src);}).catch(fb);}catch(e){fb();}
   }
   function planNow(){var a=document.getElementById('app');return a&&!a.hidden?a.getAttribute('data-plan'):null;}
   function show(){
