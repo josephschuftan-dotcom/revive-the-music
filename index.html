@@ -2061,6 +2061,34 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app[data-pg="program"] .tv>.skindet .tts{display:inline}
 #app[data-pg="program"] .tv>.skindet>summary{font-size:17px;gap:8px;padding:0 10px}
 }
+/* Karaoke singer queue (owner, 2026-12-27). Under Up next, never over the player. Same on every skin. */
+#app .kq{margin-top:18px;padding:12px;border:1.5px solid #FFD96A;border-radius:10px;background:rgba(10,8,22,.7);box-shadow:0 0 14px rgba(255,217,106,.25)}
+#app .kq[hidden]{display:none}
+#app .kqhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#app .kqbadge,#app .karchip{display:inline-block;padding:3px 8px 2px;border-radius:999px;background:#FFD96A;color:#1a1204;font:400 12px/1.2 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.1em;text-transform:uppercase}
+#app .karchip{margin-left:8px;vertical-align:middle}#app .karchip[hidden]{display:none}
+#app .kqnow{margin:10px 0 8px;padding:10px 12px;border-radius:8px;background:linear-gradient(90deg,rgba(23,71,230,.45),rgba(166,77,255,.35));border:1px solid rgba(255,255,255,.35);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+#app .kqnow em{font:400 12px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#FFD96A;font-style:normal}
+#app .kqnow b{font:400 20px/1.1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.04em;color:#fff}
+#app .kqnow span{color:#dcd6ee;overflow-wrap:anywhere}
+#app .kqlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#app .kqlist li{display:flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid rgba(79,123,255,.7);border-radius:8px;background:rgba(255,255,255,.04)}
+#app .kqlist li em{flex:none;min-width:34px;font:400 12px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--pur-text,#C79BFF)}
+#app .kqt{min-width:0;flex:1;display:flex;flex-direction:column}#app .kqt b{color:#fff;font-weight:600}#app .kqt span{color:#b5aecb;font-size:13px;overflow-wrap:anywhere}
+#app .kqa{flex:none;display:flex;gap:4px}
+#app .kqb{min-width:32px;min-height:32px;padding:0 8px;border:1px solid var(--btn-line,rgba(255,255,255,.3));border-radius:6px;background:transparent;color:#fff;font:600 12px/1 var(--body,sans-serif);cursor:pointer}
+#app .kqb:disabled{opacity:.35;cursor:default}
+#app .kqmore{justify-content:center;color:#b5aecb;border-style:dashed!important}
+#app .kqform{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#app .kqform input{flex:1 1 140px;min-width:0;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font:15px var(--body,sans-serif)}
+#app .kqform .gbtn{margin-top:0;min-height:44px}
+#app .kqerr{min-height:0;margin:6px 0 0;color:#ff8a80;font-size:13px}#app .kqerr:empty{display:none}
+#app .kqhost{margin-top:8px}#app .kqhost .gbtn{margin-top:0;min-height:44px}
+#app:not([data-plan="host"]) .kqhost{display:none}
+#app .kqnote{margin:10px 0 0;color:#9b94b4;font-size:12px}
+#app .karopt{display:flex;gap:10px;align-items:flex-start;margin-top:14px;color:#dcd6ee;font-size:14px}
+#app .karopt input{margin-top:3px;width:20px;height:20px;accent-color:#A64DFF;flex:none}
+#app .karopt b{display:block;color:#fff}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2283,6 +2311,15 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
       <div class="nextwrap">
         <div class="nexthead"><h2>Up next on this channel</h2><button type="button" class="gbtn nxedit" id="nxedit" aria-pressed="false">Edit order</button></div><p class="nxhint" id="nxhint" hidden>Drag the ≡ handle, or tap ▲ ▼, to change the order. This changes your channel lineup.</p>
         <ul class="next" id="next"></ul>
+        <div class="kq" id="kq" hidden>
+          <div class="kqhead"><h2>Singer queue</h2><span class="kqbadge">Karaoke</span></div>
+          <p class="kqnow" id="kqnow"></p>
+          <ol class="kqlist" id="kqlist"></ol>
+          <form class="kqform" id="kqform" autocomplete="off"><input id="kqsinger" type="text" maxlength="24" placeholder="Your name" aria-label="Your name"><input id="kqsong" type="text" maxlength="60" placeholder="Song to sing" aria-label="Song you want to sing"><button type="submit" class="gbtn">Request</button></form>
+          <p class="kqerr" id="kqerr" role="alert"></p>
+          <div class="kqhost"><button type="button" class="gbtn" id="kqnext">Next singer</button></div>
+          <p class="kqnote">One song per singer at a time. The words are in the karaoke video itself. Preview only: requests here are simulated and not sent or saved.</p>
+        </div>
       </div>
 
     </section>
@@ -2291,7 +2328,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
       <p class="gtitle" role="heading" aria-level="2">Channel guide</p>
       <p class="gsub">Tap a channel to tune in.</p>
       <div class="gfilter" role="group" aria-label="Guide filter"><button type="button" data-f="all" aria-pressed="true">All channels</button><button type="button" data-f="fol" aria-pressed="false" id="folfilter">Following</button></div>
-      <div class="gcard" id="gcard" aria-live="polite"><div class="gth" id="gcth"></div><div class="gct"><span class="gcn" id="gcnum"></span><div class="gcb"><div class="gcname" id="gcname"></div></div></div><div class="gcl gcvjr"><b>VJ note</b><span id="gcvj"></span></div></div>
+      <div class="gcard" id="gcard" aria-live="polite"><div class="gth" id="gcth"></div><div class="gct"><span class="gcn" id="gcnum"></span><div class="gcb"><div class="gcname" id="gcname"></div><span class="karchip" id="gckar" hidden>Karaoke</span></div></div><div class="gcl gcvjr"><b>VJ note</b><span id="gcvj"></span></div></div>
       <div class="rows" id="rows"></div>
     </aside>
 <section class="chat" id="chat" aria-label="Chat rooms">
@@ -2433,6 +2470,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
             <div class="idbtns"><label class="gbtn idpick">Change logo<input id="chlogo" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label><button type="button" class="gbtn" id="chlogorm" hidden>Remove logo</button><span class="idnote">Shows above the player, never on the video.</span></div>
           </div>
           <p class="err" id="chlogoerr" role="alert"></p>
+          <label class="karopt"><input type="checkbox" id="chkar"> <span><b>Karaoke channel</b> Fill it with karaoke-version videos. Viewers can request songs and the singer queue shows under Up next.</span></label>
         </div>
         </details>
       </section>
@@ -2448,7 +2486,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-21 1845</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-27 1545</p>
 
   </div>
 </div>
@@ -2476,6 +2514,8 @@ var C=[
 ];
 var cur=0;
 function $(id){return document.getElementById(id);}
+var KAR={};try{KAR=JSON.parse(localStorage.getItem('rtm_kar_v1')||'{}')||{};}catch(e){KAR={};}
+function saveKar(){try{localStorage.setItem('rtm_kar_v1',JSON.stringify(KAR));}catch(e){}}
 function make(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function render(){
   var c=C[cur];
@@ -2493,6 +2533,7 @@ function render(){
   paintNow();
   var vjn=$('vj');vjn.textContent='';var vjp=document.createElement('span');vjp.className='vjp';vjp.textContent='VJ ';vjn.appendChild(vjp);vjn.appendChild(document.createTextNode(c.h+': '+c.vj));
   renderNext();
+  try{renderKQ();}catch(e){}
   renderGuide();
 }
 var nowId=null;
@@ -2563,7 +2604,7 @@ function gcard(i){
   $('gcard').classList.toggle('tuned',i===cur);
   $('gcnum').textContent=String(parseInt(c.n,10));
   $('gcname').textContent=c.name;
-    var gv=$('gcvj');if(gv){var at=i===cur&&$('hdesc')?$('hdesc').textContent.trim():'';var tx=(c.vj?c.h+': '+c.vj:'');if(at)tx=tx?tx+' \u00b7 '+at:at;gv.textContent=tx;gv.parentNode.hidden=!tx;}
+    var gk=$('gckar');if(gk)gk.hidden=!KAR[c.n];var gv=$('gcvj');if(gv){var at=i===cur&&$('hdesc')?$('hdesc').textContent.trim():'';var tx=(c.vj?c.h+': '+c.vj:'');if(at)tx=tx?tx+' \u00b7 '+at:at;gv.textContent=tx;gv.parentNode.hidden=!tx;}
   var th=$('gcth');th.textContent='';th.className='gth';
   if(np&&np.id){var im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';im.src='https://i.ytimg.com/vi/'+np.id+'/mqdefault.jpg';im.addEventListener('error',function(){im.remove();th.classList.add('ph');});th.appendChild(im);}else th.classList.add('ph');
 }
@@ -3873,6 +3914,45 @@ function paintLogo(el,url,empty){
   if(url){el.style.backgroundImage='url('+url+')';el.classList.add('has');el.textContent='';}
   else{el.style.backgroundImage='';el.classList.remove('has');el.textContent=empty;}
 }
+/* Karaoke (Host top tier, owner 2026-12-27): a channel marked Karaoke gets a singer queue under Up next. Preview only: simulated, in memory. */
+var kq={},KQN=['Dana','Marcus','Priya','Leo','Sam','Rosa','Tito','Jules'],KQS=['Don\u2019t Stop Believin\u2019','Livin\u2019 on a Prayer','Bohemian Rhapsody','Sweet Caroline','Total Eclipse of the Heart','I Wanna Dance with Somebody','Wonderwall','Africa'];
+var kqId=0;
+function kqArr(){var n=C[cur].n;if(!kq[n]){kq[n]=[{id:++kqId,singer:'Dana',song:KQS[0]},{id:++kqId,singer:'Marcus',song:KQS[1]}];}return kq[n];}
+function renderKQ(){
+  var c=C[cur],on=!!KAR[c.n],box=$('kq');if(!box)return;
+  if($('chkar'))$('chkar').checked=on;
+  box.hidden=!on;if(!on)return;
+  var q=kqArr(),host=plan==='host',now=$('kqnow'),ul=$('kqlist');
+  now.textContent='';ul.textContent='';
+  if(!q.length){now.appendChild(make('b','','Nobody is singing yet'));now.appendChild(make('span','','Be the first. Request a song below.'));return;}
+  now.appendChild(make('em','','Now singing'));now.appendChild(make('b','',q[0].singer));now.appendChild(make('span','',q[0].song));
+  q.slice(1,6).forEach(function(it,k){
+    var i=k+1,li=make('li'),lab=make('em','',i===1?'Next':String(i+1));
+    li.appendChild(lab);var d=make('div','kqt');d.appendChild(make('b','',it.singer));d.appendChild(make('span','',it.song));li.appendChild(d);
+    if(host||it.self){var a=make('div','kqa');
+      if(host){[['up','\u25b2'],['down','\u25bc']].forEach(function(x){var b=make('button','kqb',x[1]);b.type='button';b.setAttribute('data-a',x[0]);b.setAttribute('data-i',i);b.setAttribute('aria-label','Move '+it.singer+' '+x[0]);if((x[0]==='up'&&i===1)||(x[0]==='down'&&i===q.length-1))b.disabled=true;a.appendChild(b);});}
+      var r=make('button','kqb kqrm','Remove');r.type='button';r.setAttribute('data-a','rm');r.setAttribute('data-i',i);r.setAttribute('aria-label','Remove '+it.singer);a.appendChild(r);li.appendChild(a);}
+    ul.appendChild(li);
+  });
+  if(q.length>6){var m=make('li','kqmore','+ '+(q.length-6)+' more waiting');ul.appendChild(m);}
+}
+$('kqlist').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]');if(!b)return;var q=kqArr(),i=parseInt(b.getAttribute('data-i'),10),a=b.getAttribute('data-a');
+  if(a==='rm')q.splice(i,1);
+  else if(a==='up'&&i>1){var t=q[i];q[i]=q[i-1];q[i-1]=t;}
+  else if(a==='down'&&i<q.length-1){var t2=q[i];q[i]=q[i+1];q[i+1]=t2;}
+  renderKQ();
+});
+$('kqnext').addEventListener('click',function(){kqArr().shift();renderKQ();});
+$('kqform').addEventListener('submit',function(e){
+  e.preventDefault();var q=kqArr(),sg=$('kqsinger').value.trim().slice(0,24),sn=$('kqsong').value.trim().slice(0,60),er=$('kqerr');er.textContent='';
+  if(!sg||!sn){er.textContent='Add your name and the song you want to sing.';return;}
+  if(q.some(function(x){return x.singer.toLowerCase()===sg.toLowerCase();})){er.textContent=sg+' is already in the queue. One song at a time, then request again.';return;}
+  if(q.length>=20){er.textContent='The queue is full right now. Try again after a few songs.';return;}
+  q.push({id:++kqId,singer:sg,song:sn,self:true});$('kqsong').value='';renderKQ();
+});
+$('chkar').addEventListener('change',function(){KAR[C[cur].n]=this.checked?1:0;if(!this.checked)delete KAR[C[cur].n];saveKar();renderKQ();try{gcard(cur);}catch(e){}});
+setInterval(function(){try{var c=C[cur];if(!KAR[c.n])return;var q=kqArr();if(q.length>=6)return;var nm=KQN[Math.floor(Math.random()*KQN.length)];if(q.some(function(x){return x.singer===nm;}))return;q.push({id:++kqId,singer:nm,song:KQS[Math.floor(Math.random()*KQS.length)]});renderKQ();}catch(e){}},45000);
 function applyIdentity(){
   var host=plan==='host';saveMe();
   if(host&&me.name)$('hname').textContent=me.name;
