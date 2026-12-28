@@ -2100,6 +2100,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app .klyl{margin:0;padding:5px 4px;font:600 18px/1.3 var(--body,sans-serif);color:#b5aecb;overflow-wrap:anywhere}
 #app .klyl.past{color:#7d7694}
 #app .klyl.on{color:#fff;font:400 26px/1.2 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.03em;text-shadow:0 0 14px #4F7BFF,0 0 26px #A64DFF}
+#app .kdemo{margin:6px 4px;min-height:36px}
 #app .klyempty{margin:0;padding:16px 4px;color:#b5aecb}
 #app .kmic{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 #app .kmicb{min-height:36px;padding:0 16px;border-radius:999px;border:2px solid #FFD96A;background:rgba(0,0,0,.5);color:#FFD96A;font:400 14px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
@@ -2511,7 +2512,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-28 0020</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-28 0045</p>
 
   </div>
 </div>
@@ -3989,13 +3990,25 @@ $('kmicb').addEventListener('click',function(){if(kmic.st)kmicStop();else kmicSt
 $('kmon').addEventListener('change',function(){if(kmic.mon)kmic.mon.gain.value=this.checked?1:0;});
 document.addEventListener('visibilitychange',function(){if(document.hidden)kmicStop();});
 window.addEventListener('pagehide',kmicStop);
+var klyDemoT=0;
+var KLYDEMO=[{t:0,x:'Row, row, row your boat,'},{t:4,x:'Gently down the stream.'},{t:8,x:'Merrily, merrily, merrily, merrily,'},{t:12,x:'Life is but a dream.'},{t:16,x:'Sing it again!'}];
+function klyDemoStop(){if(klyDemoT){clearInterval(klyDemoT);klyDemoT=0;}klyKey='';}
+function klyDemo(){
+  klyDemoStop();var b=$('klybox'),md=$('klymode');b.textContent='';b.scrollTop=0;
+  klyLines=KLYDEMO;klyTimed=true;klyIdx=-2;md.textContent='Demo: public domain song';
+  KLYDEMO.forEach(function(l,i){var p=make('p','klyl',l.x);p.setAttribute('data-i',i);b.appendChild(p);});
+  var st=Date.now(),loops=0;klyKey='demo';
+  klyDemoT=setInterval(function(){var t=((Date.now()-st)/1000)%21;if(Date.now()-st>63000){klyDemoStop();klyPaint();return;}klyTick(t);},250);
+  klyTick(0);
+}
 function klyPaint(np){
   var box=$('kly');if(!box)return;
   if(np===undefined)np=klyNp;klyNp=np;
-  var on=kon(C[cur].n);box.hidden=!on;if(!on){klyKey='';kmicStop();kmicMsg('');return;}
+  var on=kon(C[cur].n);box.hidden=!on;if(!on){klyDemoStop();klyKey='';kmicStop();kmicMsg('');return;}
+  if(klyDemoT)return;
   var raw=np?(np.ly||''):'',key=(np?np.id:'idle')+'|'+raw+'|'+(plan==='host');if(key===klyKey)return;klyKey=key;klyIdx=-2;
   var b=$('klybox'),md=$('klymode');b.textContent='';b.scrollTop=0;
-  if(!raw.trim()){klyLines=[];klyTimed=false;md.textContent='';b.appendChild(make('p','klyempty',!np?'Lyrics show here when a video plays. The mic works any time.':plan==='host'?'No lyrics for this video yet. Add them in this video\u2019s Edit panel.':'No lyrics for this video yet. Sing along with the words on screen.'));return;}
+  if(!raw.trim()){klyLines=[];klyTimed=false;md.textContent='';b.appendChild(make('p','klyempty',!np?'Lyrics show here when a video plays. The mic works any time.':plan==='host'?'No lyrics for this video yet. Add them in this video\u2019s Edit panel.':'No lyrics for this video yet. Sing along with the words on screen.'));var db=make('button','gbtn kdemo','See how it looks: sample song');db.type='button';db.addEventListener('click',klyDemo);b.appendChild(db);return;}
   var r=klyParse(raw);klyLines=r.lines;klyTimed=r.timed;md.textContent=r.timed?'Follows the video':'Scroll to read';
   r.lines.forEach(function(l,i){var p=make('p','klyl',l.x);p.setAttribute('data-i',i);b.appendChild(p);});
 }
