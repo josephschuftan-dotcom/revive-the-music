@@ -2089,6 +2089,21 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 #app .karopt{display:flex;gap:10px;align-items:flex-start;margin-top:14px;color:#dcd6ee;font-size:14px}
 #app .karopt input{margin-top:3px;width:20px;height:20px;accent-color:#A64DFF;flex:none}
 #app .karopt b{display:block;color:#fff}
+/* Karaoke lyrics panel (owner, 2026-12-27): below the Up next bar, never over the player. Hidden unless the channel is karaoke. */
+#app .kly{margin-top:10px;padding:10px 12px;border:2px solid #FFD96A;border-radius:10px;background:rgba(10,8,22,.78);box-shadow:0 0 14px rgba(255,217,106,.25)}
+#app .kly[hidden]{display:none}
+#app .klyhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#app .klyhead b{font:400 14px/1 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:#FFD96A}
+#app .klyhead span{font-size:12px;color:#b5aecb}
+#app .klybox{margin-top:8px;height:170px;overflow-y:auto;scroll-behavior:smooth;padding:4px 2px}
+#app .klyl{margin:0;padding:5px 4px;font:600 18px/1.3 var(--body,sans-serif);color:#b5aecb;overflow-wrap:anywhere}
+#app .klyl.past{color:#7d7694}
+#app .klyl.on{color:#fff;font:400 26px/1.2 var(--logofont,Anton,Impact,sans-serif);letter-spacing:.03em;text-shadow:0 0 14px #4F7BFF,0 0 26px #A64DFF}
+#app .klyempty{margin:0;padding:16px 4px;color:#b5aecb}
+#app .klynote{margin:8px 0 0;font-size:12px;color:#9b94b4}
+#app .klyta{display:block;width:100%;margin-top:6px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font:14px/1.4 var(--body,sans-serif);resize:vertical}
+#app .klyfld{margin-top:10px}
+@media (prefers-reduced-motion:reduce){#app .klybox{scroll-behavior:auto}}
 </style>
 
 <div class="wrap" id="join" data-jt="watch">
@@ -2297,6 +2312,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
   </div></details><div class="exitbar"><button type="button" id="fsexit">Exit full screen</button></div><div class="slot">YouTube player goes here</div><p class="fsnow" id="fsnow" hidden aria-live="polite"><em class="fsic" aria-hidden="true"><i></i><i></i><i></i><i></i></em><b>Now playing</b><span id="fsnowtxt"></span></p><aside class="fschat" id="fschat" aria-label="Chat comments"><div class="fsh"><b>Chat</b><span id="fsroom"></span></div><ol class="fslist" id="fslist"></ol><form class="fsform" id="fsform" novalidate><input id="fsin" type="text" maxlength="280" autocomplete="off" aria-label="Message to the chat" placeholder="Say something to the chat"><button type="submit" class="fssend">Send</button></form><p class="fserr" id="fserr" role="alert"></p></aside><div class="tvbar" role="group" aria-label="TV controls"><span class="tvlogo" role="img" aria-label="Revive the Music"></span><div class="tvg"><span class="tvl">CH</span><button type="button" class="tb" id="tvchd" aria-label="Channel down" title="Channel down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>CH<span class="chw"> DOWN</span></span></button><button type="button" class="tb" id="tvchu" aria-label="Channel up" title="Channel up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>CH<span class="chw"> UP</span></span></button></div><div class="tvg"><button type="button" class="tb tbw" id="tvshuf" aria-pressed="false" aria-label="Shuffle" title="Shuffle videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span class="tbt">Shuffle</span></button></div><button type="button" class="tb tbi" id="tvplay" aria-pressed="false" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><div class="tvg vg"><button type="button" class="tb tbi" id="tvmute" aria-pressed="false" aria-label="Mute" title="Mute"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><input type="range" id="tvvol" min="0" max="100" step="1" value="50" aria-label="Volume"><span class="tvr" id="volread" aria-live="polite">VOL 50</span></div><button type="button" class="tb tbi" id="fsbtn" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="en" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="ex" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><span class="grille" aria-hidden="true"></span><span class="led" aria-hidden="true"></span></div></div>
         <p class="upnext nowbar" id="nowbar" hidden><b>Now playing</b><span id="nowtxt"></span></p>
         <p class="upnext" id="upnext" hidden><b>Up next</b><span id="upnexttxt"></span></p>
+        <div class="kly" id="kly" hidden><div class="klyhead"><b>Lyrics</b><span id="klymode"></span></div><div class="klybox" id="klybox" tabindex="0"></div><p class="klynote">Sing along live. We never touch the video or its audio.</p></div>
         <div class="recdock" id="recdock" hidden></div>
         <p class="plog" id="plog" aria-live="polite"></p>
         <p class="fixed">Fixed player box. The TV frame and skins sit outside the player and never cover the video.</p>
@@ -2486,7 +2502,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-27 1545</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-27 2215</p>
 
   </div>
 </div>
@@ -2705,7 +2721,7 @@ try{SAVEDL=JSON.parse(localStorage.getItem(LKEY)||'null');}catch(e){SAVEDL=null;
 function saveLineups(){
   try{
     var o={};
-    C.forEach(function(c){if(!c.v)return;o[c.n]=c.v.map(function(x){return {t:x.t,a:x.a,id:x.id||null,pl:x.pl||null,s:x.s,e:x.e,note:x.note,ba:x.ba||'',bs:x.bs||'',intro:x.intro||'',introS:x.introS||'',dead:!!x.dead,meta:!!x.meta,dur:x.dur||0,durT:x.durT||0};});});
+    C.forEach(function(c){if(!c.v)return;o[c.n]=c.v.map(function(x){return {t:x.t,a:x.a,id:x.id||null,pl:x.pl||null,s:x.s,e:x.e,note:x.note,ba:x.ba||'',bs:x.bs||'',ly:x.ly||'',intro:x.intro||'',introS:x.introS||'',dead:!!x.dead,meta:!!x.meta,dur:x.dur||0,durT:x.durT||0};});});
     var prev=SAVEDL||{};Object.keys(o).forEach(function(k){prev[k]=o[k];prev['m'+k]=1;});
     SAVEDL=prev;localStorage.setItem(LKEY,JSON.stringify(prev));
     var n=document.getElementById('svnote');if(n){var d=new Date(),h=d.getHours(),m=('0'+d.getMinutes()).slice(-2);n.textContent='Saved on this device at '+((h%12)||12)+':'+m+' '+(h<12?'AM':'PM')+'. Back up with Copy all lineups.';}
@@ -2730,7 +2746,7 @@ function vids(c){
   if(!c.v){
     c.v=[];
     var sv=SAVEDL&&SAVEDL[c.n];
-    if(sv&&sv.length)c.v=sv.filter(function(x){return x.id||x.pl;}).map(function(x){return {t:x.t,a:x.a,id:x.id||null,pl:x.pl||undefined,s:x.s||'0:00',e:x.e||'',note:x.note||'',ba:x.ba||'',bs:x.bs||'',intro:x.intro||'',introS:x.introS||'',dead:!!x.dead,meta:!!x.meta,dur:(x.dur&&x.durT&&Date.now()-x.durT<2592000000)?x.dur:0,durT:(x.dur&&x.durT&&Date.now()-x.durT<2592000000)?x.durT:0};});
+    if(sv&&sv.length)c.v=sv.filter(function(x){return x.id||x.pl;}).map(function(x){return {t:x.t,a:x.a,id:x.id||null,pl:x.pl||undefined,s:x.s||'0:00',e:x.e||'',note:x.note||'',ba:x.ba||'',bs:x.bs||'',ly:x.ly||'',intro:x.intro||'',introS:x.introS||'',dead:!!x.dead,meta:!!x.meta,dur:(x.dur&&x.durT&&Date.now()-x.durT<2592000000)?x.dur:0,durT:(x.dur&&x.durT&&Date.now()-x.durT<2592000000)?x.durT:0};});
   }
   return c.v;
 }
@@ -2790,6 +2806,7 @@ function renderCur(fi,fd){
       bf.appendChild(field('Artist on the bar','n',x.ba||bp.a,i,'ba','Artist'));
       bf.appendChild(field('Song on the bar','n',x.bs||bp.s,i,'bs','Song'));
       body.appendChild(bf);
+      if(KAR[C[cur].n]){var lw=make('div','klyfld');var ll=make('label','jf','Lyrics for karaoke (optional)');var lt=document.createElement('textarea');lt.className='klyta';lt.rows=5;lt.maxLength=6000;lt.value=x.ly||'';lt.setAttribute('data-k','ly');lt.setAttribute('data-i',i);lt.placeholder='[0:12] First line\n[0:17] Second line';ll.appendChild(lt);lw.appendChild(ll);lw.appendChild(make('p','introsub','Only paste lyrics you have the right to use: your own songs, public domain, or a licence you hold. Put [m:ss] before a line to time it with the video. Lines without times show as plain scrolling text.'));body.appendChild(lw);}
       body.appendChild(make('p','introsub','Shown on the Now playing and Up next bars. Filled in from the video title; type over it to say it your way. Clear a box to go back to the title.'));
       var ib=make('div','introbox');ib.setAttribute('data-introbox',i);
       ib.appendChild(make('h4','','Intro for this video'));
@@ -2878,6 +2895,7 @@ $('cvlist').addEventListener('input',function(e){
   var xi=+t.getAttribute('data-i'),xx=vids(C[cur])[xi];xx[t.getAttribute('data-k')]=t.value;
   if(t.getAttribute('data-k')==='intro'&&t.value.trim())clipClear(xx);
   if(t.getAttribute('data-k')==='ba'||t.getAttribute('data-k')==='bs'){try{nowBar();renderNext();}catch(er){}}
+  if(t.getAttribute('data-k')==='ly'){try{klyPaint();}catch(er){}}
   var bx=t.closest('.introbox');if(bx){paintIntro(bx,xx);var li=bx.closest('li'),tt=li&&li.querySelector('.cvhead .cvtitle b'),tg=tt&&tt.querySelector('.introtag');if(tt){if(introOk(xx)&&!tg)tt.appendChild(make('span','introtag','Intro'));else if(!introOk(xx)&&tg)tg.remove();}renderNext();}
 });
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#cvlist'))saveSoon();});
@@ -3816,16 +3834,17 @@ setInterval(function(){var fn=$('fsnow');if(!fn||fn.hidden||!fsNextT){if(fsPh){f
   fsSec++;if(fsPh===0&&fsSec>=FS_NOW){fsPh=1;fsSec=0;fsPaint();}else if(fsPh===1&&fsSec>=FS_NEXT){fsPh=0;fsSec=0;fsPaint();}},1000);
 function nowBar(){var nb=$('nowbar');if(!nb)return;var on=document.querySelector('.tv').classList.contains('playing')&&nowId;
   var fn=$('fsnow');
-  if(!on){nb.hidden=true;if(fn)fn.hidden=true;return;}
+  if(!on){nb.hidden=true;if(fn)fn.hidden=true;try{klyPaint(null);}catch(er){}return;}
   var np=null;C.forEach(function(c){vids(c).forEach(function(q){if(q.id===nowId&&!np)np=q;});});var cc=vids(C[cur]).filter(function(q){return q.id===nowId;})[0];np=cc||np;
-  if(!np){nb.hidden=true;if(fn)fn.hidden=true;return;}
-  $('nowtxt').textContent=barText(np);nb.hidden=false;if(fn){fsNowT=barText(np);var nx=fsNextOf(np);fsNextT=nx?barText(nx):'';if(fsKey!==nowId){fsKey=nowId;fsPh=0;fsSec=0;}fsPaint();fn.hidden=false;}}
+  if(!np){nb.hidden=true;if(fn)fn.hidden=true;try{klyPaint(null);}catch(er){}return;}
+  $('nowtxt').textContent=barText(np);nb.hidden=false;try{klyPaint(np);}catch(er){}if(fn){fsNowT=barText(np);var nx=fsNextOf(np);fsNextT=nx?barText(nx):'';if(fsKey!==nowId){fsKey=nowId;fsPh=0;fsSec=0;}fsPaint();fn.hidden=false;}}
 function setPlaying(on){isPlay=!!on;try{paintPlay();}catch(e){}document.querySelector('.tv').classList.toggle('playing',!!on);try{nowBar();}catch(e){}}
 window.addEventListener('message',function(e){
   if(!/youtube(-nocookie)?\.com$/.test((e.origin||'').replace(/^https?:\/\//,'')))return;
   var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d);}catch(x){return;}}
   if(!d||typeof d!=='object')return;
   var st=d.event==='onStateChange'?d.info:(d.info&&typeof d.info.playerState==='number'?d.info.playerState:null);
+  if(d.info&&typeof d.info.currentTime==='number'){try{klyTick(d.info.currentTime);}catch(er){}}
   if(st===1||st===3)setPlaying(true);else if(st===2||st===0||st===5)setPlaying(false);
   if(st===1){clearTimeout(showT);slotEl.classList.add('show');}
   if(st===0){clearTimeout(showT);slotEl.classList.remove('show');}
@@ -3914,6 +3933,36 @@ function paintLogo(el,url,empty){
   if(url){el.style.backgroundImage='url('+url+')';el.classList.add('has');el.textContent='';}
   else{el.style.backgroundImage='';el.classList.remove('has');el.textContent=empty;}
 }
+/* Karaoke lyrics panel (owner, 2026-12-27): below the player, never over it. Lyrics are typed or pasted by the Host per video (their own, public domain or licensed). Timed lines follow the player's own clock. */
+var klyKey='',klyLines=[],klyTimed=false,klyIdx=-2,klyNp=null;
+function klyParse(txt){
+  var out=[],timed=0;
+  String(txt||'').split(/\r?\n/).forEach(function(r){
+    var m=r.match(/^\s*\[(\d+):(\d{1,2})(?:[.:](\d{1,3}))?\]\s*(.*)$/);
+    if(m){timed++;out.push({t:(+m[1])*60+(+m[2])+(m[3]?(+('0.'+m[3])):0),x:m[4]});}
+    else if(r.trim())out.push({t:null,x:r.trim()});
+  });
+  if(timed>=2){out=out.filter(function(l){return l.t!==null;}).sort(function(a,b){return a.t-b.t;});return {lines:out,timed:true};}
+  return {lines:out.map(function(l){return {t:null,x:l.x.replace(/^\[[^\]]*\]\s*/,'')};}),timed:false};
+}
+function klyPaint(np){
+  var box=$('kly');if(!box)return;
+  if(np===undefined)np=klyNp;klyNp=np;
+  var on=np&&KAR[C[cur].n];box.hidden=!on;if(!on){klyKey='';return;}
+  var raw=np.ly||'',key=np.id+'|'+raw;if(key===klyKey)return;klyKey=key;klyIdx=-2;
+  var b=$('klybox'),md=$('klymode');b.textContent='';b.scrollTop=0;
+  if(!raw.trim()){klyLines=[];klyTimed=false;md.textContent='';b.appendChild(make('p','klyempty',plan==='host'?'No lyrics for this video yet. Add them in this video\u2019s Edit panel.':'No lyrics for this video yet. Sing along with the words on screen.'));return;}
+  var r=klyParse(raw);klyLines=r.lines;klyTimed=r.timed;md.textContent=r.timed?'Follows the video':'Scroll to read';
+  r.lines.forEach(function(l,i){var p=make('p','klyl',l.x);p.setAttribute('data-i',i);b.appendChild(p);});
+}
+function klyTick(t){
+  if(!klyTimed||!klyLines.length||$('kly').hidden)return;
+  var i=-1;for(var k=0;k<klyLines.length;k++){if(klyLines[k].t<=t+0.2)i=k;else break;}
+  if(i===klyIdx)return;klyIdx=i;
+  var b=$('klybox'),ps=b.children;
+  for(var j=0;j<ps.length;j++){ps[j].classList.toggle('on',j===i);ps[j].classList.toggle('past',j<i);}
+  if(i>=0&&ps[i]){b.scrollTop=Math.max(0,ps[i].offsetTop-b.offsetTop-b.clientHeight/3);}
+}
 /* Karaoke (Host top tier, owner 2026-12-27): a channel marked Karaoke gets a singer queue under Up next. Preview only: simulated, in memory. */
 var kq={},KQN=['Dana','Marcus','Priya','Leo','Sam','Rosa','Tito','Jules'],KQS=['Don\u2019t Stop Believin\u2019','Livin\u2019 on a Prayer','Bohemian Rhapsody','Sweet Caroline','Total Eclipse of the Heart','I Wanna Dance with Somebody','Wonderwall','Africa'];
 var kqId=0;
@@ -3951,7 +4000,7 @@ $('kqform').addEventListener('submit',function(e){
   if(q.length>=20){er.textContent='The queue is full right now. Try again after a few songs.';return;}
   q.push({id:++kqId,singer:sg,song:sn,self:true});$('kqsong').value='';renderKQ();
 });
-$('chkar').addEventListener('change',function(){KAR[C[cur].n]=this.checked?1:0;if(!this.checked)delete KAR[C[cur].n];saveKar();renderKQ();try{gcard(cur);}catch(e){}});
+$('chkar').addEventListener('change',function(){KAR[C[cur].n]=this.checked?1:0;if(!this.checked)delete KAR[C[cur].n];saveKar();renderKQ();try{klyPaint();}catch(e){}try{gcard(cur);}catch(e){}try{renderCur();}catch(e){}});
 setInterval(function(){try{var c=C[cur];if(!KAR[c.n])return;var q=kqArr();if(q.length>=6)return;var nm=KQN[Math.floor(Math.random()*KQN.length)];if(q.some(function(x){return x.singer===nm;}))return;q.push({id:++kqId,singer:nm,song:KQS[Math.floor(Math.random()*KQS.length)]});renderKQ();}catch(e){}},45000);
 function applyIdentity(){
   var host=plan==='host';saveMe();
