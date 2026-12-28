@@ -284,6 +284,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .nexthead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .nexthead h2{margin:0}
 .nxedit{min-height:40px}
+.nxbtns{display:inline-flex;gap:8px;flex-wrap:wrap}
 .nxedit[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .nxhint{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .nxhint[hidden]{display:none}
@@ -2333,7 +2334,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
 
       <div class="otabs" id="otabs" role="tablist" aria-label="On Air sections"><button type="button" role="tab" data-ot="next" aria-selected="false">Up next</button><button type="button" role="tab" data-ot="guide" aria-selected="true">Guide</button><button type="button" role="tab" data-ot="chat" aria-selected="false">Chat</button><button type="button" role="tab" data-ot="plans" aria-selected="false">Plans</button></div>
       <div class="nextwrap">
-        <div class="nexthead"><h2>Up next on this channel</h2><button type="button" class="gbtn nxedit" id="nxedit" aria-pressed="false">Edit order</button></div><p class="nxhint" id="nxhint" hidden>Drag the ≡ handle, or tap ▲ ▼, to change the order. This changes your channel lineup.</p>
+        <div class="nexthead"><h2>Up next on this channel</h2><span class="nxbtns"><button type="button" class="gbtn nxedit" id="karbtn" aria-pressed="false">Karaoke: off</button><button type="button" class="gbtn nxedit" id="nxedit" aria-pressed="false">Edit order</button></span></div><p class="nxhint" id="nxhint" hidden>Drag the ≡ handle, or tap ▲ ▼, to change the order. This changes your channel lineup.</p>
         <ul class="next" id="next"></ul>
         <div class="kq" id="kq" hidden>
           <div class="kqhead"><h2>Singer queue</h2><span class="kqbadge">Karaoke</span></div>
@@ -2510,7 +2511,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-27 2330</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-27 2355</p>
 
   </div>
 </div>
@@ -4006,7 +4007,7 @@ var kqId=0;
 function kqArr(){var n=C[cur].n;if(!kq[n]){kq[n]=[{id:++kqId,singer:'Dana',song:KQS[0]},{id:++kqId,singer:'Marcus',song:KQS[1]}];}return kq[n];}
 function renderKQ(){
   var c=C[cur],on=!!KAR[c.n],box=$('kq');if(!box)return;
-  if($('chkar'))$('chkar').checked=on;
+  if($('chkar'))$('chkar').checked=on;var kb=$('karbtn');if(kb){kb.setAttribute('aria-pressed',on?'true':'false');kb.textContent=on?'Karaoke: on':'Karaoke: off';}
   box.hidden=!on;if(!on)return;
   var q=kqArr(),host=plan==='host',now=$('kqnow'),ul=$('kqlist');
   now.textContent='';ul.textContent='';
@@ -4037,6 +4038,7 @@ $('kqform').addEventListener('submit',function(e){
   if(q.length>=20){er.textContent='The queue is full right now. Try again after a few songs.';return;}
   q.push({id:++kqId,singer:sg,song:sn,self:true});$('kqsong').value='';renderKQ();
 });
+$('karbtn').addEventListener('click',function(){var k=$('chkar');k.checked=!k.checked;k.dispatchEvent(new Event('change',{bubbles:true}));});
 $('chkar').addEventListener('change',function(){KAR[C[cur].n]=this.checked?1:0;if(!this.checked)delete KAR[C[cur].n];saveKar();renderKQ();try{klyPaint();}catch(e){}try{gcard(cur);}catch(e){}try{renderCur();}catch(e){}});
 setInterval(function(){try{var c=C[cur];if(!KAR[c.n])return;var q=kqArr();if(q.length>=6)return;var nm=KQN[Math.floor(Math.random()*KQN.length)];if(q.some(function(x){return x.singer===nm;}))return;q.push({id:++kqId,singer:nm,song:KQS[Math.floor(Math.random()*KQS.length)]});renderKQ();}catch(e){}},45000);
 function applyIdentity(){
