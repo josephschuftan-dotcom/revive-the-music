@@ -2510,7 +2510,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-27 2250</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-27 2330</p>
 
   </div>
 </div>
@@ -3985,10 +3985,10 @@ window.addEventListener('pagehide',kmicStop);
 function klyPaint(np){
   var box=$('kly');if(!box)return;
   if(np===undefined)np=klyNp;klyNp=np;
-  var on=np&&KAR[C[cur].n];box.hidden=!on;if(!on){klyKey='';kmicStop();kmicMsg('');return;}
-  var raw=np.ly||'',key=np.id+'|'+raw;if(key===klyKey)return;klyKey=key;klyIdx=-2;
+  var on=!!KAR[C[cur].n];box.hidden=!on;if(!on){klyKey='';kmicStop();kmicMsg('');return;}
+  var raw=np?(np.ly||''):'',key=(np?np.id:'idle')+'|'+raw+'|'+(plan==='host');if(key===klyKey)return;klyKey=key;klyIdx=-2;
   var b=$('klybox'),md=$('klymode');b.textContent='';b.scrollTop=0;
-  if(!raw.trim()){klyLines=[];klyTimed=false;md.textContent='';b.appendChild(make('p','klyempty',plan==='host'?'No lyrics for this video yet. Add them in this video\u2019s Edit panel.':'No lyrics for this video yet. Sing along with the words on screen.'));return;}
+  if(!raw.trim()){klyLines=[];klyTimed=false;md.textContent='';b.appendChild(make('p','klyempty',!np?'Lyrics show here when a video plays. The mic works any time.':plan==='host'?'No lyrics for this video yet. Add them in this video\u2019s Edit panel.':'No lyrics for this video yet. Sing along with the words on screen.'));return;}
   var r=klyParse(raw);klyLines=r.lines;klyTimed=r.timed;md.textContent=r.timed?'Follows the video':'Scroll to read';
   r.lines.forEach(function(l,i){var p=make('p','klyl',l.x);p.setAttribute('data-i',i);b.appendChild(p);});
 }
