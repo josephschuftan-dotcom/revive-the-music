@@ -1369,7 +1369,7 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #app[data-plan="host"] .stuhead h2{display:none}
 #app[data-plan="host"] .studio{background:var(--panel,#170d09);border:1px solid var(--line,#2a1a12);border-top:4px solid;border-image:linear-gradient(90deg,#1747E6,#A64DFF) 1;padding:16px;margin:0;box-shadow:0 14px 40px -18px rgba(166,77,255,.55),0 6px 22px -14px rgba(23,71,230,.6)}
 /* Three pages: Sign up, Program (Host only), On Air (what viewers see, with guide and chat). Program has no guide; chat stays so hosts can moderate and talk with viewers. */
-#app:not([data-plan="host"]) .pagesw{display:none}
+#app:not([data-plan="host"]) .pagesw a[data-pg="program"]{display:none}
 #app[data-pg="program"] .lcol>aside{display:none!important}
 #app[data-pg="air"] .studio,#app[data-pg="air"] #recmode{display:none!important}
 @media (max-width:999px){#app[data-pg="program"] .grid{grid-template-columns:minmax(0,1fr)}}
@@ -2243,7 +2243,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
   <h2 class="phead" id="ahead"><span>On</span> <span class="pp">Air</span></h2>
   <nav class="plansw pagesw" aria-label="Host pages">
     <span class="lbl">Page</span>
-    <a href="#host" data-go="host" data-pg="program">Program</a><a href="#onair" data-go="onair" data-pg="air">On Air</a>
+    <a href="#host" data-go="host" data-pg="program">Program</a><a href="#onair" data-go="onair" data-pg="air">On Air</a><a href="#karaoke" data-go="karaoke" data-pg="karaoke">Karaoke</a>
   </nav>
 
   <div class="grid">
@@ -2511,7 +2511,7 @@ html:has(#app[data-lnx="1"]){overflow:hidden}
         <div class="plan"><h3>Host</h3><p class="pprice">$13.13 a month</p><ul><li>Create and curate channels</li><li>Trim, VJ notes and video intros, scheduling</li><li>Channel skins and header</li><li>Viewing stats</li></ul><button type="button" class="tryplan" data-go="host">Preview Host</button></div>
       </div>
     </section>
-    <p class="buildtag" id="buildtag">Build 2026-12-27 2355</p>
+    <p class="buildtag" id="buildtag">Build 2026-12-28 0020</p>
 
   </div>
 </div>
@@ -2539,6 +2539,7 @@ var C=[
 ];
 var cur=0;
 function $(id){return document.getElementById(id);}
+var karMode=false;function kon(n){return !!(KAR[n]||karMode);}
 var KAR={};try{KAR=JSON.parse(localStorage.getItem('rtm_kar_v1')||'{}')||{};}catch(e){KAR={};}
 function saveKar(){try{localStorage.setItem('rtm_kar_v1',JSON.stringify(KAR));}catch(e){}}
 function make(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
@@ -2815,7 +2816,7 @@ function renderCur(fi,fd){
       bf.appendChild(field('Artist on the bar','n',x.ba||bp.a,i,'ba','Artist'));
       bf.appendChild(field('Song on the bar','n',x.bs||bp.s,i,'bs','Song'));
       body.appendChild(bf);
-      if(KAR[C[cur].n]){var lw=make('div','klyfld');var ll=make('label','jf','Lyrics for karaoke (optional)');var lt=document.createElement('textarea');lt.className='klyta';lt.rows=5;lt.maxLength=6000;lt.value=x.ly||'';lt.setAttribute('data-k','ly');lt.setAttribute('data-i',i);lt.placeholder='[0:12] First line\n[0:17] Second line';ll.appendChild(lt);lw.appendChild(ll);lw.appendChild(make('p','introsub','Only paste lyrics you have the right to use: your own songs, public domain, or a licence you hold. Put [m:ss] before a line to time it with the video. Lines without times show as plain scrolling text.'));body.appendChild(lw);}
+      if(kon(C[cur].n)){var lw=make('div','klyfld');var ll=make('label','jf','Lyrics for karaoke (optional)');var lt=document.createElement('textarea');lt.className='klyta';lt.rows=5;lt.maxLength=6000;lt.value=x.ly||'';lt.setAttribute('data-k','ly');lt.setAttribute('data-i',i);lt.placeholder='[0:12] First line\n[0:17] Second line';ll.appendChild(lt);lw.appendChild(ll);lw.appendChild(make('p','introsub','Only paste lyrics you have the right to use: your own songs, public domain, or a licence you hold. Put [m:ss] before a line to time it with the video. Lines without times show as plain scrolling text.'));body.appendChild(lw);}
       body.appendChild(make('p','introsub','Shown on the Now playing and Up next bars. Filled in from the video title; type over it to say it your way. Clear a box to go back to the title.'));
       var ib=make('div','introbox');ib.setAttribute('data-introbox',i);
       ib.appendChild(make('h4','','Intro for this video'));
@@ -3699,28 +3700,33 @@ function updatePv(){
 document.addEventListener('click',function(e){var t=e.target.closest('.tryplan,.pvback');if(t)pvOn=t.classList.contains('tryplan');},true);
 function setPg(){
   var cur=plan==='host'?pg:'air';
-  $('app').setAttribute('data-pg',cur);updatePv();
+  $('app').setAttribute('data-pg',cur);if(karMode)$('app').setAttribute('data-kar','1');else $('app').removeAttribute('data-kar');updatePv();
   if(cur!=='program')setLnx(false);
   if(typeof renderNext==='function')renderNext();
   Array.prototype.forEach.call(document.querySelectorAll('.pagesw a[data-pg]'),function(a){
-    if(a.getAttribute('data-pg')===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    var pgn=a.getAttribute('data-pg'),isc=karMode?pgn==='karaoke':pgn===cur;
+    if(isc)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
+  try{var ah=$('ahead');if(ah&&ah.children.length>1){ah.children[0].textContent=karMode?'Karaoke':'On';ah.children[1].textContent=karMode?'':'Air';}}catch(e){}
+  try{renderKQ();klyPaint();gcard(cur0());}catch(e){}
 }
+function cur0(){return cur;}
 function setView(name){
   var w=name!=='join';
-  if(w){plan=name==='onair'?'host':name;pg=name==='onair'?'air':'program';$('app').setAttribute('data-plan',plan);setPg();setPlanUI();}
+  if(name==='karaoke'){karMode=true;if(!$('app').hidden===false)plan='host';pg='air';$('app').setAttribute('data-plan',plan);setPg();try{var nt=document.querySelector('#otabs [data-ot="next"]');if(nt)nt.click();}catch(e){}}
+  else if(w){karMode=false;plan=name==='onair'?'host':name;pg=name==='onair'?'air':'program';$('app').setAttribute('data-plan',plan);setPg();setPlanUI();}
   if(w&&typeof applyIdentity==='function')applyIdentity();
   $('join').hidden=w;$('app').hidden=!w;
   try{window.scrollTo(0,0);}catch(e){}
-  try{var h=name==='join'?'#join':name==='plus'?'#plus':name==='host'?'#host':name==='onair'?'#onair':'#watch';if(location.hash!==h)location.hash=h;}catch(e){}
+  try{var h=name==='join'?'#join':name==='plus'?'#plus':name==='host'?'#host':name==='onair'?'#onair':name==='karaoke'?'#karaoke':'#watch';if(location.hash!==h)location.hash=h;}catch(e){}
 }
 document.addEventListener('click',function(e){
   var a=e.target.closest('[data-go]');if(!a)return;
   e.preventDefault();setView(a.getAttribute('data-go'));
 });
 function showView(){
-  var pm={'#watch':'viewer','#plus':'plus','#host':'host','#onair':'onair'},w=!!pm[location.hash];
-  if(w){var nm=pm[location.hash];plan=nm==='onair'?'host':nm;pg=nm==='onair'?'air':'program';$('app').setAttribute('data-plan',plan);setPg();setPlanUI();}
+  var pm={'#watch':'viewer','#plus':'plus','#host':'host','#onair':'onair','#karaoke':'karaoke'},w=!!pm[location.hash];
+  if(w){var nm=pm[location.hash];karMode=nm==='karaoke';if(karMode){if($('app').hidden)plan='host';nm='onair';}plan=nm==='onair'?(karMode&&plan!=='host'?plan:'host'):nm;pg=nm==='onair'?'air':'program';$('app').setAttribute('data-plan',plan);setPg();setPlanUI();}
   $('join').hidden=w;$('app').hidden=!w;
   window.scrollTo(0,0);
 }
@@ -3986,7 +3992,7 @@ window.addEventListener('pagehide',kmicStop);
 function klyPaint(np){
   var box=$('kly');if(!box)return;
   if(np===undefined)np=klyNp;klyNp=np;
-  var on=!!KAR[C[cur].n];box.hidden=!on;if(!on){klyKey='';kmicStop();kmicMsg('');return;}
+  var on=kon(C[cur].n);box.hidden=!on;if(!on){klyKey='';kmicStop();kmicMsg('');return;}
   var raw=np?(np.ly||''):'',key=(np?np.id:'idle')+'|'+raw+'|'+(plan==='host');if(key===klyKey)return;klyKey=key;klyIdx=-2;
   var b=$('klybox'),md=$('klymode');b.textContent='';b.scrollTop=0;
   if(!raw.trim()){klyLines=[];klyTimed=false;md.textContent='';b.appendChild(make('p','klyempty',!np?'Lyrics show here when a video plays. The mic works any time.':plan==='host'?'No lyrics for this video yet. Add them in this video\u2019s Edit panel.':'No lyrics for this video yet. Sing along with the words on screen.'));return;}
@@ -4006,8 +4012,8 @@ var kq={},KQN=['Dana','Marcus','Priya','Leo','Sam','Rosa','Tito','Jules'],KQS=['
 var kqId=0;
 function kqArr(){var n=C[cur].n;if(!kq[n]){kq[n]=[{id:++kqId,singer:'Dana',song:KQS[0]},{id:++kqId,singer:'Marcus',song:KQS[1]}];}return kq[n];}
 function renderKQ(){
-  var c=C[cur],on=!!KAR[c.n],box=$('kq');if(!box)return;
-  if($('chkar'))$('chkar').checked=on;var kb=$('karbtn');if(kb){kb.setAttribute('aria-pressed',on?'true':'false');kb.textContent=on?'Karaoke: on':'Karaoke: off';}
+  var c=C[cur],on=kon(c.n),box=$('kq');if(!box)return;
+  var kc=!!KAR[c.n];if($('chkar'))$('chkar').checked=kc;var kb=$('karbtn');if(kb){kb.setAttribute('aria-pressed',kc?'true':'false');kb.textContent=kc?'Karaoke: on':'Karaoke: off';}
   box.hidden=!on;if(!on)return;
   var q=kqArr(),host=plan==='host',now=$('kqnow'),ul=$('kqlist');
   now.textContent='';ul.textContent='';
@@ -4040,7 +4046,7 @@ $('kqform').addEventListener('submit',function(e){
 });
 $('karbtn').addEventListener('click',function(){var k=$('chkar');k.checked=!k.checked;k.dispatchEvent(new Event('change',{bubbles:true}));});
 $('chkar').addEventListener('change',function(){KAR[C[cur].n]=this.checked?1:0;if(!this.checked)delete KAR[C[cur].n];saveKar();renderKQ();try{klyPaint();}catch(e){}try{gcard(cur);}catch(e){}try{renderCur();}catch(e){}});
-setInterval(function(){try{var c=C[cur];if(!KAR[c.n])return;var q=kqArr();if(q.length>=6)return;var nm=KQN[Math.floor(Math.random()*KQN.length)];if(q.some(function(x){return x.singer===nm;}))return;q.push({id:++kqId,singer:nm,song:KQS[Math.floor(Math.random()*KQS.length)]});renderKQ();}catch(e){}},45000);
+setInterval(function(){try{var c=C[cur];if(!kon(c.n))return;var q=kqArr();if(q.length>=6)return;var nm=KQN[Math.floor(Math.random()*KQN.length)];if(q.some(function(x){return x.singer===nm;}))return;q.push({id:++kqId,singer:nm,song:KQS[Math.floor(Math.random()*KQS.length)]});renderKQ();}catch(e){}},45000);
 function applyIdentity(){
   var host=plan==='host';saveMe();
   if(host&&me.name)$('hname').textContent=me.name;
